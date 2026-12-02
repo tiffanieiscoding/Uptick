@@ -1,10 +1,13 @@
 import { scoreDate, scoreNumber, scoreName } from './scoring.js';
 import * as audio from './audio.js';
 import { Scene, SKINS } from './scene.js';
+import { logoSVG, tickerHTML } from './title.js';
 
 const ROUNDS = 7;
 const ROOFTOP_AVG = 0.88;
 const PERFECT = 0.97;
+// Highest altitude reachable without a perfect run: keeps the cabin inside the tower, below the roof.
+const MAX_NON_PERFECT = 0.92;
 const FLOORS = 60;
 const TIME_LIMIT = 15;
 const BONUS_WINDOW = 2;
@@ -18,6 +21,21 @@ const LABEL = {
   number: 'ESTIMATE',
   name: 'NAME IT',
 };
+
+const TYPE_CODE = { mcq: 'A/B', date: 'YR', number: '≈', name: 'Aa' };
+
+function verdict(score) {
+  if (score >= PERFECT) return { txt: 'PERFECT', cls: 'good' };
+  if (score >= 0.75) return { txt: 'GREAT', cls: 'good' };
+  if (score > 0.25) return { txt: 'CLOSE', cls: 'mid' };
+  if (score > 0) return { txt: 'PARTIAL', cls: 'mid' };
+  return { txt: 'MISS', cls: 'bad' };
+}
+
+function difficultyDots(level) {
+  const n = level <= 2 ? 1 : level <= 5 ? 2 : 3;
+  return [0, 1, 2].map((i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
+}
 
 const $ = (id) => document.getElementById(id);
 
@@ -257,8 +275,49 @@ export class Game {
     this.scene.draw();
     audio.setAltitudeAmbience(this.scene.alt);
     if (this.state === 'asking') this.tickTimer();
-    $('hudFloor').textContent = `FLOOR ${Math.round(this.scene.alt * FLOORS)}/${FLOORS}`;
+    $('hudFloor').textContent = `${Math.round(this.scene.alt * FLOORS)}/${FLOORS}`;
+    $('hudAlt').style.width = `${Math.round(this.scene.alt * 100)}%`;
+    this.tickScore(dt);
     requestAnimationFrame((t) => this.loop(t));
+  }
+
+  tickScore(dt) {
+    const target = this.scoreTarget || 0;
+    if (this.scoreShown === undefined) this.scoreShown = 0;
+    if (this.scoreShown === target) return;
+    const d = target - this.scoreShown;
+    const step = Math.max(1, Math.abs(d) * Math.min(1, dt * 6));
+    this.scoreShown = Math.abs(d) <= step ? target : this.scoreShown + Math.sign(d) * step;
+    $('hudScore').textContent = Math.round(this.scoreShown);
+  }
+
+  renderHud() {
+    const scores = this.scores || [];
+    const pips = [];
+    for (let i = 0; i < ROUNDS; i++) {
+      let cls = 'pip';
+      if (i < scores.length) cls += ' ' + verdict(scores[i]).cls;
+      else if (i === this.round && this.state === 'asking') cls += ' now';
+      if (i === ROUNDS - 1) cls += ' last';
+      pips.push(`<i class="${cls}"></i>`);
+    }
+    $('hudPips').innerHTML = pips.join('');
+
+    this.scoreTarget = Math.round(this.total() * 100);
+    const hs = $('hudScore');
+    if (this.scoreTarget > (this.scoreShown || 0)) {
+      hs.classList.remove('bump');
+      void hs.offsetWidth;
+      hs.classList.add('bump');
+    }
+
+    const st = $('hudStreak');
+    if (this.streak >= 2) {
+      st.hidden = false;
+      st.textContent = `STREAK ×${this.streak}`;
+    } else {
+      st.hidden = true;
+    }
   }
 
   showTitle() {
@@ -270,20 +329,40 @@ export class Game {
     $('timer').hidden = true;
     $('hudRound').textContent = 'UPTICK';
 
+    document.body.classList.add('on-title');
+    const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
+    const best = this.account.bestFloor;
+    const bestPct = Math.round((best / FLOORS) * 100);
+
     const ov = $('overlay');
     ov.innerHTML = `
-      <div class="card plain-home">
-        <div class="plain-kicker">UPTICK · FINANCE &amp; ECON</div>
-        <h1 class="logo">Play today.</h1>
-        <p class="plain-sub">Answer sharp, climb higher through the tower, and reach the rooftop at night.</p>
-        <div class="plain-meta">
-          <span>Account: <strong id="homeAccountName">${this.escapeHtml(this.account.name)}</strong></span>
-          <span>Best: <strong id="homeBestFloor">${this.account.bestFloor}/${FLOORS}</strong></span>
+      ${tickerHTML()}
+      <div class="title-screen">
+        <div class="title-badge"><span class="live-dot"></span>DAILY CLIMB &middot; ${today}</div>
+        ${logoSVG()}
+        <p class="title-tag">7 questions. 60 floors. <span>One rooftop.</span></p>
+
+        <div class="title-panel">
+          <div class="title-player">
+            <span class="tp-name" id="homeAccountName">${this.escapeHtml(this.account.name)}</span>
+            <span class="tp-runs">${this.account.gamesPlayed} run${this.account.gamesPlayed === 1 ? '' : 's'}</span>
+          </div>
+          <div class="best-meter" title="Best floor reached">
+            <div class="bm-head"><span>BEST FLOOR</span><strong id="homeBestFloor">${best}/${FLOORS}</strong></div>
+            <div class="bm-track">
+              <div class="bm-fill" style="--w:${bestPct}%"></div>
+              <span class="bm-roof" aria-hidden="true">&#9873;</span>
+            </div>
+          </div>
+
+          <button class="title-cta" id="startBtn" type="button">
+            <span class="cta-play" aria-hidden="true"></span>
+            <span class="cta-label">PLAY TODAY</span>
+          </button>
+          <div class="press-enter">PRESS ENTER</div>
         </div>
-        <button class="plain-cta" id="startBtn" type="button">
-          <span>Play today</span>
-          <span class="cta-sub">7 rounds &middot; Enter</span>
-        </button>
+
+        <p class="title-foot">Answer fast for a speed bonus &middot; a perfect run calls the helicopter</p>
       </div>`;
 
     ov.querySelector('#startBtn').addEventListener('click', () => this.start());
@@ -302,12 +381,16 @@ export class Game {
 
   start() {
     audio.init();
+    document.body.classList.remove('on-title');
     this.setDrawerVisible(false);
     this.scores = [];
     this.bonuses = [];
     this.used = new Set();
     this.round = 0;
     this.streak = 0;
+    this.scoreShown = 0;
+    this.scoreTarget = 0;
+    $('hudScore').textContent = '0';
     this.scene.reset();
     this.scene.setRoofArrived(false);
     $('overlay').innerHTML = '';
@@ -332,7 +415,15 @@ export class Game {
     audio.sfx.round(this.round);
 
     $('hudRound').textContent = `ROUND ${this.round + 1}/${ROUNDS}`;
-    $('qMeta').textContent = `ROUND ${this.round + 1} / ${ROUNDS}  ·  ${LABEL[q.type]}`;
+    $('qMeta').innerHTML = `
+      <span class="qtype t-${q.type}"><b>${TYPE_CODE[q.type]}</b>${LABEL[q.type]}</span>
+      <span class="qdiff" title="Difficulty">${difficultyDots(q.level || 1)}</span>
+      <span class="qround">${this.round + 1 === ROUNDS ? 'FINAL ROUND' : `ROUND ${this.round + 1}/${ROUNDS}`}</span>`;
+    const card = $('qcard');
+    card.dataset.type = q.type;
+    card.classList.remove('enter');
+    void card.offsetWidth;
+    card.classList.add('enter');
     $('qText').textContent = q.q;
     $('tryMsg').innerHTML = '';
     $('feedback').innerHTML = '';
@@ -359,6 +450,7 @@ export class Game {
 
     if (q.type === 'mcq') this.renderMcq(q);
     else this.renderInput(q);
+    this.renderHud();
 
     this.qStart = performance.now();
   }
@@ -557,13 +649,18 @@ export class Game {
     pop.addEventListener('animationend', () => pop.remove(), { once: true });
   }
 
-  computeAltitude(isFinal = false) {
+  isPerfectRun() {
+    return this.scores.length >= ROUNDS && this.scores.every((s) => s >= PERFECT);
+  }
+
+  // Altitude after the current round. The rooftop (1) is only reachable on the
+  // last round with a perfect run; otherwise the climb is capped per round.
+  computeAltitude() {
+    const isLastRound = this.round + 1 >= ROUNDS;
+    if (isLastRound && this.isPerfectRun()) return 1;
     const rawAlt = this.total() / (ROUNDS * ROOFTOP_AVG);
-    if (isFinal) {
-      return Math.max(0, Math.min(1, rawAlt));
-    }
-    const maxBeforeFinal = ((this.round + 1) / ROUNDS) * 0.84;
-    return Math.max(0, Math.min(maxBeforeFinal, rawAlt * 0.84));
+    const roundCap = ((this.round + 1) / ROUNDS) * MAX_NON_PERFECT;
+    return Math.max(0, Math.min(roundCap, rawAlt * MAX_NON_PERFECT));
   }
 
   reveal(score, msg) {
@@ -615,27 +712,34 @@ export class Game {
     if (bonus) setTimeout(() => audio.sfx.bonus(), 160);
 
     const pts = Math.round(score * 100);
-    const cls = score >= 0.75 ? 'good' : score > 0.25 ? 'mid' : 'bad';
-    const bonusTxt = bonus ? `<span class="bonus">+${Math.round(bonus * 100)} speed bonus (${elapsed.toFixed(1)}s)</span>` : '';
-    const ansTxt = q.type === 'mcq' && score < 1 ? '<span class="ans"></span>' : '';
-    $('feedback').innerHTML = `<span class="pts ${cls}">+${pts}</span> ${msg}${bonusTxt}${ansTxt}<span class="fact"></span>`;
+    const v = verdict(score);
+    const bonusTxt = bonus ? `<span class="bonus">⚡ +${Math.round(bonus * 100)} speed · ${elapsed.toFixed(1)}s</span>` : '';
+    const ansTxt = q.type === 'mcq' && score < 1 ? '<div class="ans"></div>' : '';
+    $('feedback').innerHTML = `
+      <div class="fb-head">
+        <span class="stamp ${v.cls}">${v.txt}</span>
+        <span class="pts ${v.cls}">+${pts}</span>
+        ${bonusTxt}
+      </div>
+      <div class="fb-msg">${msg}</div>
+      ${ansTxt}
+      <div class="fact"><b>DID YOU KNOW</b><span></span></div>`;
     if (ansTxt) $('feedback').querySelector('.ans').textContent = `Answer: ${q.answer}`;
-    $('feedback').querySelector('.fact').textContent = q.fact || '';
+    const factEl = $('feedback').querySelector('.fact');
+    factEl.querySelector('span').textContent = q.fact || '';
+    factEl.hidden = !q.fact;
+    this.renderHud();
 
     $('askView').hidden = true;
     $('resultView').hidden = false;
     $('qwrap').classList.add('dock');
 
     const isLastRound = this.round + 1 >= ROUNDS;
-    const nextAlt = Math.min(1, this.total() / (ROUNDS * ROOFTOP_AVG));
-    const isPerfectSoFar = isLastRound && this.scores.every((s) => s >= PERFECT);
-    this.scene.setTarget(nextAlt);
-    if (isPerfectSoFar || nextAlt >= 0.995) {
-      this.scene.setRoofArrived(true);
-    }
+    this.scene.setTarget(this.computeAltitude());
+    this.scene.setRoofArrived(isLastRound && this.isPerfectRun());
 
     const nb = $('nextBtn');
-    nb.textContent = this.round >= ROUNDS ? 'See the view ›' : 'Next ›';
+    nb.textContent = isLastRound ? 'See the view ›' : 'Next ›';
     setTimeout(() => {
       if (this.state === 'reveal') nb.hidden = false;
     }, 700);
@@ -644,6 +748,7 @@ export class Game {
   advance() {
     if (this.state !== 'reveal' || $('nextBtn').hidden) return;
     audio.sfx.click();
+    this.round++;
     this.nextRound();
   }
 
@@ -652,26 +757,26 @@ export class Game {
     $('timer').hidden = true;
     $('qwrap').hidden = true;
     const sum = this.total();
-    const alt = this.computeAltitude(true);
-    const perfect = this.scores.every((s) => s >= PERFECT);
+    this.round = ROUNDS - 1;
+    const alt = this.computeAltitude();
+    const perfect = this.isPerfectRun();
     const floorReached = Math.round(alt * FLOORS);
 
     this.account.gamesPlayed += 1;
+    this.newBest = floorReached > this.account.bestFloor && floorReached > 0;
     if (floorReached > this.account.bestFloor) {
       this.account.bestFloor = floorReached;
     }
     this.saveAccount();
 
     this.scene.setTarget(alt);
-    this.scene.setRoofArrived(perfect || alt >= 0.999);
+    this.scene.setRoofArrived(perfect);
 
     let wait = 2600;
     if (perfect) {
       wait = 9000;
       audio.sfx.heli();
       setTimeout(() => this.scene.startHeli(), 2600);
-    } else if (alt >= 0.999) {
-      setTimeout(() => audio.sfx.rooftop(), 2200);
     }
     setTimeout(() => this.showEnd(alt, sum, perfect), wait);
   }
@@ -681,25 +786,47 @@ export class Game {
     const base = this.scores.reduce((a, b) => a + b, 0);
     const bonusSum = this.bonuses.reduce((a, b) => a + b, 0);
     const title = perfect ? 'Perfect. Helicopter out.'
-      : alt >= 0.999 ? 'Rooftop. City lights.'
       : alt >= 0.85 ? 'First stars'
       : alt >= 0.6 ? 'Sunset'
       : alt >= 0.35 ? 'Golden hour'
       : 'Still daylight';
     const rows = this.scores
-      .map((s, i) => `<div><span>${i + 1}. ${LABEL[PLAN[i]].toLowerCase()}</span><span>${Math.round(s * 100)}${this.bonuses[i] ? ' +' + Math.round(this.bonuses[i] * 100) : ''}</span></div>`)
+      .map((sc, i) => {
+        const type = PLAN[i];
+        const v = verdict(sc);
+        const b = this.bonuses[i] ? `<em>+${Math.round(this.bonuses[i] * 100)}</em>` : '';
+        return `<div class="rr">
+          <span class="qtype t-${type} mini"><b>${TYPE_CODE[type]}</b></span>
+          <span class="rr-label">${LABEL[type].toLowerCase()}</span>
+          <span class="rr-bar"><i class="${v.cls}" style="width:${Math.round(sc * 100)}%"></i></span>
+          <span class="rr-pts">${Math.round(sc * 100)}${b}</span>
+        </div>`;
+      })
       .join('');
+    const floor = Math.round(alt * FLOORS);
+    const hits = this.scores.filter((x) => x >= 0.75).length;
     $('overlay').innerHTML = `
-      <div class="card">
-        <h1 class="logo" style="font-size:${perfect ? 18 : 22}px">${title}</h1>
-        <p class="tag">${this.escapeHtml(this.account.name)} &middot; Floor ${Math.round(alt * FLOORS)} of ${FLOORS} &middot; ${Math.round((base / ROUNDS) * 100)}% average${bonusSum ? ` &middot; +${Math.round(bonusSum * 100)} speed` : ''}</p>
+      <div class="card end-card${perfect ? ' perfect' : ''}">
+        <div class="end-kicker">RUN COMPLETE &middot; ${this.escapeHtml(this.account.name)}</div>
+        <h1 class="logo">${title}</h1>
+        <div class="end-floor">
+          <span class="ef-num">${floor}</span>
+          <span class="ef-of">/${FLOORS}<br>FLOOR</span>
+          ${this.newBest ? '<span class="new-best">NEW BEST</span>' : ''}
+        </div>
+        <div class="end-stats">
+          <div><span>SCORE</span><strong>${Math.round(sum * 100)}</strong></div>
+          <div><span>ACCURACY</span><strong>${Math.round((base / ROUNDS) * 100)}%</strong></div>
+          <div><span>HITS</span><strong>${hits}/${ROUNDS}</strong></div>
+          <div><span>SPEED</span><strong>+${Math.round(bonusSum * 100)}</strong></div>
+        </div>
         <div class="res">${rows}</div>
-        <button class="big" id="againBtn">PLAY AGAIN (ENTER)</button>
-        <button id="viewBtn" style="display:block;margin:10px auto 0">Admire the view</button>
+        <button class="title-cta" id="againBtn" type="button"><span class="cta-play" aria-hidden="true"></span><span>PLAY AGAIN</span></button>
+        <button id="viewBtn" class="ghost-btn" type="button">Admire the view</button>
       </div>`;
     $('againBtn').addEventListener('click', () => this.start());
     $('viewBtn').addEventListener('click', () => {
-      $('overlay').innerHTML = '<button class="big" id="againBtn" style="position:absolute;right:10px;bottom:10px;margin:0">PLAY AGAIN (ENTER)</button>';
+      $('overlay').innerHTML = '<button class="title-cta view-again" id="againBtn" type="button"><span class="cta-play" aria-hidden="true"></span><span>PLAY AGAIN</span></button>';
       $('againBtn').addEventListener('click', () => this.start());
     });
   }
