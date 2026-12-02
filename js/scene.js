@@ -58,6 +58,7 @@ const COAT_COLORS = [
   '#1e293b', '#0f172a', '#334155', '#475569', '#b45309',
   '#dc2626', '#0284c7', '#1d4ed8', '#047857', '#6d28d9', '#be185d', '#d97706',
 ];
+const SEDAN_COLORS = ['#e2e8f0', '#1e293b', '#b91c1c', '#1d4ed8', '#475569', '#0f766e'];
 const PANT_COLORS = ['#0f172a', '#1e293b', '#334155', '#1e3a5f', '#27272a'];
 
 export class Scene {
@@ -113,12 +114,35 @@ export class Scene {
       { x: this.tx + TW + 34, accent: '#fbbf24', trim: '#ea580c' },
     ];
 
+    // Two-lane traffic, mostly yellow cabs. Same speed within a lane so cars never overlap.
+    this.traffic = [];
+    const span = w + 140;
+    [{ lane: 0, dir: -1, speed: 21 }, { lane: 1, dir: 1, speed: 29 }].forEach((L, li) => {
+      let pos = hash(li, 21, 5) * 40;
+      let i = 0;
+      while (pos < span - 30) {
+        const r = hash(i, 22 + li, 5);
+        const kind = r < 0.74 ? 'taxi' : r < 0.9 ? 'sedan' : 'van';
+        const len = kind === 'van' ? 30 : 25;
+        this.traffic.push({
+          ...L,
+          offset: pos,
+          kind,
+          len,
+          body: SEDAN_COLORS[Math.floor(hash(i, 23 + li, 5) * SEDAN_COLORS.length)],
+        });
+        pos += len + 14 + hash(i, 24 + li, 5) * 46;
+        i++;
+      }
+      this.trafficSpan = span;
+    });
+
     const count = Math.max(14, Math.round(16 * (w / 480)));
-    const span = w + 60;
+    const pspan = w + 60;
     this.pedestrians = Array.from({ length: count }, (_, i) => ({
       speed: 9 + hash(i, 11, 3) * 8,
       dir: i % 2 === 0 ? 1 : -1,
-      offset: (i / count) * span + hash(i, 12, 3) * 18,
+      offset: (i / count) * pspan + hash(i, 12, 3) * 18,
       skin: SKINS[i % SKINS.length],
       coat: COAT_COLORS[i % COAT_COLORS.length],
       pants: PANT_COLORS[i % PANT_COLORS.length],
@@ -376,33 +400,14 @@ export class Scene {
         c.fillRect(x, roadY + 7, 14, 1.5);
       }
 
-      const cabX = ((this.t * 26) % (W + 140)) - 70;
-      const cabY = roadY + 2;
-      c.fillStyle = 'rgba(0, 0, 0, 0.35)';
-      c.beginPath();
-      c.roundRect(cabX + 1, cabY + 7.5, 24, 2.5, 1.2);
-      c.fill();
-
-      c.fillStyle = '#facc15';
-      c.beginPath();
-      c.roundRect(cabX, cabY + 3, 25, 5, 1.8);
-      c.roundRect(cabX + 5, cabY, 13, 4, 2);
-      c.fill();
-
-      c.fillStyle = '#1e293b';
-      c.fillRect(cabX + 6.5, cabY + 1, 4.5, 2.2);
-      c.fillRect(cabX + 12, cabY + 1, 4.5, 2.2);
-
-      c.fillStyle = '#fef9c3';
-      c.fillRect(cabX + 10, cabY - 1.2, 3, 1.2);
-      c.fillStyle = '#fef08a';
-      c.fillRect(cabX + 24, cabY + 4.5, 1.5, 1.5);
-
-      c.fillStyle = '#0f172a';
-      c.beginPath();
-      c.arc(cabX + 5.5, cabY + 8, 2, 0, Math.PI * 2);
-      c.arc(cabX + 19.5, cabY + 8, 2, 0, Math.PI * 2);
-      c.fill();
+      // far lane first, then near lane on top
+      for (const v of this.traffic) {
+        const travel = (v.offset + this.t * v.speed) % this.trafficSpan;
+        const x = v.dir > 0 ? travel - 70 : W + 70 - travel - v.len;
+        const y = v.lane === 0 ? roadY - 1 : roadY + 6;
+        if (x > W + 4 || x + v.len < -4) continue;
+        this.drawVehicle(c, x, y, v, alt);
+      }
     }
 
     const lampPositions = [this.tx - 78, this.tx + TW + 78];
@@ -428,6 +433,91 @@ export class Scene {
       c.arc(lx, gy - 27, 2.2, 0, Math.PI * 2);
       c.fill();
     }
+  }
+
+  drawVehicle(c, x, y, v, alt) {
+    c.save();
+    // Art is drawn facing right; mirror for the left-bound lane.
+    if (v.dir < 0) {
+      c.translate(x + v.len, 0);
+      c.scale(-1, 1);
+      x = 0;
+    }
+    const night = smooth(0.4, 0.9, alt);
+    const L = v.len;
+
+    c.fillStyle = 'rgba(0, 0, 0, 0.35)';
+    c.beginPath();
+    c.roundRect(x + 1, y + 7.5, L - 1, 2.5, 1.2);
+    c.fill();
+
+    if (v.kind === 'van') {
+      c.fillStyle = v.body;
+      c.beginPath();
+      c.roundRect(x, y - 1, L - 6, 9, 1.5);
+      c.roundRect(x + L - 8, y + 2, 8, 6, 1.8);
+      c.fill();
+      c.fillStyle = '#1e293b';
+      c.fillRect(x + L - 6.5, y + 3, 4, 2.2);
+      c.fillStyle = 'rgba(255, 255, 255, 0.18)';
+      c.fillRect(x + 2, y + 2.5, L - 11, 1);
+    } else {
+      const body = v.kind === 'taxi' ? '#facc15' : v.body;
+      c.fillStyle = body;
+      c.beginPath();
+      c.roundRect(x, y + 3, L, 5, 1.8);
+      c.roundRect(x + 5, y, 13, 4, 2);
+      c.fill();
+
+      c.fillStyle = '#1e293b';
+      c.fillRect(x + 6.5, y + 1, 4.5, 2.2);
+      c.fillRect(x + 12, y + 1, 4.5, 2.2);
+
+      if (v.kind === 'taxi') {
+        // checker stripe + roof light
+        for (let i = 0; i < 9; i++) {
+          c.fillStyle = i % 2 ? '#111827' : '#fde68a';
+          c.fillRect(x + 4 + i * 1.8, y + 5.2, 1.8, 0.9);
+        }
+        c.fillStyle = night > 0.3 ? '#fffbeb' : '#fef9c3';
+        c.fillRect(x + 10, y - 1.4, 3.4, 1.4);
+        if (night > 0.3) {
+          c.fillStyle = `rgba(254, 240, 138, ${0.35 * night})`;
+          c.fillRect(x + 8.5, y - 2.6, 6.4, 3.2);
+        }
+      } else {
+        c.fillStyle = 'rgba(255, 255, 255, 0.18)';
+        c.fillRect(x + 2, y + 3.6, L - 4, 0.8);
+      }
+    }
+
+    // headlight / taillight
+    c.fillStyle = '#fef08a';
+    c.fillRect(x + L - 1, y + 4.5, 1.5, 1.5);
+    c.fillStyle = '#ef4444';
+    c.fillRect(x - 0.5, y + 4.5, 1.2, 1.4);
+    if (night > 0.2) {
+      const g = c.createLinearGradient(x + L, 0, x + L + 16, 0);
+      g.addColorStop(0, `rgba(254, 240, 138, ${0.4 * night})`);
+      g.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(x + L, y + 4.5);
+      c.lineTo(x + L + 16, y + 2.5);
+      c.lineTo(x + L + 16, y + 8.5);
+      c.lineTo(x + L, y + 6);
+      c.fill();
+    }
+
+    c.fillStyle = '#0f172a';
+    c.beginPath();
+    c.arc(x + 5.5, y + 8, 2, 0, Math.PI * 2);
+    c.arc(x + L - 5.5, y + 8, 2, 0, Math.PI * 2);
+    c.fill();
+    c.fillStyle = '#64748b';
+    c.fillRect(x + 5, y + 7.5, 1, 1);
+    c.fillRect(x + L - 6, y + 7.5, 1, 1);
+    c.restore();
   }
 
   drawHalalCarts(c, alt) {
