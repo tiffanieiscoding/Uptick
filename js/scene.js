@@ -1,6 +1,13 @@
+import { buildLayouts, drawZone } from './floors.js';
 export const WORLD = 1200;
 const TOP = WORLD + 70;
-const TW = 96;
+// Tower geometry (world px). Floors are 20 px tall above a 50 px lobby.
+const LOBBY = 50;
+const FH = 20;
+const NFLOORS = Math.round((TOP - LOBBY) / FH);
+const SHAFT_W = 26;
+const CAR_W = 20;
+const CAR_H = 19;
 // Rooftop arrival: the cabin overshoots the roof by ARRIVE_OVER px, holds, then levels.
 const ARRIVE_OVER = 9;
 const ARRIVE_HOLD = 1;
@@ -71,6 +78,8 @@ export class Scene {
     this.look = { skin: 3, hair: 1 };
     this.heli = null;
     this.roofArrived = false;
+    this.visited = new Set();
+    this.hereFloor = -1;
     this.carts = [];
     this.pedestrians = [];
     this.resize(canvas.width, canvas.height);
@@ -85,12 +94,19 @@ export class Scene {
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.ctx.imageSmoothingEnabled = true;
 
-    this.tx = Math.round(w / 2 - TW / 2);
+    this.TW = Math.max(110, Math.min(196, Math.round((w * 0.42) / 2) * 2));
+    this.tx = Math.round(w / 2 - this.TW / 2);
+    this.shaftX = Math.round(this.tx + this.TW / 2 - SHAFT_W / 2);
+    this.zones = [
+      { x: this.tx + 3, w: this.shaftX - 1 - (this.tx + 3) },
+      { x: this.shaftX + SHAFT_W + 1, w: this.tx + this.TW - 3 - (this.shaftX + SHAFT_W + 1) },
+    ];
+    this.layouts = buildLayouts(NFLOORS, Math.min(this.zones[0].w, this.zones[1].w));
     this.groundY = Math.round(h - 28);
     // Screen Y of the cabin floor once it has left the street (centered vertically).
     this.cabY = Math.round(h * 0.5);
     // Camera height at alt = 1: the cabin floor lands exactly on the roof.
-    this.camRoof = TOP - this.groundY + this.cabY;
+    this.camRoof = TOP + 5 - this.groundY + this.cabY;
     const k = h / 270;
     this.layers = [
       { key: 'far',  par: 0.08, wins: 'dots', blds: genLayer(11, w, 16, 32, 95 * k, 185 * k, false) },
@@ -111,7 +127,7 @@ export class Scene {
 
     this.carts = [
       { x: this.tx - 54, accent: '#f59e0b', trim: '#dc2626' },
-      { x: this.tx + TW + 34, accent: '#fbbf24', trim: '#ea580c' },
+      { x: this.tx + this.TW + 34, accent: '#fbbf24', trim: '#ea580c' },
     ];
 
     // Two-lane traffic, mostly yellow cabs. Same speed within a lane so cars never overlap.
@@ -159,6 +175,8 @@ export class Scene {
     this.heli = null;
     this.roofArrived = false;
     this.arrive = null;
+    this.visited = new Set();
+    this.hereFloor = -1;
   }
   setTarget(v) { this.target = clamp(v); }
   setLook(look) { this.look = { ...look }; }
@@ -174,12 +192,31 @@ export class Scene {
   startHeli() { this.heli = { t: 0 }; }
   get heliDone() { return !!this.heli && this.heli.t >= 1; }
 
+  // World y of the cabin floor for a given altitude (once it has left the street).
+  cabinWorld(alt) { return alt * this.camRoof + this.groundY - this.cabY; }
+
+  // Make the elevator stop exactly level with a floor.
+  snapTarget(v) {
+    if (v < 0.14 || v >= 0.999 || this.arrive) return v;
+    const k = Math.max(0, Math.min(NFLOORS - 1, Math.round((this.cabinWorld(v) - LOBBY) / FH)));
+    return (LOBBY + k * FH - this.groundY + this.cabY) / this.camRoof;
+  }
+
   update(dt) {
     this.t += dt;
-    const d = this.target - this.alt;
-    if (Math.abs(d) > 0.0005) {
+    const d = this.snapTarget(this.target) - this.alt;
+    if (Math.abs(d) > 0.0002) {
       const step = Math.max(Math.abs(d) * Math.min(1, dt * 1.6), 0.02 * dt);
       this.alt += Math.sign(d) * Math.min(Math.abs(d), step);
+    }
+    this.hereFloor = -1;
+    if (Math.abs(d) < 0.0006 && this.alt >= 0.14 && !this.arrive) {
+      const wf = this.cabinWorld(this.alt);
+      const k = Math.round((wf - LOBBY) / FH);
+      if (k >= 0 && k < NFLOORS && Math.abs(wf - (LOBBY + k * FH)) < 1.2) {
+        this.visited.add(k);
+        this.hereFloor = k;
+      }
     }
     if (this.heli) this.heli.t = Math.min(1, this.heli.t + dt / 7);
     this.updateArrival(dt);
@@ -410,7 +447,7 @@ export class Scene {
       }
     }
 
-    const lampPositions = [this.tx - 78, this.tx + TW + 78];
+    const lampPositions = [this.tx - 78, this.tx + this.TW + 78];
     const glowAlpha = 0.2 + smooth(0.35, 0.9, alt) * 0.65;
     for (const lx of lampPositions) {
       if (lx < 4 || lx > W - 4) continue;
@@ -651,66 +688,113 @@ export class Scene {
   }
 
   drawTower(c, alt) {
-    const { tx } = this;
-    const top = Math.max(0, this.sy(TOP));
-    const bot = Math.min(this.H, this.sy(0));
-    if (bot <= top) return;
+    const { tx, TW, H } = this;
+    const top = this.sy(TOP);
+    const bot = this.sy(LOBBY - 2);
+    if (bot <= 0 || top >= H) return;
 
     const frameCol = colorAt('tower', alt);
-    const glassCol = colorAt('glass', alt);
-    const on = colorAt('winOn', alt);
-    const off = colorAt('winOff', alt);
-    const lit = this.litProb(alt);
+    const night = smooth(0.45, 0.95, alt);
 
     c.fillStyle = frameCol;
     c.beginPath();
-    c.roundRect(tx, top, TW, bot - top, [4, 4, 0, 0]);
+    c.roundRect(tx, Math.max(-6, top), TW, Math.min(H + 6, bot) - Math.max(-6, top), [4, 4, 0, 0]);
     c.fill();
 
-    const bayW = 24;
-    const bayOffsets = [6, 36, 66];
-    for (const bx of bayOffsets) {
-      c.fillStyle = glassCol;
-      c.fillRect(tx + bx, top + 6, bayW, bot - top - 6);
+    const base = this.camY + this.groundY;
+    const k0 = Math.max(0, Math.floor((base - H - LOBBY) / FH) - 1);
+    const k1 = Math.min(NFLOORS - 1, Math.ceil((base - LOBBY) / FH) + 1);
+
+    for (let k = k0; k <= k1; k++) {
+      const fy = this.sy(LOBBY + k * FH);
+      const ceil = this.sy(LOBBY + (k + 1) * FH - 2);
+      if (fy < -2 || ceil > H + 2) continue;
+      const here = this.hereFloor === k;
+      const visited = this.visited.has(k);
+
+      this.zones.forEach((z, side) => {
+        const randomLit = hash(k, side, 99) < 0.08 + 0.5 * night;
+        const lit = visited || here || randomLit;
+        const occupied = visited || here || (randomLit && hash(k, side, 98) < 0.6);
+        drawZone(c, this.layouts[k][side], z.x, z.w, fy, ceil, lit, occupied, SKINS, this.t);
+
+        // light / darkness over the room
+        const dark = lit ? (visited || here ? 0 : 0.12 * night) : 0.16 + 0.62 * night;
+        if (dark > 0.01) {
+          c.fillStyle = `rgba(8, 12, 24, ${dark})`;
+          c.fillRect(z.x, ceil, z.w, fy - ceil);
+        }
+        if (here) {
+          c.fillStyle = 'rgba(254, 240, 138, 0.12)';
+          c.fillRect(z.x, ceil, z.w, fy - ceil);
+        }
+        // glass: tint + one diagonal reflection per room
+        c.fillStyle = `rgba(147, 197, 253, ${0.1 - 0.06 * night})`;
+        c.fillRect(z.x, ceil, z.w, fy - ceil);
+        const rx = z.x + hash(k, side, 97) * z.w;
+        c.fillStyle = `rgba(255, 255, 255, ${0.07 - 0.05 * night})`;
+        c.beginPath();
+        c.moveTo(rx, fy);
+        c.lineTo(rx + 5, fy);
+        c.lineTo(rx + 12, ceil);
+        c.lineTo(rx + 7, ceil);
+        c.fill();
+        // mullions
+        c.fillStyle = frameCol;
+        for (let mx = z.x + 26; mx < z.x + z.w - 4; mx += 26) c.fillRect(mx, ceil, 1.2, fy - ceil);
+      });
+
+      // slab above this floor
+      c.fillStyle = frameCol;
+      c.fillRect(tx, ceil - 2, TW, 2);
+      c.fillStyle = 'rgba(255, 255, 255, 0.10)';
+      c.fillRect(tx, ceil - 2, TW, 0.6);
     }
+
+    this.drawShaft(c, alt, Math.max(-2, top), Math.min(H + 2, bot), k0, k1, frameCol);
 
     c.fillStyle = 'rgba(255, 255, 255, 0.10)';
-    c.fillRect(tx, top, 1.5, bot - top);
-    c.fillRect(tx + 33, top + 4, 1, bot - top - 4);
-    c.fillRect(tx + 63, top + 4, 1, bot - top - 4);
+    c.fillRect(tx, Math.max(0, top), 1.5, Math.min(H, bot) - Math.max(0, top));
     c.fillStyle = 'rgba(0, 0, 0, 0.35)';
-    c.fillRect(tx + TW - 2, top, 2, bot - top);
+    c.fillRect(tx + TW - 2, Math.max(0, top), 2, Math.min(H, bot) - Math.max(0, top));
+  }
 
-    const j0 = Math.max(5, Math.floor((this.camY + this.groundY - bot) / 10) - 1);
-    const j1 = Math.min(Math.floor(TOP / 10) - 1, Math.ceil((this.camY + this.groundY - top) / 10) + 1);
-    for (let j = j0; j <= j1; j++) {
-      const y = this.sy(j * 10) - 6;
-      if (y < top + 4 || y > bot - 6) continue;
-
-      c.fillStyle = frameCol;
-      c.fillRect(tx + 4, y + 6, TW - 8, 2);
-
-      for (let b = 0; b < 3; b++) {
-        for (let w = 0; w < 3; w++) {
-          const wx = tx + bayOffsets[b] + 2 + w * 7;
-          const isOn = hash(b * 3 + w, j, 99) < lit;
-          c.fillStyle = isOn ? on : off;
-          c.globalAlpha = isOn ? 0.88 : 0.42;
-          c.fillRect(wx, y, 5, 5);
-        }
-      }
+  drawShaft(c, alt, y0, y1, k0, k1, frameCol) {
+    const x = this.shaftX;
+    c.fillStyle = '#0b1220';
+    c.fillRect(x, y0, SHAFT_W, y1 - y0);
+    c.fillStyle = '#1e293b';
+    c.fillRect(x + 4, y0, SHAFT_W - 8, y1 - y0);
+    c.fillStyle = '#475569';
+    c.fillRect(x + 2, y0, 1, y1 - y0);
+    c.fillRect(x + SHAFT_W - 3, y0, 1, y1 - y0);
+    for (let k = k0; k <= k1; k++) {
+      const fy = this.sy(LOBBY + k * FH);
+      const ceil = this.sy(LOBBY + (k + 1) * FH - 2);
+      if (fy < -2 || ceil > this.H + 2) continue;
+      // landing sill + floor indicator
+      c.fillStyle = '#334155';
+      c.fillRect(x, fy - 0.8, SHAFT_W, 0.8);
+      c.fillStyle = this.visited.has(k) ? '#4ade80' : '#334155';
+      c.fillRect(x + SHAFT_W / 2 - 1, ceil + 1, 2, 1);
     }
-    c.globalAlpha = 1;
+    // glass front of the shaft
+    c.fillStyle = 'rgba(148, 197, 255, 0.07)';
+    c.fillRect(x, y0, SHAFT_W, y1 - y0);
+    c.fillStyle = frameCol;
+    c.fillRect(x - 1, y0, 1.5, y1 - y0);
+    c.fillRect(x + SHAFT_W - 0.5, y0, 1.5, y1 - y0);
+    c.fillStyle = 'rgba(255, 255, 255, 0.12)';
+    c.fillRect(x + 5, y0, 0.8, y1 - y0);
   }
 
   drawLobbyEntrance(c, alt) {
-    const { H, tx } = this;
+    const { H, tx, TW } = this;
     const gy = this.sy(0);
-    const lobbyTop = this.sy(48);
+    const lobbyTop = this.sy(LOBBY - 2);
     if (lobbyTop >= H || gy <= 0) return;
 
     const frameCol = colorAt('tower', alt);
-
     c.fillStyle = frameCol;
     c.fillRect(tx, lobbyTop, TW, gy - lobbyTop);
 
@@ -719,41 +803,63 @@ export class Scene {
     lobbyGrad.addColorStop(0.55, '#475569');
     lobbyGrad.addColorStop(1, '#785a32');
     c.fillStyle = lobbyGrad;
-    c.fillRect(tx + 5, lobbyTop + 4, TW - 10, gy - lobbyTop - 4);
+    c.fillRect(tx + 4, lobbyTop + 4, TW - 8, gy - lobbyTop - 4);
 
+    // sign band
+    const signY = lobbyTop + 6;
+    const signH = 10;
+    c.fillStyle = '#0f172a';
+    c.beginPath();
+    c.roundRect(tx + 7, signY, TW - 14, signH, 2);
+    c.fill();
+    c.strokeStyle = '#94a3b8';
+    c.lineWidth = 1;
+    c.stroke();
+    c.fillStyle = '#f8fafc';
+    c.font = '700 6.5px "Plus Jakarta Sans", Inter, sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText('UPTICK', tx + TW / 2, signY + signH / 2 + 0.3);
+    c.textBaseline = 'alphabetic';
+
+    const bandY = signY + signH + 2;
     c.fillStyle = frameCol;
-    for (const mx of [tx + 24, tx + 48, tx + 72]) {
-      c.fillRect(mx, lobbyTop + 4, 2, gy - lobbyTop - 4);
-    }
-    c.fillRect(tx + 5, lobbyTop + 20, TW - 10, 2);
+    c.fillRect(tx + 4, bandY, TW - 8, 1.6);
 
-    const lampXs = [tx + 15, tx + 36, tx + 60, tx + 81];
-    for (const lx of lampXs) {
+    // pendant lights
+    const nl = Math.max(3, Math.round(TW / 26));
+    for (let i = 0; i < nl; i++) {
+      const lx = tx + (TW / nl) * (i + 0.5);
+      if (Math.abs(lx - (this.shaftX + SHAFT_W / 2)) < SHAFT_W / 2 + 4) continue;
       c.strokeStyle = 'rgba(15, 23, 42, 0.7)';
       c.lineWidth = 0.8;
       c.beginPath();
-      c.moveTo(lx, lobbyTop + 22);
-      c.lineTo(lx, lobbyTop + 27);
+      c.moveTo(lx, bandY + 1.6);
+      c.lineTo(lx, bandY + 5);
       c.stroke();
-
-      const pg = c.createRadialGradient(lx, lobbyTop + 28, 0.5, lx, lobbyTop + 28, 6);
+      const pg = c.createRadialGradient(lx, bandY + 6, 0.5, lx, bandY + 6, 6);
       pg.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
       pg.addColorStop(1, 'rgba(254, 240, 138, 0)');
       c.fillStyle = pg;
       c.beginPath();
-      c.arc(lx, lobbyTop + 28, 6, 0, Math.PI * 2);
+      c.arc(lx, bandY + 6, 6, 0, Math.PI * 2);
       c.fill();
     }
 
+    // elevator alcove down to the street
+    this.drawShaft(c, alt, bandY + 1.6, gy, 1, 0, frameCol);
+
+    // glass doors on both sides of the elevator
     const doorW = 18;
     const doorH = 18;
     const doorY = gy - doorH;
-    for (const dx of [tx + 27, tx + 51]) {
+    const leftDoor = Math.round((tx + this.shaftX) / 2 - doorW / 2);
+    const rightDoor = Math.round((this.shaftX + SHAFT_W + tx + TW) / 2 - doorW / 2);
+    for (const dx of [leftDoor, rightDoor]) {
       c.fillStyle = 'rgba(226, 232, 240, 0.25)';
       c.beginPath();
       c.roundRect(dx, doorY, doorW, doorH, [3, 3, 0, 0]);
       c.fill();
-
       c.strokeStyle = '#cbd5e1';
       c.lineWidth = 1.2;
       c.beginPath();
@@ -761,7 +867,6 @@ export class Scene {
       c.moveTo(dx + doorW / 2, doorY);
       c.lineTo(dx + doorW / 2, gy);
       c.stroke();
-
       c.strokeStyle = 'rgba(248, 250, 252, 0.75)';
       c.lineWidth = 0.9;
       c.beginPath();
@@ -773,29 +878,7 @@ export class Scene {
     c.fillStyle = '#e2e8f0';
     c.font = '600 5px Inter, system-ui, sans-serif';
     c.textAlign = 'center';
-    c.fillText('1585', tx + 14, gy - 8);
-
-    const signW = TW - 14;
-    const signH = 10;
-    const signX = tx + 7;
-    const signY = lobbyTop + 11;
-
-    c.fillStyle = '#0f172a';
-    c.beginPath();
-    c.roundRect(signX, signY, signW, signH, 2);
-    c.fill();
-
-    c.strokeStyle = '#94a3b8';
-    c.lineWidth = 1;
-    c.beginPath();
-    c.roundRect(signX, signY, signW, signH, 2);
-    c.stroke();
-
-    c.fillStyle = '#f8fafc';
-    c.font = '700 6.5px "Plus Jakarta Sans", Inter, sans-serif';
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    c.fillText('UPTICK', tx + TW / 2, signY + signH / 2 + 0.3);
+    c.fillText('1585', leftDoor - 8 > tx + 6 ? leftDoor - 8 : leftDoor + doorW / 2, gy - 8);
   }
 
   drawRoof(c, alt) {
@@ -805,14 +888,14 @@ export class Scene {
 
     c.fillStyle = colorAt('tower', alt);
     c.beginPath();
-    c.roundRect(tx - 6, y - 5, TW + 12, 6, 2);
+    c.roundRect(tx - 6, y - 5, this.TW + 12, 6, 2);
     c.fill();
 
     c.fillStyle = 'rgba(255, 255, 255, 0.22)';
-    c.fillRect(tx - 6, y - 5, TW + 12, 1.2);
+    c.fillRect(tx - 6, y - 5, this.TW + 12, 1.2);
 
     c.fillStyle = '#fbbf24';
-    const hx = tx + TW / 2 - 6;
+    const hx = tx + Math.round(this.TW * 0.74) - 6;
     c.fillRect(hx, y - 13, 1.8, 8);
     c.fillRect(hx + 10, y - 13, 1.8, 8);
     c.fillRect(hx, y - 9.8, 11.8, 1.8);
@@ -931,47 +1014,66 @@ export class Scene {
     c.fill();
   }
 
+  get carX() { return this.shaftX + (SHAFT_W - CAR_W) / 2; }
+
   drawCabin(c) {
-    const cx = this.tx + TW / 2 - 10;
+    const x = this.carX;
     const climbLift = smooth(0, 0.14, this.alt) * (this.groundY - this.cabY);
     const onRoof = this.onRoof;
     const heliTakesHer = this.heli && this.heli.t > 0.4;
+    const floorY = onRoof ? this.sy(TOP) - 5 : this.groundY - climbLift;
 
-    if (onRoof) {
-      const roofY = this.sy(TOP) - 5;
-      c.fillStyle = 'rgba(203, 213, 225, 0.45)';
-      c.fillRect(cx + 10, 0, 1, Math.max(0, roofY - 32));
-      if (!heliTakesHer) {
-        this.drawCharacter(c, cx + 5, roofY - 15);
-      }
-      return;
+    this.drawCar(c, x, floorY, !onRoof && !heliTakesHer);
+    if (onRoof && !heliTakesHer) {
+      this.drawCharacter(c, x + CAR_W + 3, floorY - 15.3);
     }
+  }
 
-    const cy = this.groundY - 32 - climbLift;
-    c.fillStyle = 'rgba(203, 213, 225, 0.55)';
-    c.fillRect(cx + 10, 0, 1, cy);
+  drawCar(c, x, floorY, withChar) {
+    const y = floorY - CAR_H;
+    const g = c.createLinearGradient(0, y, 0, floorY);
+    g.addColorStop(0, '#fff7d6');
+    g.addColorStop(1, '#f5d78e');
+    c.fillStyle = g;
+    c.fillRect(x, y, CAR_W, CAR_H);
+    c.fillStyle = 'rgba(120, 80, 20, 0.18)';
+    c.fillRect(x + 1, y + 2, CAR_W - 2, 0.5);
+    c.fillRect(x + CAR_W / 2 - 0.25, y + 2.5, 0.5, CAR_H - 3);
+    c.fillStyle = '#a8a29e';
+    c.fillRect(x + 1, floorY - 7, CAR_W - 2, 0.7);
 
-    c.fillStyle = 'rgba(226, 232, 240, 0.20)';
+    if (withChar) this.drawCharacter(c, x + CAR_W / 2 - 5, floorY - 16);
+
+    // glass front + reflection
+    c.fillStyle = 'rgba(186, 230, 253, 0.16)';
+    c.fillRect(x, y, CAR_W, CAR_H);
+    c.fillStyle = 'rgba(255, 255, 255, 0.28)';
     c.beginPath();
-    c.roundRect(cx, cy, 20, 32, 4);
+    c.moveTo(x + 2, floorY);
+    c.lineTo(x + 4, floorY);
+    c.lineTo(x + 9, y);
+    c.lineTo(x + 7, y);
     c.fill();
 
-    c.strokeStyle = 'rgba(248, 250, 252, 0.75)';
-    c.lineWidth = 1.2;
-    c.beginPath();
-    c.roundRect(cx + 0.5, cy + 0.5, 19, 31, 3.5);
-    c.stroke();
+    c.strokeStyle = '#cbd5e1';
+    c.lineWidth = 1;
+    c.strokeRect(x + 0.5, y + 0.5, CAR_W - 1, CAR_H - 1);
 
-    if (!heliTakesHer) {
-      const bob = this.moving ? Math.sin(this.t * 14) * 1.1 : 0;
-      this.drawCharacter(c, cx + 5, cy + 12 + bob);
-    }
+    // header with floor indicator, and sill
+    c.fillStyle = '#94a3b8';
+    c.fillRect(x - 1, y - 3, CAR_W + 2, 3);
+    c.fillStyle = '#0f172a';
+    c.fillRect(x + CAR_W / 2 - 3, y - 2.4, 6, 1.8);
+    c.fillStyle = this.moving ? '#fbbf24' : '#4ade80';
+    c.fillRect(x + CAR_W / 2 - 1.6, y - 2, 3.2, 1);
+    c.fillStyle = '#94a3b8';
+    c.fillRect(x - 1, floorY, CAR_W + 2, 1.4);
   }
 
   drawHeli(c) {
     const t = this.heli.t;
     const roofY = this.sy(TOP);
-    const hx = this.tx + TW / 2;
+    const hx = this.carX + CAR_W + 8;
     let x, y;
     if (t < 0.35) { const k = t / 0.35; x = lerp(this.W + 60, hx, 1 - Math.pow(1 - k, 3)); y = roofY - 50; }
     else if (t < 0.5) { x = hx; y = roofY - 50 + Math.sin(this.t * 6) * 1; }

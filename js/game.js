@@ -654,6 +654,12 @@ export class Game {
     pop.querySelector('.sp-num').addEventListener('animationend', () => pop.remove(), { once: true });
   }
 
+  isPerfectRun() {
+    return this.scores.length >= ROUNDS && this.scores.every((s) => s >= PERFECT);
+  }
+
+  // Altitude after the current round. The rooftop (1) is only reachable on the
+  // last round with a perfect run; otherwise the climb is capped per round.
   computeAltitude() {
     const isLastRound = this.round + 1 >= ROUNDS;
     if (isLastRound && this.isPerfectRun()) return 1;
