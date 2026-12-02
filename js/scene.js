@@ -115,11 +115,13 @@ export class Scene {
     this.cabY = Math.round(h * 0.5);
     // Camera height at alt = 1: the cabin floor lands exactly on the roof.
     this.camRoof = TOP + 5 - this.groundY + this.cabY;
-    const k = h / 270;
+    // Skyline layers with real building heights (world px, the main tower is ~1270).
+    // `par` is the perspective scale: farther layers look smaller and move less,
+    // so from the street the neighbours tower over you and from the top they sit below.
     this.layers = [
-      { key: 'far',  par: 0.08, wins: 'dots', blds: genLayer(11, w, 16, 32, 95 * k, 185 * k, false) },
-      { key: 'mid',  par: 0.28, wins: 'full', blds: genLayer(23, w, 24, 46, 55 * k, 125 * k, false) },
-      { key: 'near', par: 0.65, wins: 'full', blds: genLayer(37, w, 28, 52, 28 * k, 68 * k, true) },
+      { key: 'far',  par: 0.14, wins: 'dots', blds: genLayer(11, w, 16, 32, 420, 1000, false) },
+      { key: 'mid',  par: 0.32, wins: 'full', blds: genLayer(23, w, 24, 46, 320, 900, false) },
+      { key: 'near', par: 0.6,  wins: 'full', blds: genLayer(37, w, 28, 52, 180, 700, true) },
     ];
     const area = (w * h) / (480 * 270);
     this.stars = Array.from({ length: Math.round(75 * area) }, (_, i) => ({
@@ -287,6 +289,13 @@ export class Scene {
     }
   }
 
+  // Perspective projection for a background layer: eye level is the cabin,
+  // a building of world height wy at scale `par` (1 = main tower plane).
+  layerY(wy, par) {
+    const eye = this.camY + this.groundY - this.cabY;
+    return Math.round(this.cabY + (eye - wy) * par);
+  }
+
   sy(wy, par = 1) {
     return Math.round(this.groundY - (wy - this.camY * par));
   }
@@ -397,7 +406,7 @@ export class Scene {
     const off = colorAt('winOff', alt);
     const lit = this.litProb(alt);
     for (const b of layer.blds) {
-      const top = this.sy(b.h, layer.par);
+      const top = this.layerY(b.h, layer.par);
       if (top >= H) continue;
       c.fillStyle = base;
       c.beginPath();
