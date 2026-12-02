@@ -536,6 +536,10 @@ html, body {
 
 .score-pop.gold { --c: #fde047; --edge: #92400e; --glow: rgba(250, 204, 21, 0.55); }
 .score-pop.green { --c: #4ade80; --edge: #14532d; --glow: rgba(74, 222, 128, 0.5); }
+.score-pop.pink { --c: #f472b6; --edge: #831843; --glow: rgba(244, 114, 182, 0.55); }
+.score-pop.cyan { --c: #22d3ee; --edge: #164e63; --glow: rgba(34, 211, 238, 0.5); }
+.score-pop.violet { --c: #c084fc; --edge: #4c1d95; --glow: rgba(192, 132, 252, 0.55); }
+.score-pop.orange { --c: #fb923c; --edge: #7c2d12; --glow: rgba(251, 146, 60, 0.55); }
 
 .sp-num {
   position: absolute;

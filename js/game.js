@@ -633,7 +633,10 @@ export class Game {
     this.lastPopSpot = idx;
     const spot = spots[idx];
 
-    const tier = points >= 100 ? 'gold' : points >= 50 ? 'green' : 'white';
+    // Cycle through the palette so consecutive pops never share a color.
+    const POP_COLORS = ['gold', 'green', 'pink', 'cyan', 'violet', 'orange'];
+    this.popColor = ((this.popColor ?? Math.floor(Math.random() * POP_COLORS.length)) + 1) % POP_COLORS.length;
+    const tier = POP_COLORS[this.popColor];
     const pop = document.createElement('div');
     pop.className = `score-pop ${tier}`;
     pop.style.left = `${spot.x + (Math.random() - 0.5) * 3}%`;
