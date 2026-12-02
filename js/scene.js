@@ -1,6 +1,10 @@
 export const WORLD = 1200;
 const TOP = WORLD + 70;
 const TW = 96;
+// Rooftop arrival: the cabin overshoots the roof by ARRIVE_OVER px, holds, then levels.
+const ARRIVE_OVER = 9;
+const ARRIVE_HOLD = 1;
+const ARRIVE_SETTLE = 0.55;
 
 export const SKINS = ['#ffdbb4', '#e8b48a', '#c68642', '#8d5524', '#5c3a21', '#3b2417'];
 
@@ -82,6 +86,10 @@ export class Scene {
 
     this.tx = Math.round(w / 2 - TW / 2);
     this.groundY = Math.round(h - 28);
+    // Screen Y of the cabin floor once it has left the street (centered vertically).
+    this.cabY = Math.round(h * 0.5);
+    // Camera height at alt = 1: the cabin floor lands exactly on the roof.
+    this.camRoof = TOP - this.groundY + this.cabY;
     const k = h / 270;
     this.layers = [
       { key: 'far',  par: 0.08, wins: 'dots', blds: genLayer(11, w, 16, 32, 95 * k, 185 * k, false) },
@@ -121,12 +129,24 @@ export class Scene {
     }));
   }
 
-  reset() { this.alt = 0; this.target = 0; this.heli = null; this.roofArrived = false; }
+  reset() {
+    this.alt = 0;
+    this.target = 0;
+    this.heli = null;
+    this.roofArrived = false;
+    this.arrive = null;
+  }
   setTarget(v) { this.target = clamp(v); }
   setLook(look) { this.look = { ...look }; }
-  setRoofArrived(v) { this.roofArrived = !!v; }
+  setRoofArrived(v) {
+    this.roofArrived = !!v;
+    if (!this.roofArrived) this.arrive = null;
+    else if (!this.arrive) this.arrive = { phase: 'climb', t: 0, off: 0 };
+  }
+
+  get onRoof() { return !!this.arrive && this.arrive.phase === 'done'; }
   get moving() { return Math.abs(this.target - this.alt) > 0.003; }
-  get camY() { return this.alt * WORLD; }
+  get camY() { return this.alt * this.camRoof + (this.arrive ? this.arrive.off : 0); }
   startHeli() { this.heli = { t: 0 }; }
   get heliDone() { return !!this.heli && this.heli.t >= 1; }
 
@@ -138,6 +158,39 @@ export class Scene {
       this.alt += Math.sign(d) * Math.min(Math.abs(d), step);
     }
     if (this.heli) this.heli.t = Math.min(1, this.heli.t + dt / 7);
+    this.updateArrival(dt);
+  }
+
+  updateArrival(dt) {
+    const a = this.arrive;
+    if (!a) return;
+    if (a.phase === 'climb') {
+      this.target = 1;
+      // Overshoot grows as the cabin nears the top, so it rises straight past roof level.
+      const near = smooth(0.96, 1, this.alt);
+      a.off = ARRIVE_OVER * near;
+      if (1 - this.alt < 0.6 / this.camRoof) {
+        this.alt = 1;
+        a.off = ARRIVE_OVER;
+        a.phase = 'hold';
+        a.t = 0;
+      }
+    } else if (a.phase === 'hold') {
+      a.t += dt;
+      if (a.t >= ARRIVE_HOLD) {
+        a.phase = 'settle';
+        a.t = 0;
+      }
+    } else if (a.phase === 'settle') {
+      a.t += dt;
+      const k = Math.min(1, a.t / ARRIVE_SETTLE);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      a.off = ARRIVE_OVER * (1 - e);
+      if (k >= 1) {
+        a.off = 0;
+        a.phase = 'done';
+      }
+    }
   }
 
   sy(wy, par = 1) {
@@ -790,8 +843,8 @@ export class Scene {
 
   drawCabin(c) {
     const cx = this.tx + TW / 2 - 10;
-    const climbLift = smooth(0, 0.14, this.alt) * (this.groundY - Math.round(this.H * 0.52));
-    const onRoof = this.roofArrived && this.alt >= 0.995;
+    const climbLift = smooth(0, 0.14, this.alt) * (this.groundY - this.cabY);
+    const onRoof = this.onRoof;
     const heliTakesHer = this.heli && this.heli.t > 0.4;
 
     if (onRoof) {
