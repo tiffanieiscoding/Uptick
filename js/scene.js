@@ -22,17 +22,24 @@ const PIXEL_FONT = {
   8: ['111', '101', '111', '101', '111'],
 };
 
-function pixelTextWidth(text) {
-  return [...text].reduce((w, ch) => w + PIXEL_FONT[ch][0].length + 1, -1);
+// 3x3 micro font for very small labels (food cart).
+const MICRO_FONT = {
+  H: ['101', '111', '101'],
+  A: ['010', '111', '101'],
+  L: ['100', '100', '111'],
+};
+
+function pixelTextWidth(text, font = PIXEL_FONT) {
+  return [...text].reduce((w, ch) => w + font[ch][0].length + 1, -1);
 }
 
 // Draws text with whole-pixel rectangles; (x, y) is the top-left corner.
-function drawPixelText(c, text, x, y, color) {
+function drawPixelText(c, text, x, y, color, font = PIXEL_FONT) {
   c.fillStyle = color;
   let cx = Math.round(x);
   const cy = Math.round(y);
   for (const ch of text) {
-    const rows = PIXEL_FONT[ch];
+    const rows = font[ch];
     rows.forEach((row, ry) => {
       for (let rx = 0; rx < row.length; rx++) if (row[rx] === '1') c.fillRect(cx + rx, cy + ry, 1, 1);
     });
@@ -664,18 +671,16 @@ export class Scene {
       c.roundRect(cx, bodyY, cartW, cartH, 1.5);
       c.fill();
 
+      const by = Math.round(bodyY);
       c.fillStyle = '#1e293b';
-      c.fillRect(cx + 2, bodyY + 1.5, cartW - 4, 3.5);
+      c.fillRect(cx + 2, by + 1, cartW - 4, 3);
       c.fillStyle = 'rgba(254, 240, 138, 0.55)';
-      c.fillRect(cx + 3, bodyY + 2, cartW - 6, 2.5);
+      c.fillRect(cx + 3, by + 1.5, cartW - 6, 2);
 
+      // trim band with a crisp pixel-font label
       c.fillStyle = cart.trim;
-      c.fillRect(cx + 1.5, bodyY + 5.8, cartW - 3, 2.2);
-      c.fillStyle = '#ffffff';
-      c.font = '700 2.4px "Plus Jakarta Sans", Inter, sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText('HALAL', cx + cartW / 2, bodyY + 7);
+      c.fillRect(cx, by + 4, cartW, 5);
+      drawPixelText(c, 'HALAL', cx + Math.floor((cartW - pixelTextWidth('HALAL', MICRO_FONT)) / 2), by + 5, '#ffffff', MICRO_FONT);
 
       const awnY = bodyY - canopyH;
       c.fillStyle = cart.accent;
