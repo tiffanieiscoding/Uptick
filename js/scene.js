@@ -202,13 +202,27 @@ export class Scene {
   get heliDone() { return !!this.heli && this.heli.t >= 1; }
 
   // World y of the cabin floor for a given altitude (once it has left the street).
-  cabinWorld(alt) { return alt * this.camRoof + this.groundY - this.cabY; }
+  // Includes the first part of the climb, where the cabin leaves the lobby on screen.
+  cabinWorld(alt) {
+    return alt * this.camRoof + smooth(0, 0.14, alt) * (this.groundY - this.cabY);
+  }
 
-  // Make the elevator stop exactly level with a floor.
+  // Make the elevator stop exactly level with a floor (or stay in the lobby).
   snapTarget(v) {
-    if (v < 0.14 || v >= 0.999 || this.arrive) return v;
-    const k = Math.max(0, Math.min(NFLOORS - 1, Math.round((this.cabinWorld(v) - LOBBY) / FH)));
-    return (LOBBY + k * FH - this.groundY + this.cabY) / this.camRoof;
+    if (v <= 0 || v >= 0.999 || this.arrive) return v;
+    const wf = this.cabinWorld(v);
+    if (wf < LOBBY / 2) return 0;
+    const k = Math.max(0, Math.min(NFLOORS - 1, Math.round((wf - LOBBY) / FH)));
+    const goal = LOBBY + k * FH;
+    // cabinWorld is increasing: bisect for the altitude that lands on the floor.
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (this.cabinWorld(mid) < goal) lo = mid;
+      else hi = mid;
+    }
+    return (lo + hi) / 2;
   }
 
   update(dt) {
@@ -224,12 +238,12 @@ export class Scene {
       if (nv <= 0) this.glow.delete(k);
       else this.glow.set(k, nv);
     }
-    if (this.alt >= 0.14) {
+    if (this.alt > 0) {
       const pk = Math.floor((this.cabinWorld(this.alt) + (this.arrive ? this.arrive.off : 0) - LOBBY + 2) / FH);
       if (pk >= 0 && pk < NFLOORS) this.glow.set(pk, Math.min(1, (this.glow.get(pk) || 0) + dt * 6 + 0.1));
     }
     this.hereFloor = -1;
-    if (Math.abs(d) < 0.0006 && this.alt >= 0.14 && !this.arrive) {
+    if (Math.abs(d) < 0.0006 && this.alt > 0 && !this.arrive) {
       const wf = this.cabinWorld(this.alt);
       const k = Math.round((wf - LOBBY) / FH);
       if (k >= 0 && k < NFLOORS && Math.abs(wf - (LOBBY + k * FH)) < 1.2) {
