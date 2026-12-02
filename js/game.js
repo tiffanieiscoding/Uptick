@@ -2,6 +2,7 @@ import { scoreDate, scoreNumber, scoreName } from './scoring.js';
 import * as audio from './audio.js';
 import { Scene, SKINS } from './scene.js';
 import { logoSVG, tickerHTML } from './title.js';
+import { Practice } from './practice.js';
 
 const ROUNDS = 7;
 const ROOFTOP_AVG = 0.88;
@@ -60,8 +61,9 @@ function fmtBig(n) {
 }
 
 export class Game {
-  constructor(questions) {
+  constructor(questions, practiceData) {
     this.all = questions;
+    this.practice = new Practice(this, questions, practiceData || { themes: [] });
     this.canvas = $('scene');
     this.scene = new Scene(this.canvas);
     this.state = 'title';
@@ -213,6 +215,7 @@ export class Game {
     audio.setRunActive(false);
     this.state = 'title';
     document.body.classList.add('on-title');
+    document.body.classList.remove('in-practice');
     this.resetQuit();
     $('quitBtn').hidden = true;
     this.scene.reset();
@@ -236,6 +239,11 @@ export class Game {
           <span class="cta-label">PLAY TODAY</span>
         </button>
         <div class="press-enter">PRESS ENTER</div>
+        <button class="practice-cta" id="practiceBtn" type="button">
+          <span class="pc-icon" aria-hidden="true">?</span>
+          <span class="pc-text"><b>PRACTICE</b><small>Multiple choice by theme &middot; no timer</small></span>
+          <span class="chev" aria-hidden="true">&#8250;</span>
+        </button>
 
         <div class="profile">
           <canvas id="avatar" class="avatar" width="48" height="54" aria-hidden="true"></canvas>
@@ -275,6 +283,7 @@ export class Game {
 
   requestQuit() {
     if (this.state === 'title') return;
+    if (this.state === 'practice') return this.practice.back();
     if (this.state === 'end' || this.quitArmed) {
       audio.sfx.click();
       this.showTitle();
@@ -324,6 +333,11 @@ export class Game {
   bindTitle() {
     const ov = $('overlay');
     ov.querySelector('#startBtn').addEventListener('click', () => this.start());
+    ov.querySelector('#practiceBtn').addEventListener('click', () => {
+      audio.init();
+      audio.sfx.click();
+      this.practice.open();
+    });
 
     const toggle = ov.querySelector('#customizeToggle');
     const panel = ov.querySelector('#customize');
@@ -883,6 +897,7 @@ export class Game {
       return this.requestQuit();
     }
     audio.init();
+    if (this.state === 'practice') return this.practice.onKey(e);
     if (this.state === 'title' && e.key === 'Enter' && !(document.activeElement && document.activeElement.tagName === 'INPUT')) {
       return this.start();
     }
