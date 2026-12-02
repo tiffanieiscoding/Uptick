@@ -11,8 +11,20 @@
 
   <header class="hud">
     <div class="hud-inner">
-      <span id="hudRound">UPTICK</span>
-      <span id="hudFloor">FLOOR 0/60</span>
+      <div class="hud-block hud-rounds">
+        <span id="hudRound" class="hud-v">UPTICK</span>
+        <div id="hudPips" class="pips" aria-hidden="true"></div>
+      </div>
+      <div class="hud-block">
+        <span class="hud-k">SCORE</span>
+        <span id="hudScore" class="hud-v">0</span>
+      </div>
+      <div class="hud-block hud-floor">
+        <span class="hud-k">FLOOR</span>
+        <span id="hudFloor" class="hud-v">0/60</span>
+        <div class="alt-bar" aria-hidden="true"><i id="hudAlt"></i></div>
+      </div>
+      <span id="hudStreak" class="hud-streak" hidden></span>
     </div>
   </header>
 
@@ -27,7 +39,7 @@
   <div id="timer" hidden>
     <span id="timerBonus">FAST +10</span>
     <div class="track"><div id="timerBar"></div></div>
-    <span id="timerNum">15</span>
+    <span id="timerNum" class="timer-num">15</span>
   </div>
 
   <div id="overlay"></div>
