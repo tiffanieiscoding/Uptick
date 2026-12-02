@@ -117,7 +117,7 @@ export class Scene {
     // Two-lane traffic, mostly yellow cabs. Same speed within a lane so cars never overlap.
     this.traffic = [];
     const span = w + 140;
-    [{ lane: 0, dir: -1, speed: 21 }, { lane: 1, dir: 1, speed: 29 }].forEach((L, li) => {
+    [{ lane: 0, dir: -1, speed: 16 }, { lane: 1, dir: 1, speed: 22 }].forEach((L, li) => {
       let pos = hash(li, 21, 5) * 40;
       let i = 0;
       while (pos < span - 30) {
@@ -131,7 +131,7 @@ export class Scene {
           len,
           body: SEDAN_COLORS[Math.floor(hash(i, 23 + li, 5) * SEDAN_COLORS.length)],
         });
-        pos += len + 14 + hash(i, 24 + li, 5) * 46;
+        pos += len + 70 + hash(i, 24 + li, 5) * 90;
         i++;
       }
       this.trafficSpan = span;
