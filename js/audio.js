@@ -10,6 +10,9 @@ let muted = false;
 // ---------------------------------------------------------------------------
 // Overall street loudness, kept below the game's UI sounds.
 const STREET_VOLUME = 0.3;
+// During a run the street drops into the background (fewer, far-away horns).
+const IN_RUN_VOLUME = 0.22;
+let inRun = false;
 let streetStarted = false;
 let streetBus = null;
 let streetTone = null;
@@ -215,11 +218,15 @@ function scheduleStreetEvents() {
     if (streetCanPlay()) {
       const lvl = streetLevel();
       const now = ctx.currentTime;
-      if (lvl > 0.02) {
-        if (Math.random() < 0.55) carPass();
-        if (Math.random() < 0.22 * (0.4 + lvl)) hornEvent();
-        if (!sirenActive && now - lastSiren > 28 && Math.random() < 0.06) siren();
-        if (now - lastBrake > 14 && Math.random() < 0.05) airBrake();
+      if (inRun) {
+        // Background only: some traffic, a rare muffled horn, no sirens or brakes.
+        if (lvl > 0.02 && Math.random() < 0.3) carPass();
+        if (Math.random() < 0.025) hornEvent(true);
+      } else if (lvl > 0.02) {
+        if (Math.random() < 0.5) carPass();
+        if (Math.random() < 0.12) hornEvent();
+        if (!sirenActive && now - lastSiren > 35 && Math.random() < 0.05) siren();
+        if (now - lastBrake > 18 && Math.random() < 0.04) airBrake();
       } else if (Math.random() < 0.12) {
         // From high up the city is a faint, far-away murmur of horns.
         hornEvent(true);
@@ -357,7 +364,7 @@ function hornEvent(far = false) {
   }
 
   // New York reply: another driver answers.
-  if (!far && Math.random() < 0.35) {
+  if (!far && Math.random() < 0.2) {
     const v2 = pick(HORNS).map((f) => f * rand(0.97, 1.03));
     honk(t + rand(0.45, 1.1), rand(0.15, 0.4), v2, rand(-0.8, 0.8), rand(0.3, 0.8));
   }
@@ -488,9 +495,12 @@ function updateAmbienceMix(alt) {
 
   if (streetBus) {
     // A faint far-away city stays audible high up.
-    const busVol = silent ? 0.0001 : Math.max(0.0001, STREET_VOLUME * (0.07 + 0.93 * lvl));
-    streetBus.gain.setTargetAtTime(busVol, ctx.currentTime, silent ? 0.06 : 0.25);
-    streetTone.frequency.setTargetAtTime(500 + 6500 * lvl, ctx.currentTime, 0.3);
+    const focus = inRun ? IN_RUN_VOLUME : 1;
+    const busVol = silent ? 0.0001 : Math.max(0.0001, STREET_VOLUME * focus * (0.07 + 0.93 * lvl));
+    streetBus.gain.setTargetAtTime(busVol, ctx.currentTime, silent ? 0.06 : 0.5);
+    // In a run the street is also muffled, so what remains sits far behind.
+    const open = inRun ? 1600 : 7000;
+    streetTone.frequency.setTargetAtTime(400 + (open - 400) * lvl, ctx.currentTime, 0.5);
   }
 
   if (windGain) {
@@ -502,6 +512,12 @@ function updateAmbienceMix(alt) {
       windGain.gain.setTargetAtTime(windVol, ctx.currentTime, 0.28);
     }
   }
+}
+
+// true while a run is being played, false on the title screen.
+export function setRunActive(v) {
+  inRun = !!v;
+  updateAmbienceMix(currentAlt);
 }
 
 export function setAltitudeAmbience(alt = 0) {

@@ -210,6 +210,7 @@ export class Game {
 
   showTitle() {
     this.runId++;
+    audio.setRunActive(false);
     this.state = 'title';
     document.body.classList.add('on-title');
     this.resetQuit();
@@ -386,6 +387,7 @@ export class Game {
     this.runId++;
     this.resetQuit();
     $('quitBtn').hidden = false;
+    audio.setRunActive(true);
     this.scores = [];
     this.bonuses = [];
     this.used = new Set();
