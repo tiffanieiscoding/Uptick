@@ -8,6 +8,37 @@ const NFLOORS = Math.round((TOP - LOBBY) / FH);
 const SHAFT_W = 26;
 // Floor with a small "BUY THE DIP / SHORT THE VIX" poster on the wall (mid-tower).
 const SIGN_FLOOR = 24;
+
+// Tiny bitmap fonts so signs stay crisp on the low-res canvas.
+const PIXEL_FONT = {
+  U: ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
+  P: ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
+  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
+  I: ['111', '010', '010', '010', '010', '010', '111'],
+  C: ['01111', '10000', '10000', '10000', '10000', '10000', '01111'],
+  K: ['10001', '10010', '10100', '11000', '10100', '10010', '10001'],
+  1: ['010', '110', '010', '010', '111'],
+  5: ['111', '100', '111', '001', '111'],
+  8: ['111', '101', '111', '101', '111'],
+};
+
+function pixelTextWidth(text) {
+  return [...text].reduce((w, ch) => w + PIXEL_FONT[ch][0].length + 1, -1);
+}
+
+// Draws text with whole-pixel rectangles; (x, y) is the top-left corner.
+function drawPixelText(c, text, x, y, color) {
+  c.fillStyle = color;
+  let cx = Math.round(x);
+  const cy = Math.round(y);
+  for (const ch of text) {
+    const rows = PIXEL_FONT[ch];
+    rows.forEach((row, ry) => {
+      for (let rx = 0; rx < row.length; rx++) if (row[rx] === '1') c.fillRect(cx + rx, cy + ry, 1, 1);
+    });
+    cx += rows[0].length + 1;
+  }
+}
 const CAR_W = 20;
 const CAR_H = 19;
 // Rooftop arrival: the cabin overshoots the roof by ARRIVE_OVER px, holds, then levels.
@@ -876,9 +907,9 @@ export class Scene {
     c.fillStyle = lobbyGrad;
     c.fillRect(tx + 4, lobbyTop + 4, TW - 8, gy - lobbyTop - 4);
 
-    // sign band
-    const signY = lobbyTop + 6;
-    const signH = 10;
+    // sign band (pixel font so the name stays sharp)
+    const signY = Math.round(lobbyTop + 6);
+    const signH = 11;
     c.fillStyle = '#0f172a';
     c.beginPath();
     c.roundRect(tx + 7, signY, TW - 14, signH, 2);
@@ -886,12 +917,7 @@ export class Scene {
     c.strokeStyle = '#94a3b8';
     c.lineWidth = 1;
     c.stroke();
-    c.fillStyle = '#f8fafc';
-    c.font = '700 6.5px "Plus Jakarta Sans", Inter, sans-serif';
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    c.fillText('UPTICK', tx + TW / 2, signY + signH / 2 + 0.3);
-    c.textBaseline = 'alphabetic';
+    drawPixelText(c, 'UPTICK', tx + TW / 2 - pixelTextWidth('UPTICK') / 2, signY + 2, '#f8fafc');
 
     const bandY = signY + signH + 2;
     c.fillStyle = frameCol;
@@ -946,10 +972,9 @@ export class Scene {
       c.stroke();
     }
 
-    c.fillStyle = '#e2e8f0';
-    c.font = '600 5px Inter, system-ui, sans-serif';
-    c.textAlign = 'center';
-    c.fillText('1585', leftDoor - 8 > tx + 6 ? leftDoor - 8 : leftDoor + doorW / 2, gy - 8);
+    const numW = pixelTextWidth('1585');
+    const numX = leftDoor - numW - 3 > tx + 5 ? leftDoor - numW - 3 : leftDoor + doorW / 2 - numW / 2;
+    drawPixelText(c, '1585', numX, Math.round(gy - 13), '#e2e8f0');
   }
 
   drawRoof(c, alt) {
