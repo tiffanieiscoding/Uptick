@@ -31,6 +31,13 @@ const PAL = {
   night:  { skyTop: '#080c15', skyBot: '#1b263b', far: '#1c2536', mid: '#131a27', near: '#0c111b', tower: '#0f131c', glass: '#1a2333', winOff: '#1f293b', winOn: '#fde047' },
 };
 
+// Blend an 'rgb(r,g,b)' string (as returned by colorAt) with a hex color.
+function mixRgb(rgb, hexCol, t) {
+  const a = rgb.match(/\d+/g).map(Number);
+  const b = hex(hexCol);
+  return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], t))).join(',')})`;
+}
+
 function colorAt(key, alt) {
   const k = 0.55;
   if (alt <= k) return mix(PAL.day[key], PAL.sunset[key], smooth(0, k, alt));
@@ -80,6 +87,7 @@ export class Scene {
     this.roofArrived = false;
     this.visited = new Set();
     this.hereFloor = -1;
+    this.glow = new Map();
     this.carts = [];
     this.pedestrians = [];
     this.resize(canvas.width, canvas.height);
@@ -177,6 +185,7 @@ export class Scene {
     this.arrive = null;
     this.visited = new Set();
     this.hereFloor = -1;
+    this.glow = new Map();
   }
   setTarget(v) { this.target = clamp(v); }
   setLook(look) { this.look = { ...look }; }
@@ -208,6 +217,16 @@ export class Scene {
     if (Math.abs(d) > 0.0002) {
       const step = Math.max(Math.abs(d) * Math.min(1, dt * 1.6), 0.02 * dt);
       this.alt += Math.sign(d) * Math.min(Math.abs(d), step);
+    }
+    // Lights fade on for the floor the elevator is passing, then back off.
+    for (const [k, v] of this.glow) {
+      const nv = v - dt * 1.4;
+      if (nv <= 0) this.glow.delete(k);
+      else this.glow.set(k, nv);
+    }
+    if (this.alt >= 0.14) {
+      const pk = Math.floor((this.cabinWorld(this.alt) + (this.arrive ? this.arrive.off : 0) - LOBBY + 2) / FH);
+      if (pk >= 0 && pk < NFLOORS) this.glow.set(pk, Math.min(1, (this.glow.get(pk) || 0) + dt * 6 + 0.1));
     }
     this.hereFloor = -1;
     if (Math.abs(d) < 0.0006 && this.alt >= 0.14 && !this.arrive) {
@@ -695,6 +714,8 @@ export class Scene {
 
     const frameCol = colorAt('tower', alt);
     const night = smooth(0.45, 0.95, alt);
+    const glassTop = mixRgb(colorAt('glass', alt), '#93c5fd', 0.22 * (1 - night));
+    const glassBot = mixRgb(colorAt('glass', alt), '#0b1220', 0.35);
 
     c.fillStyle = frameCol;
     c.beginPath();
@@ -712,36 +733,38 @@ export class Scene {
       const here = this.hereFloor === k;
       const visited = this.visited.has(k);
 
+      // Rooms show only where the elevator stops (kept) or passes (fading);
+      // everywhere else the facade is opaque glass.
+      const show = here || visited ? 1 : (this.glow.get(k) || 0);
       this.zones.forEach((z, side) => {
-        const randomLit = hash(k, side, 99) < 0.08 + 0.5 * night;
-        const lit = visited || here || randomLit;
-        const occupied = visited || here || (randomLit && hash(k, side, 98) < 0.6);
-        drawZone(c, this.layouts[k][side], z.x, z.w, fy, ceil, lit, occupied, SKINS, this.t);
-
-        // light / darkness over the room
-        const dark = lit ? (visited || here ? 0 : 0.12 * night) : 0.16 + 0.62 * night;
-        if (dark > 0.01) {
-          c.fillStyle = `rgba(8, 12, 24, ${dark})`;
-          c.fillRect(z.x, ceil, z.w, fy - ceil);
+        const h = fy - ceil;
+        if (show > 0.02) {
+          drawZone(c, this.layouts[k][side], z.x, z.w, fy, ceil, true, here || visited, SKINS, this.t);
+          if (here) {
+            c.fillStyle = 'rgba(254, 240, 138, 0.12)';
+            c.fillRect(z.x, ceil, z.w, h);
+          }
         }
-        if (here) {
-          c.fillStyle = 'rgba(254, 240, 138, 0.12)';
-          c.fillRect(z.x, ceil, z.w, fy - ceil);
+        if (show < 0.98) {
+          c.globalAlpha = 1 - show;
+          const g = c.createLinearGradient(0, ceil, 0, fy);
+          g.addColorStop(0, glassTop);
+          g.addColorStop(1, glassBot);
+          c.fillStyle = g;
+          c.fillRect(z.x, ceil, z.w, h);
+          // soft sky reflection
+          const rx = z.x + hash(k, side, 97) * z.w;
+          c.fillStyle = `rgba(255, 255, 255, ${0.08 - 0.05 * night})`;
+          c.beginPath();
+          c.moveTo(rx, fy);
+          c.lineTo(rx + 6, fy);
+          c.lineTo(rx + 14, ceil);
+          c.lineTo(rx + 8, ceil);
+          c.fill();
+          c.globalAlpha = 1;
         }
-        // glass: tint + one diagonal reflection per room
-        c.fillStyle = `rgba(147, 197, 253, ${0.1 - 0.06 * night})`;
-        c.fillRect(z.x, ceil, z.w, fy - ceil);
-        const rx = z.x + hash(k, side, 97) * z.w;
-        c.fillStyle = `rgba(255, 255, 255, ${0.07 - 0.05 * night})`;
-        c.beginPath();
-        c.moveTo(rx, fy);
-        c.lineTo(rx + 5, fy);
-        c.lineTo(rx + 12, ceil);
-        c.lineTo(rx + 7, ceil);
-        c.fill();
-        // mullions
         c.fillStyle = frameCol;
-        for (let mx = z.x + 26; mx < z.x + z.w - 4; mx += 26) c.fillRect(mx, ceil, 1.2, fy - ceil);
+        for (let mx = z.x + 26; mx < z.x + z.w - 4; mx += 26) c.fillRect(mx, ceil, 1.2, h);
       });
 
       // slab above this floor

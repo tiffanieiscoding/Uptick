@@ -15,8 +15,19 @@ export const THEMES = {
   meeting: { wall: '#dfe6f3', floor: '#475569', items: ['meetTable', 'plant', 'meetTable'] },
   cafe:    { wall: '#f1e2cf', floor: '#b45309', items: ['counter', 'stool', 'stool', 'plant', 'fridge', 'stool'] },
   library: { wall: '#e8dcc8', floor: '#7c2d12', items: ['shelf', 'armchair', 'plantTall', 'shelf', 'shelf'] },
+  boardroom: { wall: '#e9e4dc', floor: '#3f3f46', items: [] },
 };
-const THEME_KEYS = Object.keys(THEMES);
+
+// Which spaces you find at a given height: canteens and coworking at the bottom,
+// offices in the middle, big boardrooms near the top.
+function themeFor(k, nFloors, side) {
+  const h = k / (nFloors - 1);
+  const r = hash(k, side, 3);
+  if (h < 0.3) return r < 0.55 ? 'cowork' : r < 0.9 ? 'cafe' : 'lounge';
+  if (h < 0.7) return r < 0.4 ? 'office' : r < 0.6 ? 'cowork' : r < 0.75 ? 'lounge' : r < 0.9 ? 'library' : 'meeting';
+  if (h < 0.75) return r < 0.6 ? 'meeting' : 'office';
+  return r < 0.85 ? 'boardroom' : 'lounge';
+}
 
 const WIDTH = {
   desk: 14, plant: 5, plantTall: 6, cabinet: 6, bench: 26, sofa: 17, armchair: 8,
@@ -24,6 +35,7 @@ const WIDTH = {
 };
 
 const WALL_DECOR = {
+  boardroom: 'screen',
   office: 'art', cowork: 'pendants', lounge: 'art', meeting: 'whiteboard', cafe: 'menu', library: 'clock',
 };
 
@@ -36,12 +48,17 @@ export function buildLayouts(nFloors, zoneW) {
   const floors = [];
   for (let k = 0; k < nFloors; k++) {
     const sides = [0, 1].map((side) => {
-      const theme = THEME_KEYS[Math.floor(hash(k, side, 3) * THEME_KEYS.length)];
+      const theme = themeFor(k, nFloors, side);
       const def = THEMES[theme];
       const items = [];
+      if (theme === 'boardroom') {
+        items.push({ type: 'plantTall', x: 2, seed: hash(k, side, 11) });
+        items.push({ type: 'boardTable', x: 10, w: zoneW - 20, seed: hash(k, side, 12) });
+        items.push({ type: 'plantTall', x: zoneW - 8, seed: hash(k, side, 13) });
+      }
       let x = 3 + Math.floor(hash(k, side, 4) * 4);
       let i = 0;
-      while (i < 12) {
+      while (def.items.length && i < 12) {
         const type = def.items[(i + Math.floor(hash(k, side, 5) * def.items.length)) % def.items.length];
         const w = WIDTH[type];
         if (x + w > zoneW - 2) {
@@ -212,6 +229,22 @@ function drawItem(c, it, x, fy, lit, accent, t) {
       }
       break;
     }
+    case 'boardTable': {
+      const w = it.w;
+      const n = Math.max(2, Math.floor((w - 6) / 6));
+      for (let i = 0; i < n; i++) {
+        const cx = x + 3 + i * ((w - 6) / (n - 1 || 1)) - 1.4;
+        R(c, cx, fy - 9.2, 2.8, 4.6, '#18181b');
+        R(c, cx + 0.9, fy - 4.6, 1, 4.6, '#27272a');
+      }
+      R(c, x, fy - 6.4, w, 1.8, '#44403c');
+      R(c, x, fy - 6.4, w, 0.5, '#78716c');
+      R(c, x + 3, fy - 4.6, 1.2, 4.6, '#292524');
+      R(c, x + w - 4.2, fy - 4.6, 1.2, 4.6, '#292524');
+      for (let px = x + 5; px < x + w - 5; px += 9) R(c, px, fy - 7, 2.4, 0.6, '#f8fafc');
+      R(c, x + w / 2 - 1.5, fy - 7.6, 3, 1.2, '#a8a29e');
+      break;
+    }
     default:
       break;
   }
@@ -251,6 +284,23 @@ function drawDecor(c, kind, x, fy, ceil, lit, zoneW, x0) {
       R(c, x + 2.8, fy - 14.2, 0.5, 1.8, '#111827');
       R(c, x + 2.9, fy - 12.7, 1.6, 0.5, '#111827');
       break;
+    case 'screen': {
+      const sx = x0 + zoneW / 2 - 9;
+      R(c, sx, fy - 16, 18, 8.5, '#0f172a');
+      R(c, sx + 0.8, fy - 15.2, 16.4, 6.9, lit ? '#0b2537' : '#111827');
+      if (lit) {
+        c.strokeStyle = '#4ade80';
+        c.lineWidth = 0.7;
+        c.beginPath();
+        c.moveTo(sx + 2, fy - 9.6);
+        c.lineTo(sx + 6, fy - 11);
+        c.lineTo(sx + 9, fy - 10.2);
+        c.lineTo(sx + 12.5, fy - 13);
+        c.lineTo(sx + 15.5, fy - 14);
+        c.stroke();
+      }
+      break;
+    }
     case 'pendants':
       for (let px = x0 + 8; px < x0 + zoneW - 4; px += 14) {
         R(c, px, ceil, 0.5, 3, '#1f2937');

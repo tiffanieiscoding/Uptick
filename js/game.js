@@ -184,7 +184,7 @@ export class Game {
     const pips = [];
     for (let i = 0; i < ROUNDS; i++) {
       let cls = 'pip';
-      if (i < scores.length) cls += ' ' + verdict(scores[i]).cls;
+      if (i < scores.length) cls += ' ' + (scores[i] >= PERFECT ? 'perfect' : verdict(scores[i]).cls);
       else if (i === this.round && this.state === 'asking') cls += ' now';
       if (i === ROUNDS - 1) cls += ' last';
       pips.push(`<i class="${cls}"></i>`);
