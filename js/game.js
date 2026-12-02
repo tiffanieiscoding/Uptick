@@ -5,6 +5,8 @@ import { Scene, SKINS } from './scene.js';
 const ROUNDS = 7;
 const ROOFTOP_AVG = 0.88;
 const PERFECT = 0.97;
+// Highest altitude reachable without a perfect run: keeps the cabin inside the tower, below the roof.
+const MAX_NON_PERFECT = 0.92;
 const FLOORS = 60;
 const TIME_LIMIT = 15;
 const BONUS_WINDOW = 2;
@@ -557,13 +559,18 @@ export class Game {
     pop.addEventListener('animationend', () => pop.remove(), { once: true });
   }
 
-  computeAltitude(isFinal = false) {
+  isPerfectRun() {
+    return this.scores.length >= ROUNDS && this.scores.every((s) => s >= PERFECT);
+  }
+
+  // Altitude after the current round. The rooftop (1) is only reachable on the
+  // last round with a perfect run; otherwise the climb is capped per round.
+  computeAltitude() {
+    const isLastRound = this.round + 1 >= ROUNDS;
+    if (isLastRound && this.isPerfectRun()) return 1;
     const rawAlt = this.total() / (ROUNDS * ROOFTOP_AVG);
-    if (isFinal) {
-      return Math.max(0, Math.min(1, rawAlt));
-    }
-    const maxBeforeFinal = ((this.round + 1) / ROUNDS) * 0.84;
-    return Math.max(0, Math.min(maxBeforeFinal, rawAlt * 0.84));
+    const roundCap = ((this.round + 1) / ROUNDS) * MAX_NON_PERFECT;
+    return Math.max(0, Math.min(roundCap, rawAlt * MAX_NON_PERFECT));
   }
 
   reveal(score, msg) {
@@ -627,15 +634,11 @@ export class Game {
     $('qwrap').classList.add('dock');
 
     const isLastRound = this.round + 1 >= ROUNDS;
-    const nextAlt = Math.min(1, this.total() / (ROUNDS * ROOFTOP_AVG));
-    const isPerfectSoFar = isLastRound && this.scores.every((s) => s >= PERFECT);
-    this.scene.setTarget(nextAlt);
-    if (isPerfectSoFar || nextAlt >= 0.995) {
-      this.scene.setRoofArrived(true);
-    }
+    this.scene.setTarget(this.computeAltitude());
+    this.scene.setRoofArrived(isLastRound && this.isPerfectRun());
 
     const nb = $('nextBtn');
-    nb.textContent = this.round >= ROUNDS ? 'See the view ›' : 'Next ›';
+    nb.textContent = isLastRound ? 'See the view ›' : 'Next ›';
     setTimeout(() => {
       if (this.state === 'reveal') nb.hidden = false;
     }, 700);
@@ -644,6 +647,7 @@ export class Game {
   advance() {
     if (this.state !== 'reveal' || $('nextBtn').hidden) return;
     audio.sfx.click();
+    this.round++;
     this.nextRound();
   }
 
@@ -652,8 +656,9 @@ export class Game {
     $('timer').hidden = true;
     $('qwrap').hidden = true;
     const sum = this.total();
-    const alt = this.computeAltitude(true);
-    const perfect = this.scores.every((s) => s >= PERFECT);
+    this.round = ROUNDS - 1;
+    const alt = this.computeAltitude();
+    const perfect = this.isPerfectRun();
     const floorReached = Math.round(alt * FLOORS);
 
     this.account.gamesPlayed += 1;
@@ -663,15 +668,13 @@ export class Game {
     this.saveAccount();
 
     this.scene.setTarget(alt);
-    this.scene.setRoofArrived(perfect || alt >= 0.999);
+    this.scene.setRoofArrived(perfect);
 
     let wait = 2600;
     if (perfect) {
       wait = 9000;
       audio.sfx.heli();
       setTimeout(() => this.scene.startHeli(), 2600);
-    } else if (alt >= 0.999) {
-      setTimeout(() => audio.sfx.rooftop(), 2200);
     }
     setTimeout(() => this.showEnd(alt, sum, perfect), wait);
   }
@@ -681,7 +684,6 @@ export class Game {
     const base = this.scores.reduce((a, b) => a + b, 0);
     const bonusSum = this.bonuses.reduce((a, b) => a + b, 0);
     const title = perfect ? 'Perfect. Helicopter out.'
-      : alt >= 0.999 ? 'Rooftop. City lights.'
       : alt >= 0.85 ? 'First stars'
       : alt >= 0.6 ? 'Sunset'
       : alt >= 0.35 ? 'Golden hour'
