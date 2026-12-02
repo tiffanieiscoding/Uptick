@@ -402,12 +402,39 @@ export class Game {
     this.nextRound();
   }
 
+  // Pick a question of the round's type near the round's difficulty, avoiding
+  // questions seen in recent runs (remembered in localStorage).
   pick(type, r) {
     const pool = this.all.filter((q) => q.type === type && !this.used.has(q.id));
     const list = pool.length ? pool : this.all.filter((q) => !this.used.has(q.id));
-    return list
-      .map((q) => ({ q, k: Math.abs(q.level - (r + 1)) + Math.random() * 1.4 }))
+    const seen = this.loadSeen();
+    const q = list
+      .map((q) => ({
+        q,
+        k: Math.abs((q.level || 1) - (r + 1)) + Math.random() * 2.2 + (seen.has(q.id) ? 4 : 0),
+      }))
       .sort((a, b) => a.k - b.k)[0].q;
+    this.rememberSeen(q.id);
+    return q;
+  }
+
+  loadSeen() {
+    try {
+      return new Set(JSON.parse(localStorage.getItem('uptick.seenQuestions') || '[]'));
+    } catch {
+      return new Set();
+    }
+  }
+
+  rememberSeen(id) {
+    try {
+      const list = JSON.parse(localStorage.getItem('uptick.seenQuestions') || '[]').filter((x) => x !== id);
+      list.push(id);
+      // Keep roughly the last 20 runs' worth of questions.
+      localStorage.setItem('uptick.seenQuestions', JSON.stringify(list.slice(-140)));
+    } catch {
+      /* storage unavailable: no memory between runs */
+    }
   }
 
   nextRound() {
