@@ -6,6 +6,8 @@ const LOBBY = 50;
 const FH = 20;
 const NFLOORS = Math.round((TOP - LOBBY) / FH);
 const SHAFT_W = 26;
+// Floor with the neon "BUY THE DIP / SHORT THE VIX" sign in its window (mid-tower).
+const SIGN_FLOOR = 24;
 const CAR_W = 20;
 const CAR_H = 19;
 // Rooftop arrival: the cabin overshoots the roof by ARRIVE_OVER px, holds, then levels.
@@ -790,6 +792,8 @@ export class Scene {
         for (let mx = z.x + 26; mx < z.x + z.w - 4; mx += 26) c.fillRect(mx, ceil, 1.2, h);
       });
 
+      if (k === SIGN_FLOOR) this.drawDipSign(c, this.zones[0], fy, ceil);
+
       // slab above this floor
       c.fillStyle = frameCol;
       c.fillRect(tx, ceil - 2, TW, 2);
@@ -803,6 +807,42 @@ export class Scene {
     c.fillRect(tx, Math.max(0, top), 1.5, Math.min(H, bot) - Math.max(0, top));
     c.fillStyle = 'rgba(0, 0, 0, 0.35)';
     c.fillRect(tx + TW - 2, Math.max(0, top), 2, Math.min(H, bot) - Math.max(0, top));
+  }
+
+  // Neon window sign, visible through the glass (a little joke for traders).
+  drawDipSign(c, zone, fy, ceil) {
+    const w = Math.min(zone.w - 8, 62);
+    const x = Math.round(zone.x + (zone.w - w) / 2);
+    const y = Math.round(ceil + 2);
+    const h = Math.round(fy - ceil - 4);
+    // occasional flicker
+    const ph = this.t % 7.3;
+    const flick = ph > 6.9 && Math.sin(this.t * 90) > 0 ? 0.35 : 1;
+
+    c.fillStyle = 'rgba(4, 6, 12, 0.85)';
+    c.beginPath();
+    c.roundRect(x, y, w, h, 2);
+    c.fill();
+
+    c.save();
+    c.globalAlpha = flick;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.font = '700 5px "Plus Jakarta Sans", Inter, system-ui, sans-serif';
+    c.shadowColor = '#22d3ee';
+    c.shadowBlur = 4;
+    c.fillStyle = '#a5f3fc';
+    c.fillText('BUY THE DIP', x + w / 2, y + h * 0.3);
+    c.shadowColor = '#f472b6';
+    c.fillStyle = '#fbcfe8';
+    c.fillText('SHORT THE VIX', x + w / 2, y + h * 0.72);
+    c.restore();
+
+    c.strokeStyle = `rgba(244, 114, 182, ${0.55 * flick})`;
+    c.lineWidth = 0.6;
+    c.beginPath();
+    c.roundRect(x + 0.5, y + 0.5, w - 1, h - 1, 2);
+    c.stroke();
   }
 
   drawShaft(c, alt, y0, y1, k0, k1, frameCol) {
