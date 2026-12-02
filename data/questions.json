@@ -18,11 +18,23 @@
     "type": "date",
     "level": 2,
     "q": "In what year was the Bretton Woods monetary agreement established?",
-    "range": [1900, 2000],
+    "range": [
+      1900,
+      2000
+    ],
     "ticks": [
-      { "v": 1920, "l": "1920" },
-      { "v": 1945, "l": "1945" },
-      { "v": 1971, "l": "1971" }
+      {
+        "v": 1920,
+        "l": "1920"
+      },
+      {
+        "v": 1945,
+        "l": "1945"
+      },
+      {
+        "v": 1971,
+        "l": "1971"
+      }
     ],
     "answer": 1944,
     "precise": true,
@@ -48,7 +60,10 @@
     "type": "number",
     "level": 4,
     "q": "Approximately how many days are in a standard calendar year?",
-    "range": [10, 10000],
+    "range": [
+      10,
+      10000
+    ],
     "answer": 365,
     "precise": true,
     "tolFactor": 1.5,
@@ -59,7 +74,10 @@
     "type": "name",
     "level": 5,
     "q": "Which New York street is historically synonymous with American financial markets?",
-    "accepted": ["Wall Street", "Wall St"],
+    "accepted": [
+      "Wall Street",
+      "Wall St"
+    ],
     "display": "Wall Street",
     "fact": "Named after a 17th-century palisade wall at the southern tip of Manhattan."
   },
@@ -82,15 +100,4311 @@
     "type": "date",
     "level": 7,
     "q": "In what year did Lehman Brothers file for Chapter 11 bankruptcy?",
-    "range": [1950, 2025],
+    "range": [
+      1950,
+      2025
+    ],
     "ticks": [
-      { "v": 1975, "l": "1975" },
-      { "v": 2000, "l": "2000" },
-      { "v": 2015, "l": "2015" }
+      {
+        "v": 1975,
+        "l": "1975"
+      },
+      {
+        "v": 2000,
+        "l": "2000"
+      },
+      {
+        "v": 2015,
+        "l": "2015"
+      }
     ],
     "answer": 2008,
     "precise": true,
     "tol": 10,
     "fact": "Filed on September 15, 2008, marking a pivotal shock in the global financial crisis."
+  },
+  {
+    "id": "m001",
+    "type": "mcq",
+    "level": 1,
+    "q": "What does GDP stand for?",
+    "options": [
+      "Global Debt Position",
+      "Gross Domestic Product",
+      "Gross Dollar Price",
+      "General Dividend Payout"
+    ],
+    "answer": "Gross Domestic Product",
+    "fact": "GDP measures the market value of all final goods and services produced in a country over a period."
+  },
+  {
+    "id": "m002",
+    "type": "mcq",
+    "level": 1,
+    "q": "What is a 'bear market'?",
+    "options": [
+      "A fall of 20% or more from a recent high",
+      "A market where only commodities trade",
+      "A rise of 20% or more from a recent low",
+      "A market closed for a holiday"
+    ],
+    "answer": "A fall of 20% or more from a recent high",
+    "fact": "Its opposite, a bull market, is commonly defined as a 20% rise from a recent low."
+  },
+  {
+    "id": "m003",
+    "type": "mcq",
+    "level": 1,
+    "q": "Which animal symbolizes a rising market?",
+    "options": [
+      "Bull",
+      "Dove",
+      "Hawk",
+      "Bear"
+    ],
+    "answer": "Bull",
+    "fact": "The Charging Bull statue near Wall Street was installed by artist Arturo Di Modica in 1989."
+  },
+  {
+    "id": "m004",
+    "type": "mcq",
+    "level": 1,
+    "q": "What is a dividend?",
+    "options": [
+      "A tax on capital gains",
+      "A loan made to a company",
+      "A share of company profits paid to shareholders",
+      "A fee charged by a broker"
+    ],
+    "answer": "A share of company profits paid to shareholders",
+    "fact": "Many fast-growing companies pay no dividend and reinvest their earnings instead."
+  },
+  {
+    "id": "m005",
+    "type": "mcq",
+    "level": 1,
+    "q": "What does IPO stand for?",
+    "options": [
+      "International Price Order",
+      "Initial Public Offering",
+      "Investor Portfolio Option",
+      "Internal Profit Outlook"
+    ],
+    "answer": "Initial Public Offering",
+    "fact": "An IPO is the first time a private company sells its shares to the public."
+  },
+  {
+    "id": "m006",
+    "type": "mcq",
+    "level": 1,
+    "q": "What is the currency of Japan?",
+    "options": [
+      "Yuan",
+      "Ringgit",
+      "Won",
+      "Yen"
+    ],
+    "answer": "Yen",
+    "fact": "The ¥ symbol is used for both the Japanese yen and the Chinese yuan."
+  },
+  {
+    "id": "m007",
+    "type": "mcq",
+    "level": 1,
+    "q": "What does ROI stand for?",
+    "options": [
+      "Revenue over Income",
+      "Rate of Inflation",
+      "Risk of Insolvency",
+      "Return on Investment"
+    ],
+    "answer": "Return on Investment",
+    "fact": "ROI is usually expressed as a percentage of the amount invested."
+  },
+  {
+    "id": "m008",
+    "type": "mcq",
+    "level": 1,
+    "q": "What does 'buy the dip' mean?",
+    "options": [
+      "Buying after a price drop",
+      "Buying government bonds",
+      "Buying at an all-time high",
+      "Buying only dividend stocks"
+    ],
+    "answer": "Buying after a price drop",
+    "fact": "The strategy assumes prices will recover after a temporary fall. They don't always."
+  },
+  {
+    "id": "m009",
+    "type": "mcq",
+    "level": 1,
+    "q": "What does FOMO stand for in markets?",
+    "options": [
+      "First Order Market Offer",
+      "Futures Option Margin Order",
+      "Federal Open Market Operations",
+      "Fear of missing out"
+    ],
+    "answer": "Fear of missing out",
+    "fact": "FOMO is often blamed for buyers piling into assets late in a rally."
+  },
+  {
+    "id": "m010",
+    "type": "mcq",
+    "level": 1,
+    "q": "What is a tariff?",
+    "options": [
+      "A tax on imported goods",
+      "A limit on bank lending",
+      "A subsidy for exporters",
+      "A fee to open a stock account"
+    ],
+    "answer": "A tax on imported goods",
+    "fact": "Tariffs raise the price of foreign goods relative to domestic ones."
+  },
+  {
+    "id": "m011",
+    "type": "mcq",
+    "level": 1,
+    "q": "The CAC 40 is the benchmark stock index of which country?",
+    "options": [
+      "Belgium",
+      "Switzerland",
+      "France",
+      "Canada"
+    ],
+    "answer": "France",
+    "fact": "CAC originally stood for 'Cotation Assistée en Continu', the Paris continuous trading system."
+  },
+  {
+    "id": "m012",
+    "type": "mcq",
+    "level": 1,
+    "q": "The DAX is the benchmark stock index of which country?",
+    "options": [
+      "Austria",
+      "Netherlands",
+      "Germany",
+      "Denmark"
+    ],
+    "answer": "Germany",
+    "fact": "The DAX is a performance index: dividends are assumed to be reinvested."
+  },
+  {
+    "id": "m013",
+    "type": "mcq",
+    "level": 1,
+    "q": "Which currency do most European Union countries share?",
+    "options": [
+      "The ecu",
+      "The euro",
+      "The franc",
+      "The Deutsche Mark"
+    ],
+    "answer": "The euro",
+    "fact": "Euro banknotes and coins entered circulation on 1 January 2002."
+  },
+  {
+    "id": "m014",
+    "type": "mcq",
+    "level": 2,
+    "q": "Which index tracks 500 large US companies?",
+    "options": [
+      "Dow Jones Industrial Average",
+      "Nasdaq-100",
+      "Russell 2000",
+      "S&P 500"
+    ],
+    "answer": "S&P 500",
+    "fact": "The Dow tracks just 30 companies, and the Russell 2000 tracks small caps."
+  },
+  {
+    "id": "m015",
+    "type": "mcq",
+    "level": 2,
+    "q": "What is a bond, essentially?",
+    "options": [
+      "A loan to an issuer that pays interest",
+      "An insurance policy",
+      "A futures contract on a commodity",
+      "A share of ownership in a company"
+    ],
+    "answer": "A loan to an issuer that pays interest",
+    "fact": "When interest rates rise, the prices of existing bonds fall."
+  },
+  {
+    "id": "m016",
+    "type": "mcq",
+    "level": 2,
+    "q": "What does 'liquidity' describe?",
+    "options": [
+      "How much debt a company carries",
+      "How volatile an asset's price is",
+      "How easily an asset turns into cash without moving its price",
+      "The share of profits paid as dividends"
+    ],
+    "answer": "How easily an asset turns into cash without moving its price",
+    "fact": "Cash is the most liquid asset; real estate and private companies are among the least."
+  },
+  {
+    "id": "m017",
+    "type": "mcq",
+    "level": 2,
+    "q": "What is diversification?",
+    "options": [
+      "Putting everything into one stock",
+      "Borrowing money to invest",
+      "Selling shares you don't own",
+      "Spreading investments to reduce risk"
+    ],
+    "answer": "Spreading investments to reduce risk",
+    "fact": "It is often summed up as 'don't put all your eggs in one basket'."
+  },
+  {
+    "id": "m018",
+    "type": "mcq",
+    "level": 2,
+    "q": "What is compound interest?",
+    "options": [
+      "Interest earned only on the original principal",
+      "Interest paid by two lenders",
+      "Interest earned on the principal and on past interest",
+      "A penalty for paying late"
+    ],
+    "answer": "Interest earned on the principal and on past interest",
+    "fact": "Compounding is why money grows faster the longer it stays invested."
+  },
+  {
+    "id": "m019",
+    "type": "mcq",
+    "level": 2,
+    "q": "What does market capitalization mean?",
+    "options": [
+      "Cash on the balance sheet",
+      "A company's total debt",
+      "A company's yearly revenue",
+      "Share price times shares outstanding"
+    ],
+    "answer": "Share price times shares outstanding",
+    "fact": "Large caps are typically companies worth more than about $10 billion."
+  },
+  {
+    "id": "m020",
+    "type": "mcq",
+    "level": 2,
+    "q": "What is an ETF?",
+    "options": [
+      "A type of bank account",
+      "A tax-free retirement plan",
+      "A fund that trades on an exchange like a stock",
+      "A government savings bond"
+    ],
+    "answer": "A fund that trades on an exchange like a stock",
+    "fact": "The first US ETF, the SPDR S&P 500 (SPY), launched in 1993."
+  },
+  {
+    "id": "m021",
+    "type": "mcq",
+    "level": 2,
+    "q": "The P/E ratio compares a stock's price to its...",
+    "options": [
+      "Equity per share",
+      "Number of employees",
+      "Earnings per share",
+      "Total expenses"
+    ],
+    "answer": "Earnings per share",
+    "fact": "A high P/E often means investors expect strong future growth."
+  },
+  {
+    "id": "m022",
+    "type": "mcq",
+    "level": 2,
+    "q": "What does EPS stand for?",
+    "options": [
+      "Earnings per share",
+      "Expected price spread",
+      "Exchange processing standard",
+      "Equity per stock"
+    ],
+    "answer": "Earnings per share",
+    "fact": "EPS is net income divided by the number of shares outstanding."
+  },
+  {
+    "id": "m023",
+    "type": "mcq",
+    "level": 2,
+    "q": "Which of these is traditionally seen as a safe-haven asset?",
+    "options": [
+      "Penny stocks",
+      "Meme coins",
+      "Junk bonds",
+      "Gold"
+    ],
+    "answer": "Gold",
+    "fact": "Investors often buy gold, Treasuries or the Swiss franc in times of stress."
+  },
+  {
+    "id": "m024",
+    "type": "mcq",
+    "level": 2,
+    "q": "What is a recession often informally defined as?",
+    "options": [
+      "Unemployment above 10%",
+      "A year of inflation above 5%",
+      "One month of falling stock prices",
+      "Two consecutive quarters of falling GDP"
+    ],
+    "answer": "Two consecutive quarters of falling GDP",
+    "fact": "In the US, recessions are officially dated by the NBER using a broader set of indicators."
+  },
+  {
+    "id": "m025",
+    "type": "mcq",
+    "level": 2,
+    "q": "What is deflation?",
+    "options": [
+      "A general fall in prices",
+      "Rising prices with stagnant growth",
+      "A drop in stock prices",
+      "A slowdown in the rise of prices"
+    ],
+    "answer": "A general fall in prices",
+    "fact": "Disinflation is different: prices still rise, just more slowly."
+  },
+  {
+    "id": "m026",
+    "type": "mcq",
+    "level": 2,
+    "q": "What is a 'blue-chip' stock?",
+    "options": [
+      "A stock suspended from trading",
+      "A penny stock",
+      "A newly listed startup",
+      "A large, well-established, financially sound company"
+    ],
+    "answer": "A large, well-established, financially sound company",
+    "fact": "The term comes from poker, where blue chips carry the highest value."
+  },
+  {
+    "id": "m027",
+    "type": "mcq",
+    "level": 2,
+    "q": "What is a bank run?",
+    "options": [
+      "Many depositors withdrawing at once out of fear",
+      "A central bank cutting rates",
+      "A bank expanding into new cities",
+      "A sprint between trading desks"
+    ],
+    "answer": "Many depositors withdrawing at once out of fear",
+    "fact": "In March 2023, about $42 billion was pulled from Silicon Valley Bank in a single day."
+  },
+  {
+    "id": "m028",
+    "type": "mcq",
+    "level": 2,
+    "q": "Which index is Japan's best-known stock benchmark?",
+    "options": [
+      "Straits Times",
+      "KOSPI",
+      "Nikkei 225",
+      "Hang Seng"
+    ],
+    "answer": "Nikkei 225",
+    "fact": "The Hang Seng is Hong Kong's, the KOSPI South Korea's and the Straits Times Singapore's."
+  },
+  {
+    "id": "m029",
+    "type": "mcq",
+    "level": 2,
+    "q": "What does CPI stand for?",
+    "options": [
+      "Credit Purchase Index",
+      "Corporate Profit Indicator",
+      "Consumer Price Index",
+      "Central Policy Interest"
+    ],
+    "answer": "Consumer Price Index",
+    "fact": "The CPI tracks the price of a basket of goods and services bought by households."
+  },
+  {
+    "id": "m030",
+    "type": "mcq",
+    "level": 2,
+    "q": "In venture capital, what is a 'unicorn'?",
+    "options": [
+      "A stock that never falls",
+      "A company with no debt",
+      "A founder who sells early",
+      "A private startup valued at $1 billion or more"
+    ],
+    "answer": "A private startup valued at $1 billion or more",
+    "fact": "The term was coined by investor Aileen Lee in 2013, when such startups were rare."
+  },
+  {
+    "id": "m031",
+    "type": "mcq",
+    "level": 2,
+    "q": "What does ESG stand for?",
+    "options": [
+      "Equity, Savings and Growth",
+      "Exchange, Settlement and Guarantee",
+      "Earnings, Sales and Gearing",
+      "Environmental, Social and Governance"
+    ],
+    "answer": "Environmental, Social and Governance",
+    "fact": "ESG criteria are used to assess a company's impact and how it is run."
+  },
+  {
+    "id": "m032",
+    "type": "mcq",
+    "level": 2,
+    "q": "What is an index fund designed to do?",
+    "options": [
+      "Guarantee a fixed return",
+      "Match the performance of a market index",
+      "Beat the market every year",
+      "Invest only in startups"
+    ],
+    "answer": "Match the performance of a market index",
+    "fact": "Low fees are a big reason index funds have grown so popular."
+  },
+  {
+    "id": "m033",
+    "type": "mcq",
+    "level": 2,
+    "q": "Where is the European Central Bank headquartered?",
+    "options": [
+      "Brussels",
+      "Paris",
+      "Frankfurt",
+      "Luxembourg"
+    ],
+    "answer": "Frankfurt",
+    "fact": "The ECB moved into its twin-tower headquarters in Frankfurt's Ostend district in 2014."
+  },
+  {
+    "id": "m034",
+    "type": "mcq",
+    "level": 2,
+    "q": "Which country uses the franc as its currency today?",
+    "options": [
+      "Belgium",
+      "Luxembourg",
+      "France",
+      "Switzerland"
+    ],
+    "answer": "Switzerland",
+    "fact": "The code CHF comes from Confoederatio Helvetica, Switzerland's Latin name."
+  },
+  {
+    "id": "m035",
+    "type": "mcq",
+    "level": 2,
+    "q": "What is 'greenwashing'?",
+    "options": [
+      "Cleaning up a balance sheet",
+      "Investing only in US dollars",
+      "Overstating how environmentally friendly something is",
+      "Laundering money through farms"
+    ],
+    "answer": "Overstating how environmentally friendly something is",
+    "fact": "Regulators in several regions now require proof behind green labels on funds."
+  },
+  {
+    "id": "m036",
+    "type": "mcq",
+    "level": 3,
+    "q": "Which institution sets US monetary policy?",
+    "options": [
+      "Congress",
+      "The US Treasury",
+      "The SEC",
+      "The Federal Reserve"
+    ],
+    "answer": "The Federal Reserve",
+    "fact": "The Fed's FOMC holds eight scheduled meetings a year to set its policy rate."
+  },
+  {
+    "id": "m037",
+    "type": "mcq",
+    "level": 3,
+    "q": "What does a central bank 'hawk' usually favor?",
+    "options": [
+      "Lower rates to boost jobs",
+      "Tighter policy to fight inflation",
+      "Printing money to fund deficits",
+      "Fixed exchange rates"
+    ],
+    "answer": "Tighter policy to fight inflation",
+    "fact": "'Doves' lean toward lower rates to support growth and employment."
+  },
+  {
+    "id": "m038",
+    "type": "mcq",
+    "level": 3,
+    "q": "Stagflation combines...",
+    "options": [
+      "Rising stocks and falling bonds",
+      "Falling prices and full employment",
+      "Low inflation and fast growth",
+      "High inflation and stagnant growth"
+    ],
+    "answer": "High inflation and stagnant growth",
+    "fact": "The term became widely used during the oil shocks of the 1970s."
+  },
+  {
+    "id": "m039",
+    "type": "mcq",
+    "level": 3,
+    "q": "What is a short sale?",
+    "options": [
+      "Selling at a loss",
+      "Selling a stock within the same day",
+      "A brief trading halt",
+      "Selling borrowed shares, hoping to buy them back cheaper"
+    ],
+    "answer": "Selling borrowed shares, hoping to buy them back cheaper",
+    "fact": "A short seller's potential loss is unlimited, because a price can keep rising."
+  },
+  {
+    "id": "m040",
+    "type": "mcq",
+    "level": 3,
+    "q": "Where does the crypto term 'HODL' come from?",
+    "options": [
+      "A Federal Reserve acronym",
+      "A Japanese word for patience",
+      "A typo of 'hold' in a 2013 Bitcoin forum post",
+      "A Wall Street trading code"
+    ],
+    "answer": "A typo of 'hold' in a 2013 Bitcoin forum post",
+    "fact": "'Hold On for Dear Life' was added later as a backronym."
+  },
+  {
+    "id": "m041",
+    "type": "mcq",
+    "level": 3,
+    "q": "What is the VIX often called?",
+    "options": [
+      "The housing index",
+      "The fear index",
+      "The gold index",
+      "The tech index"
+    ],
+    "answer": "The fear index",
+    "fact": "The VIX reflects expected 30-day volatility of the S&P 500, derived from option prices."
+  },
+  {
+    "id": "m042",
+    "type": "mcq",
+    "level": 3,
+    "q": "When a bond's price rises, its yield...",
+    "options": [
+      "Rises",
+      "Stays the same",
+      "Doubles",
+      "Falls"
+    ],
+    "answer": "Falls",
+    "fact": "Price and yield move in opposite directions because the coupon payments are fixed."
+  },
+  {
+    "id": "m043",
+    "type": "mcq",
+    "level": 3,
+    "q": "What is S&P's highest credit rating?",
+    "options": [
+      "AAA",
+      "BBB",
+      "AA+",
+      "A1"
+    ],
+    "answer": "AAA",
+    "fact": "The United States lost its AAA rating from S&P in August 2011."
+  },
+  {
+    "id": "m044",
+    "type": "mcq",
+    "level": 3,
+    "q": "Which statement shows assets, liabilities and equity?",
+    "options": [
+      "The annual letter to shareholders",
+      "The income statement",
+      "The cash flow statement",
+      "The balance sheet"
+    ],
+    "answer": "The balance sheet",
+    "fact": "Assets always equal liabilities plus shareholders' equity."
+  },
+  {
+    "id": "m045",
+    "type": "mcq",
+    "level": 3,
+    "q": "What is a stock buyback?",
+    "options": [
+      "A government buying shares",
+      "Investors returning shares to a broker",
+      "A company repurchasing its own shares",
+      "A refund after a failed IPO"
+    ],
+    "answer": "A company repurchasing its own shares",
+    "fact": "Buybacks reduce the share count, which raises earnings per share."
+  },
+  {
+    "id": "m046",
+    "type": "mcq",
+    "level": 3,
+    "q": "What is the bid-ask spread?",
+    "options": [
+      "A broker's yearly fee",
+      "The difference between two indices",
+      "The gap between the best buying and selling prices",
+      "The daily range of a stock's price"
+    ],
+    "answer": "The gap between the best buying and selling prices",
+    "fact": "Very liquid assets tend to have very tight spreads."
+  },
+  {
+    "id": "m047",
+    "type": "mcq",
+    "level": 3,
+    "q": "What is a real interest rate, roughly?",
+    "options": [
+      "The rate on a mortgage",
+      "The rate set by the central bank",
+      "The nominal rate minus inflation",
+      "The nominal rate plus inflation"
+    ],
+    "answer": "The nominal rate minus inflation",
+    "fact": "When inflation is above the nominal rate, real rates are negative."
+  },
+  {
+    "id": "m048",
+    "type": "mcq",
+    "level": 3,
+    "q": "Using the Rule of 72, at 8% a year your money doubles in about...",
+    "options": [
+      "9 years",
+      "18 years",
+      "6 years",
+      "12 years"
+    ],
+    "answer": "9 years",
+    "fact": "Divide 72 by the annual rate in percent to estimate the doubling time."
+  },
+  {
+    "id": "m049",
+    "type": "mcq",
+    "level": 3,
+    "q": "What does 'too big to fail' describe?",
+    "options": [
+      "Companies too large to be taxed",
+      "Firms whose collapse would threaten the whole system",
+      "Banks forbidden from lending",
+      "Stocks too expensive to short"
+    ],
+    "answer": "Firms whose collapse would threaten the whole system",
+    "fact": "The phrase became a central issue of the 2008 bailouts."
+  },
+  {
+    "id": "m050",
+    "type": "mcq",
+    "level": 3,
+    "q": "What was 'Tulip mania'?",
+    "options": [
+      "A French banking scandal",
+      "A British railway bubble",
+      "A Turkish currency crisis",
+      "A 17th-century Dutch speculative bubble"
+    ],
+    "answer": "A 17th-century Dutch speculative bubble",
+    "fact": "Prices of some tulip bulbs peaked in February 1637, then collapsed within weeks."
+  },
+  {
+    "id": "m051",
+    "type": "mcq",
+    "level": 3,
+    "q": "What is hedging?",
+    "options": [
+      "Avoiding taxes on gains",
+      "Borrowing to double a bet",
+      "Taking an offsetting position to reduce risk",
+      "Buying only safe assets"
+    ],
+    "answer": "Taking an offsetting position to reduce risk",
+    "fact": "Airlines, for example, often hedge against rising fuel prices."
+  },
+  {
+    "id": "m052",
+    "type": "mcq",
+    "level": 3,
+    "q": "In startups, what is a Series A?",
+    "options": [
+      "The first year of profitability",
+      "A company's first stock split",
+      "A bond issued by a startup",
+      "The first major venture round after seed funding"
+    ],
+    "answer": "The first major venture round after seed funding",
+    "fact": "Later rounds are named Series B, C and so on."
+  },
+  {
+    "id": "m053",
+    "type": "mcq",
+    "level": 3,
+    "q": "What largely triggered the 2008 financial crisis?",
+    "options": [
+      "A stock market software bug",
+      "Losses on US subprime mortgages",
+      "A Chinese currency devaluation",
+      "A collapse in oil prices"
+    ],
+    "answer": "Losses on US subprime mortgages",
+    "fact": "Mortgage-backed securities spread those losses across banks worldwide."
+  },
+  {
+    "id": "m054",
+    "type": "mcq",
+    "level": 3,
+    "q": "What is a 'dead cat bounce'?",
+    "options": [
+      "A stock that never moves",
+      "A crash on a Friday",
+      "A brief recovery in a falling market",
+      "A company returning from bankruptcy"
+    ],
+    "answer": "A brief recovery in a falling market",
+    "fact": "The idea: even a dead cat bounces if it falls from high enough."
+  },
+  {
+    "id": "m055",
+    "type": "mcq",
+    "level": 3,
+    "q": "Where is the International Monetary Fund headquartered?",
+    "options": [
+      "Geneva",
+      "London",
+      "Washington, D.C.",
+      "New York"
+    ],
+    "answer": "Washington, D.C.",
+    "fact": "The IMF and the World Bank were both created at Bretton Woods in 1944."
+  },
+  {
+    "id": "m056",
+    "type": "mcq",
+    "level": 4,
+    "q": "What is quantitative easing?",
+    "options": [
+      "Raising interest rates quickly",
+      "A central bank buying assets to push down long-term rates",
+      "Fixing an exchange rate",
+      "Cutting government spending"
+    ],
+    "answer": "A central bank buying assets to push down long-term rates",
+    "fact": "The Bank of Japan pioneered QE in the early 2000s."
+  },
+  {
+    "id": "m057",
+    "type": "mcq",
+    "level": 4,
+    "q": "Which of these is NOT one of the 'Big Three' credit rating agencies?",
+    "options": [
+      "Morningstar",
+      "S&P Global",
+      "Moody's",
+      "Fitch"
+    ],
+    "answer": "Morningstar",
+    "fact": "Together, the Big Three rate the large majority of the world's bonds."
+  },
+  {
+    "id": "m058",
+    "type": "mcq",
+    "level": 4,
+    "q": "What is a junk bond?",
+    "options": [
+      "A bond with no coupon",
+      "A bond issued by a city",
+      "A bond rated below investment grade",
+      "A bond that has already defaulted"
+    ],
+    "answer": "A bond rated below investment grade",
+    "fact": "Investment grade starts at BBB- at S&P and Fitch, and Baa3 at Moody's."
+  },
+  {
+    "id": "m059",
+    "type": "mcq",
+    "level": 4,
+    "q": "What does LIBOR stand for?",
+    "options": [
+      "Lending Index for Banks Of Record",
+      "Low Interest Borrowing Option Rate",
+      "London Interbank Offered Rate",
+      "London Investment Bond Official Rate"
+    ],
+    "answer": "London Interbank Offered Rate",
+    "fact": "LIBOR was phased out after a rate-rigging scandal; US markets moved to SOFR."
+  },
+  {
+    "id": "m060",
+    "type": "mcq",
+    "level": 4,
+    "q": "A put option gives its holder the right to...",
+    "options": [
+      "Vote at shareholder meetings",
+      "Buy an asset at a set price",
+      "Sell an asset at a set price",
+      "Receive the dividends"
+    ],
+    "answer": "Sell an asset at a set price",
+    "fact": "Buying puts is a common way to protect a portfolio against a fall."
+  },
+  {
+    "id": "m061",
+    "type": "mcq",
+    "level": 4,
+    "q": "What is arbitrage?",
+    "options": [
+      "Profiting from price gaps for the same asset in different markets",
+      "Trading on inside information",
+      "Lending at very high rates",
+      "Holding a stock for decades"
+    ],
+    "answer": "Profiting from price gaps for the same asset in different markets",
+    "fact": "In efficient markets, arbitrage opportunities tend to disappear quickly."
+  },
+  {
+    "id": "m062",
+    "type": "mcq",
+    "level": 4,
+    "q": "What is a short squeeze?",
+    "options": [
+      "A ban on short selling",
+      "A rapid rise that forces short sellers to buy back",
+      "A drop caused by a new share issue",
+      "A merger of two small firms"
+    ],
+    "answer": "A rapid rise that forces short sellers to buy back",
+    "fact": "GameStop's surge in January 2021 is a famous example."
+  },
+  {
+    "id": "m063",
+    "type": "mcq",
+    "level": 4,
+    "q": "What is a margin call?",
+    "options": [
+      "A call to vote on a merger",
+      "A reminder to pay dividends",
+      "A demand to add funds when account equity falls too low",
+      "A broker's promotional offer"
+    ],
+    "answer": "A demand to add funds when account equity falls too low",
+    "fact": "If the investor can't add money, the broker may sell positions to cover the loan."
+  },
+  {
+    "id": "m064",
+    "type": "mcq",
+    "level": 4,
+    "q": "What does the Gini coefficient measure?",
+    "options": [
+      "Income inequality",
+      "Trade balance",
+      "Inflation",
+      "Productivity"
+    ],
+    "answer": "Income inequality",
+    "fact": "0 means perfect equality; 1 means one person has all the income."
+  },
+  {
+    "id": "m065",
+    "type": "mcq",
+    "level": 4,
+    "q": "What happened on Black Monday, 19 October 1987?",
+    "options": [
+      "The Dow fell about 22.6% in one day",
+      "Argentina defaulted",
+      "The dot-com bubble burst",
+      "The Great Depression began"
+    ],
+    "answer": "The Dow fell about 22.6% in one day",
+    "fact": "It remains the largest one-day percentage drop in the Dow's history."
+  },
+  {
+    "id": "m066",
+    "type": "mcq",
+    "level": 4,
+    "q": "What is fractional reserve banking?",
+    "options": [
+      "Banks keep part of deposits as reserves and lend the rest",
+      "Banks split into smaller units",
+      "Banks lend only their own capital",
+      "Banks hold all deposits in gold"
+    ],
+    "answer": "Banks keep part of deposits as reserves and lend the rest",
+    "fact": "This is how commercial banks create most of the money in the economy."
+  },
+  {
+    "id": "m067",
+    "type": "mcq",
+    "level": 4,
+    "q": "Which was the first US public company to reach a $1 trillion market value?",
+    "options": [
+      "Apple",
+      "Alphabet",
+      "Amazon",
+      "Microsoft"
+    ],
+    "answer": "Apple",
+    "fact": "Apple crossed $1 trillion in August 2018."
+  },
+  {
+    "id": "m068",
+    "type": "mcq",
+    "level": 4,
+    "q": "What is the ISO currency code for the Chinese yuan?",
+    "options": [
+      "CNY",
+      "YUA",
+      "CHY",
+      "RMB"
+    ],
+    "answer": "CNY",
+    "fact": "Renminbi is the name of the currency; the yuan is its unit."
+  },
+  {
+    "id": "m069",
+    "type": "mcq",
+    "level": 4,
+    "q": "Who wrote 'The General Theory of Employment, Interest and Money'?",
+    "options": [
+      "Joseph Schumpeter",
+      "Friedrich Hayek",
+      "John Maynard Keynes",
+      "Milton Friedman"
+    ],
+    "answer": "John Maynard Keynes",
+    "fact": "It was published in 1936, in the middle of the Great Depression."
+  },
+  {
+    "id": "m070",
+    "type": "mcq",
+    "level": 4,
+    "q": "Which Fed chair warned of 'irrational exuberance' in 1996?",
+    "options": [
+      "Janet Yellen",
+      "Paul Volcker",
+      "Alan Greenspan",
+      "Ben Bernanke"
+    ],
+    "answer": "Alan Greenspan",
+    "fact": "Markets kept rising for more than three years after the speech."
+  },
+  {
+    "id": "m071",
+    "type": "mcq",
+    "level": 5,
+    "q": "What is a zero-coupon bond?",
+    "options": [
+      "A bond sold at a discount that pays no periodic interest",
+      "A bond with a 0% yield",
+      "A bond that never repays principal",
+      "A bond with no maturity date"
+    ],
+    "answer": "A bond sold at a discount that pays no periodic interest",
+    "fact": "The investor's return is the gap between the purchase price and face value."
+  },
+  {
+    "id": "m072",
+    "type": "mcq",
+    "level": 5,
+    "q": "What is the Black-Scholes model used for?",
+    "options": [
+      "Pricing options",
+      "Forecasting GDP",
+      "Setting interest rates",
+      "Rating bonds"
+    ],
+    "answer": "Pricing options",
+    "fact": "Scholes and Merton received the 1997 economics Nobel; Fischer Black had died in 1995."
+  },
+  {
+    "id": "m073",
+    "type": "mcq",
+    "level": 5,
+    "q": "What is gross margin?",
+    "options": [
+      "Net income divided by revenue",
+      "Debt divided by equity",
+      "Revenue divided by assets",
+      "(Revenue minus cost of goods sold) divided by revenue"
+    ],
+    "answer": "(Revenue minus cost of goods sold) divided by revenue",
+    "fact": "Software companies often have gross margins above 70%."
+  },
+  {
+    "id": "m074",
+    "type": "mcq",
+    "level": 5,
+    "q": "What is a leveraged buyout?",
+    "options": [
+      "A share buyback",
+      "A government bailout",
+      "Buying shares on margin",
+      "Buying a company mostly with borrowed money"
+    ],
+    "answer": "Buying a company mostly with borrowed money",
+    "fact": "KKR's 1989 buyout of RJR Nabisco inspired the book 'Barbarians at the Gate'."
+  },
+  {
+    "id": "m075",
+    "type": "mcq",
+    "level": 5,
+    "q": "What do market makers do?",
+    "options": [
+      "Audit company accounts",
+      "Approve new listings",
+      "Continuously quote buy and sell prices to provide liquidity",
+      "Set the official interest rate"
+    ],
+    "answer": "Continuously quote buy and sell prices to provide liquidity",
+    "fact": "They earn the bid-ask spread in exchange for taking on inventory risk."
+  },
+  {
+    "id": "m076",
+    "type": "mcq",
+    "level": 5,
+    "q": "Milton Friedman is most associated with...",
+    "options": [
+      "Marxism",
+      "Mercantilism",
+      "Keynesianism",
+      "Monetarism"
+    ],
+    "answer": "Monetarism",
+    "fact": "He argued that inflation is 'always and everywhere a monetary phenomenon'."
+  },
+  {
+    "id": "m077",
+    "type": "mcq",
+    "level": 5,
+    "q": "The Phillips curve describes a relationship between...",
+    "options": [
+      "Interest rates and bond prices",
+      "Tax rates and tax revenue",
+      "Income and consumption",
+      "Inflation and unemployment"
+    ],
+    "answer": "Inflation and unemployment",
+    "fact": "The 1970s, with high inflation and high unemployment, challenged the idea."
+  },
+  {
+    "id": "m078",
+    "type": "mcq",
+    "level": 5,
+    "q": "The Laffer curve relates...",
+    "options": [
+      "Tax rates to tax revenue",
+      "Inflation to unemployment",
+      "Wages to productivity",
+      "Money supply to prices"
+    ],
+    "answer": "Tax rates to tax revenue",
+    "fact": "Economist Arthur Laffer reportedly sketched it on a restaurant napkin in 1974."
+  },
+  {
+    "id": "m079",
+    "type": "mcq",
+    "level": 5,
+    "q": "What is moral hazard?",
+    "options": [
+      "Investing in unethical companies",
+      "Taking more risk because someone else bears the cost",
+      "Lying in a company report",
+      "A conflict between two regulators"
+    ],
+    "answer": "Taking more risk because someone else bears the cost",
+    "fact": "Deposit insurance and bailouts are classic examples of where it can arise."
+  },
+  {
+    "id": "m080",
+    "type": "mcq",
+    "level": 5,
+    "q": "In 1971, the 'Nixon shock' ended...",
+    "options": [
+      "The IMF and the World Bank",
+      "The dollar's convertibility into gold",
+      "The US income tax",
+      "Fixed oil prices"
+    ],
+    "answer": "The dollar's convertibility into gold",
+    "fact": "It effectively ended the Bretton Woods system of fixed exchange rates."
+  },
+  {
+    "id": "m081",
+    "type": "mcq",
+    "level": 5,
+    "q": "The Sarbanes-Oxley Act of 2002 responded to scandals such as...",
+    "options": [
+      "Long-Term Capital Management",
+      "Lehman Brothers",
+      "Enron and WorldCom",
+      "Bernie Madoff"
+    ],
+    "answer": "Enron and WorldCom",
+    "fact": "It requires CEOs and CFOs to personally certify their company's financial reports."
+  },
+  {
+    "id": "m082",
+    "type": "mcq",
+    "level": 5,
+    "q": "In which country did the South Sea Bubble burst in 1720?",
+    "options": [
+      "Spain",
+      "Great Britain",
+      "The Netherlands",
+      "Portugal"
+    ],
+    "answer": "Great Britain",
+    "fact": "Isaac Newton is said to have lost a fortune in it."
+  },
+  {
+    "id": "m083",
+    "type": "mcq",
+    "level": 5,
+    "q": "Which company is considered the first to issue shares traded on an exchange?",
+    "options": [
+      "The British East India Company",
+      "The Medici Bank",
+      "The Hudson's Bay Company",
+      "The Dutch East India Company"
+    ],
+    "answer": "The Dutch East India Company",
+    "fact": "Its shares traded in Amsterdam from 1602."
+  },
+  {
+    "id": "m084",
+    "type": "mcq",
+    "level": 5,
+    "q": "What is SWIFT?",
+    "options": [
+      "A messaging network for international bank payments",
+      "A credit rating agency",
+      "A US stock exchange",
+      "A type of government bond"
+    ],
+    "answer": "A messaging network for international bank payments",
+    "fact": "SWIFT is a cooperative based in Belgium, used by more than 11,000 institutions."
+  },
+  {
+    "id": "m085",
+    "type": "mcq",
+    "level": 5,
+    "q": "What is M2?",
+    "options": [
+      "A measure of money supply including cash and savings deposits",
+      "A credit rating",
+      "A type of bond",
+      "A stock index"
+    ],
+    "answer": "A measure of money supply including cash and savings deposits",
+    "fact": "M1 is narrower: mainly cash and checking deposits."
+  },
+  {
+    "id": "m086",
+    "type": "mcq",
+    "level": 5,
+    "q": "A PMI reading above 50 signals...",
+    "options": [
+      "Recession",
+      "Deflation",
+      "Contraction",
+      "Expansion"
+    ],
+    "answer": "Expansion",
+    "fact": "PMIs are surveys of purchasing managers and come out early each month."
+  },
+  {
+    "id": "m087",
+    "type": "mcq",
+    "level": 5,
+    "q": "What is a SPAC?",
+    "options": [
+      "A type of stock option",
+      "A government pension fund",
+      "A shell company that raises money to buy a private firm",
+      "A bank's emergency reserve"
+    ],
+    "answer": "A shell company that raises money to buy a private firm",
+    "fact": "SPAC stands for special purpose acquisition company."
+  },
+  {
+    "id": "m088",
+    "type": "mcq",
+    "level": 5,
+    "q": "Which phrase did Keynes use for the emotions that drive investment?",
+    "options": [
+      "Invisible hand",
+      "Creative destruction",
+      "Animal spirits",
+      "Irrational exuberance"
+    ],
+    "answer": "Animal spirits",
+    "fact": "It appears in his 1936 'General Theory'."
+  },
+  {
+    "id": "m089",
+    "type": "mcq",
+    "level": 6,
+    "q": "Which rate replaced USD LIBOR?",
+    "options": [
+      "EONIA",
+      "€STR",
+      "SONIA",
+      "SOFR"
+    ],
+    "answer": "SOFR",
+    "fact": "SOFR is based on overnight repo deals backed by US Treasuries."
+  },
+  {
+    "id": "m090",
+    "type": "mcq",
+    "level": 6,
+    "q": "What does a bond's duration measure?",
+    "options": [
+      "The issuer's age",
+      "Its trading volume",
+      "Its price sensitivity to interest-rate changes",
+      "The time until the next coupon"
+    ],
+    "answer": "Its price sensitivity to interest-rate changes",
+    "fact": "The longer the duration, the more the price moves when rates change."
+  },
+  {
+    "id": "m091",
+    "type": "mcq",
+    "level": 6,
+    "q": "What is free cash flow, typically?",
+    "options": [
+      "Revenue minus taxes",
+      "Net income plus dividends",
+      "Operating cash flow minus capital expenditure",
+      "Cash held on the balance sheet"
+    ],
+    "answer": "Operating cash flow minus capital expenditure",
+    "fact": "It is the cash a company can return to investors or reinvest freely."
+  },
+  {
+    "id": "m092",
+    "type": "mcq",
+    "level": 6,
+    "q": "What is goodwill on a balance sheet?",
+    "options": [
+      "Customer deposits",
+      "Advertising spending",
+      "Charitable donations",
+      "The premium paid over net assets in an acquisition"
+    ],
+    "answer": "The premium paid over net assets in an acquisition",
+    "fact": "Goodwill is tested for impairment and written down if it loses value."
+  },
+  {
+    "id": "m093",
+    "type": "mcq",
+    "level": 6,
+    "q": "What does WACC stand for?",
+    "options": [
+      "Working Assets and Current Costs",
+      "Weekly Adjusted Capital Charge",
+      "World Asset Credit Committee",
+      "Weighted Average Cost of Capital"
+    ],
+    "answer": "Weighted Average Cost of Capital",
+    "fact": "WACC is the discount rate often used in discounted cash flow valuations."
+  },
+  {
+    "id": "m094",
+    "type": "mcq",
+    "level": 6,
+    "q": "'Creative destruction' is associated with which economist?",
+    "options": [
+      "Joseph Schumpeter",
+      "Adam Smith",
+      "Milton Friedman",
+      "John Maynard Keynes"
+    ],
+    "answer": "Joseph Schumpeter",
+    "fact": "He described it in 'Capitalism, Socialism and Democracy' (1942)."
+  },
+  {
+    "id": "m095",
+    "type": "mcq",
+    "level": 6,
+    "q": "The theory of comparative advantage is credited to...",
+    "options": [
+      "Thomas Malthus",
+      "Adam Smith",
+      "David Ricardo",
+      "John Stuart Mill"
+    ],
+    "answer": "David Ricardo",
+    "fact": "He set it out in 1817 with a famous example of English cloth and Portuguese wine."
+  },
+  {
+    "id": "m096",
+    "type": "mcq",
+    "level": 6,
+    "q": "What did the Glass-Steagall Act of 1933 do?",
+    "options": [
+      "Create the Federal Reserve",
+      "Ban gold coins",
+      "Separate commercial and investment banking",
+      "Create the SEC"
+    ],
+    "answer": "Separate commercial and investment banking",
+    "fact": "Its key provisions were repealed in 1999 by the Gramm-Leach-Bliley Act."
+  },
+  {
+    "id": "m097",
+    "type": "mcq",
+    "level": 6,
+    "q": "Which hedge fund collapsed in 1998 and needed a Fed-organized rescue?",
+    "options": [
+      "Amaranth Advisors",
+      "Renaissance Technologies",
+      "Long-Term Capital Management",
+      "Bridgewater Associates"
+    ],
+    "answer": "Long-Term Capital Management",
+    "fact": "Its partners included two Nobel laureates, Myron Scholes and Robert Merton."
+  },
+  {
+    "id": "m098",
+    "type": "mcq",
+    "level": 6,
+    "q": "Which country's default in 1998 shook global markets?",
+    "options": [
+      "Brazil",
+      "Thailand",
+      "Russia",
+      "Mexico"
+    ],
+    "answer": "Russia",
+    "fact": "Russia's August 1998 default contributed to the collapse of LTCM."
+  },
+  {
+    "id": "m099",
+    "type": "mcq",
+    "level": 6,
+    "q": "In which country did the 1997 Asian financial crisis begin?",
+    "options": [
+      "Indonesia",
+      "South Korea",
+      "Thailand",
+      "Malaysia"
+    ],
+    "answer": "Thailand",
+    "fact": "It started when Thailand let the baht float in July 1997."
+  },
+  {
+    "id": "m100",
+    "type": "mcq",
+    "level": 6,
+    "q": "What do the Basel III rules mainly cover?",
+    "options": [
+      "International trade tariffs",
+      "Bank capital and liquidity",
+      "Stock exchange trading hours",
+      "Crypto taxation"
+    ],
+    "answer": "Bank capital and liquidity",
+    "fact": "They were tightened after the 2008 crisis exposed thin bank capital buffers."
+  },
+  {
+    "id": "m101",
+    "type": "mcq",
+    "level": 6,
+    "q": "Which major central bank cut its deposit rate below zero in June 2014?",
+    "options": [
+      "The Reserve Bank of Australia",
+      "The European Central Bank",
+      "The Bank of England",
+      "The Federal Reserve"
+    ],
+    "answer": "The European Central Bank",
+    "fact": "The ECB's deposit rate went to -0.10%; smaller central banks such as Sweden's had gone negative earlier."
+  },
+  {
+    "id": "m102",
+    "type": "mcq",
+    "level": 6,
+    "q": "What is a carry trade?",
+    "options": [
+      "Moving goods between countries",
+      "Borrowing in a low-rate currency to invest in a higher-yielding one",
+      "Lending shares to short sellers",
+      "Holding a stock overnight"
+    ],
+    "answer": "Borrowing in a low-rate currency to invest in a higher-yielding one",
+    "fact": "The Japanese yen has long been a popular funding currency for carry trades."
+  },
+  {
+    "id": "m103",
+    "type": "mcq",
+    "level": 6,
+    "q": "The efficient market hypothesis is most associated with...",
+    "options": [
+      "Eugene Fama",
+      "Robert Shiller",
+      "Paul Krugman",
+      "Richard Thaler"
+    ],
+    "answer": "Eugene Fama",
+    "fact": "Fama shared the 2013 economics Nobel with Lars Peter Hansen and Robert Shiller, a critic of the idea."
+  },
+  {
+    "id": "m104",
+    "type": "mcq",
+    "level": 6,
+    "q": "Who developed prospect theory, including 'loss aversion'?",
+    "options": [
+      "Kahneman and Tversky",
+      "Fama and French",
+      "Modigliani and Miller",
+      "Black and Scholes"
+    ],
+    "answer": "Kahneman and Tversky",
+    "fact": "Daniel Kahneman received the 2002 economics Nobel for this work."
+  },
+  {
+    "id": "m105",
+    "type": "mcq",
+    "level": 7,
+    "q": "What does an option's delta measure?",
+    "options": [
+      "Its sensitivity to interest rates",
+      "Its loss of value over time",
+      "Its sensitivity to volatility",
+      "How much its price moves for a 1-unit move in the underlying"
+    ],
+    "answer": "How much its price moves for a 1-unit move in the underlying",
+    "fact": "Theta measures time decay, vega volatility sensitivity and rho rate sensitivity."
+  },
+  {
+    "id": "m106",
+    "type": "mcq",
+    "level": 7,
+    "q": "What was the 1985 Plaza Accord about?",
+    "options": [
+      "Creating the euro",
+      "Capping oil prices",
+      "Ending the gold standard",
+      "Weakening the US dollar"
+    ],
+    "answer": "Weakening the US dollar",
+    "fact": "It was signed by the G5 finance ministers at New York's Plaza Hotel."
+  },
+  {
+    "id": "m107",
+    "type": "mcq",
+    "level": 7,
+    "q": "Which central bank used 'yield curve control' from 2016 to 2024?",
+    "options": [
+      "The Federal Reserve",
+      "The Swiss National Bank",
+      "The Bank of Canada",
+      "The Bank of Japan"
+    ],
+    "answer": "The Bank of Japan",
+    "fact": "The BoJ capped 10-year government bond yields around a target."
+  },
+  {
+    "id": "m108",
+    "type": "mcq",
+    "level": 7,
+    "q": "Where is the Bank for International Settlements based?",
+    "options": [
+      "Basel",
+      "Zurich",
+      "Geneva",
+      "Brussels"
+    ],
+    "answer": "Basel",
+    "fact": "Founded in 1930, it is often called the central bank of central banks."
+  },
+  {
+    "id": "m109",
+    "type": "mcq",
+    "level": 7,
+    "q": "What did the London 'Big Bang' of 1986 do?",
+    "options": [
+      "Created the euro",
+      "Deregulated the City's financial markets",
+      "Opened the Canary Wharf towers",
+      "Nationalized British banks"
+    ],
+    "answer": "Deregulated the City's financial markets",
+    "fact": "It abolished fixed commissions and opened the London Stock Exchange to foreign firms."
+  },
+  {
+    "id": "m110",
+    "type": "mcq",
+    "level": 7,
+    "q": "What does the Modigliani-Miller theorem say, in its simplest form?",
+    "options": [
+      "Capital structure doesn't affect firm value",
+      "Dividends always increase share prices",
+      "Markets are always efficient",
+      "Debt is always cheaper than equity"
+    ],
+    "answer": "Capital structure doesn't affect firm value",
+    "fact": "It holds under strict assumptions: no taxes, no bankruptcy costs, perfect markets."
+  },
+  {
+    "id": "m111",
+    "type": "mcq",
+    "level": 7,
+    "q": "In 2015, which central bank suddenly scrapped its currency's cap against the euro?",
+    "options": [
+      "The Danish National Bank",
+      "The Bank of England",
+      "The Swiss National Bank",
+      "Sweden's Riksbank"
+    ],
+    "answer": "The Swiss National Bank",
+    "fact": "On 15 January 2015 the franc jumped by around 30% within minutes."
+  },
+  {
+    "id": "d001",
+    "type": "date",
+    "level": 1,
+    "q": "In what year did the Wall Street Crash, which began the Great Depression, happen?",
+    "range": [
+      1895,
+      1960
+    ],
+    "ticks": [
+      {
+        "v": 1910,
+        "l": "1910"
+      },
+      {
+        "v": 1930,
+        "l": "1930"
+      },
+      {
+        "v": 1945,
+        "l": "1945"
+      }
+    ],
+    "answer": 1929,
+    "precise": true,
+    "tol": 10,
+    "fact": "Black Tuesday, 29 October 1929, saw panic selling on the New York Stock Exchange."
+  },
+  {
+    "id": "d002",
+    "type": "date",
+    "level": 1,
+    "q": "In what year were euro banknotes and coins introduced?",
+    "range": [
+      1960,
+      2025
+    ],
+    "ticks": [
+      {
+        "v": 1975,
+        "l": "1975"
+      },
+      {
+        "v": 1990,
+        "l": "1990"
+      },
+      {
+        "v": 2010,
+        "l": "2010"
+      }
+    ],
+    "answer": 2002,
+    "precise": true,
+    "tol": 10,
+    "fact": "The euro existed as a book-keeping currency from 1999 before cash arrived on 1 January 2002."
+  },
+  {
+    "id": "d003",
+    "type": "date",
+    "level": 1,
+    "q": "In what year did Silicon Valley Bank collapse?",
+    "range": [
+      1980,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1990,
+        "l": "1990"
+      },
+      {
+        "v": 2005,
+        "l": "2005"
+      },
+      {
+        "v": 2015,
+        "l": "2015"
+      }
+    ],
+    "answer": 2023,
+    "precise": true,
+    "tol": 10,
+    "fact": "It was the second-largest bank failure in US history at the time."
+  },
+  {
+    "id": "d004",
+    "type": "date",
+    "level": 1,
+    "q": "In what year did GameStop's famous short squeeze happen?",
+    "range": [
+      1990,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 2000,
+        "l": "2000"
+      },
+      {
+        "v": 2010,
+        "l": "2010"
+      },
+      {
+        "v": 2015,
+        "l": "2015"
+      }
+    ],
+    "answer": 2021,
+    "precise": true,
+    "tol": 10,
+    "fact": "Retail traders from Reddit's WallStreetBets drove the stock up more than tenfold in January."
+  },
+  {
+    "id": "d005",
+    "type": "date",
+    "level": 1,
+    "q": "In what year did oil futures briefly trade below zero?",
+    "range": [
+      1960,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1975,
+        "l": "1975"
+      },
+      {
+        "v": 1995,
+        "l": "1995"
+      },
+      {
+        "v": 2010,
+        "l": "2010"
+      }
+    ],
+    "answer": 2020,
+    "precise": true,
+    "tol": 10,
+    "fact": "On 20 April 2020, WTI crude for May delivery settled at about -$37 a barrel."
+  },
+  {
+    "id": "d006",
+    "type": "date",
+    "level": 2,
+    "q": "In what year was the euro launched as a currency for 11 countries?",
+    "range": [
+      1935,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1960,
+        "l": "1960"
+      },
+      {
+        "v": 1980,
+        "l": "1980"
+      },
+      {
+        "v": 2005,
+        "l": "2005"
+      }
+    ],
+    "answer": 1999,
+    "precise": true,
+    "tol": 10,
+    "fact": "Greece joined two years later, in 2001."
+  },
+  {
+    "id": "d007",
+    "type": "date",
+    "level": 2,
+    "q": "In what year did the dot-com bubble peak?",
+    "range": [
+      1940,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1960,
+        "l": "1960"
+      },
+      {
+        "v": 1985,
+        "l": "1985"
+      },
+      {
+        "v": 2005,
+        "l": "2005"
+      }
+    ],
+    "answer": 2000,
+    "precise": true,
+    "tol": 10,
+    "fact": "The Nasdaq peaked on 10 March 2000 and lost nearly 80% by late 2002."
+  },
+  {
+    "id": "d008",
+    "type": "date",
+    "level": 2,
+    "q": "In what year did Black Monday hit stock markets?",
+    "range": [
+      1910,
+      2010
+    ],
+    "ticks": [
+      {
+        "v": 1935,
+        "l": "1935"
+      },
+      {
+        "v": 1960,
+        "l": "1960"
+      },
+      {
+        "v": 1985,
+        "l": "1985"
+      }
+    ],
+    "answer": 1987,
+    "precise": true,
+    "tol": 10,
+    "fact": "On 19 October 1987 the Dow lost 22.6% in a single session."
+  },
+  {
+    "id": "d009",
+    "type": "date",
+    "level": 2,
+    "q": "In what year was the Bitcoin white paper published?",
+    "range": [
+      1955,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1975,
+        "l": "1975"
+      },
+      {
+        "v": 1990,
+        "l": "1990"
+      },
+      {
+        "v": 2010,
+        "l": "2010"
+      }
+    ],
+    "answer": 2008,
+    "precise": true,
+    "tol": 10,
+    "fact": "Satoshi Nakamoto shared it on a cryptography mailing list on 31 October 2008."
+  },
+  {
+    "id": "d010",
+    "type": "date",
+    "level": 2,
+    "q": "In what year did Google go public?",
+    "range": [
+      1925,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1950,
+        "l": "1950"
+      },
+      {
+        "v": 1975,
+        "l": "1975"
+      },
+      {
+        "v": 2000,
+        "l": "2000"
+      }
+    ],
+    "answer": 2004,
+    "precise": true,
+    "tol": 10,
+    "fact": "Google sold shares through an unusual Dutch auction at $85 each."
+  },
+  {
+    "id": "d011",
+    "type": "date",
+    "level": 2,
+    "q": "In what year did Facebook go public?",
+    "range": [
+      1960,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1975,
+        "l": "1975"
+      },
+      {
+        "v": 1995,
+        "l": "1995"
+      },
+      {
+        "v": 2010,
+        "l": "2010"
+      }
+    ],
+    "answer": 2012,
+    "precise": true,
+    "tol": 10,
+    "fact": "Its $16 billion IPO was one of the largest ever for a tech company at the time."
+  },
+  {
+    "id": "d012",
+    "type": "date",
+    "level": 2,
+    "q": "In what year did Apple go public?",
+    "range": [
+      1920,
+      2020
+    ],
+    "ticks": [
+      {
+        "v": 1945,
+        "l": "1945"
+      },
+      {
+        "v": 1970,
+        "l": "1970"
+      },
+      {
+        "v": 1995,
+        "l": "1995"
+      }
+    ],
+    "answer": 1980,
+    "precise": true,
+    "tol": 10,
+    "fact": "Apple's December 1980 IPO was the largest since Ford's in 1956."
+  },
+  {
+    "id": "d013",
+    "type": "date",
+    "level": 2,
+    "q": "In what year did the COVID-19 market crash happen?",
+    "range": [
+      1945,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1965,
+        "l": "1965"
+      },
+      {
+        "v": 1985,
+        "l": "1985"
+      },
+      {
+        "v": 2005,
+        "l": "2005"
+      }
+    ],
+    "answer": 2020,
+    "precise": true,
+    "tol": 10,
+    "fact": "The S&P 500 fell about 34% in just over a month, then recovered within months."
+  },
+  {
+    "id": "d014",
+    "type": "date",
+    "level": 2,
+    "q": "In what year did Greece receive its first international bailout?",
+    "range": [
+      1960,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1975,
+        "l": "1975"
+      },
+      {
+        "v": 1995,
+        "l": "1995"
+      },
+      {
+        "v": 2015,
+        "l": "2015"
+      }
+    ],
+    "answer": 2010,
+    "precise": true,
+    "tol": 10,
+    "fact": "It marked the start of the eurozone debt crisis."
+  },
+  {
+    "id": "d015",
+    "type": "date",
+    "level": 2,
+    "q": "In what year did the UK vote to leave the European Union?",
+    "range": [
+      1985,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1995,
+        "l": "1995"
+      },
+      {
+        "v": 2005,
+        "l": "2005"
+      },
+      {
+        "v": 2015,
+        "l": "2015"
+      }
+    ],
+    "answer": 2016,
+    "precise": true,
+    "tol": 10,
+    "fact": "The pound fell to a 31-year low against the dollar the day after the referendum."
+  },
+  {
+    "id": "d016",
+    "type": "date",
+    "level": 3,
+    "q": "In what year did Enron file for bankruptcy?",
+    "range": [
+      1940,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1960,
+        "l": "1960"
+      },
+      {
+        "v": 1985,
+        "l": "1985"
+      },
+      {
+        "v": 2005,
+        "l": "2005"
+      }
+    ],
+    "answer": 2001,
+    "precise": true,
+    "tol": 10,
+    "fact": "It was the largest US bankruptcy at the time, until WorldCom the following year."
+  },
+  {
+    "id": "d017",
+    "type": "date",
+    "level": 3,
+    "q": "In what year did Amazon go public?",
+    "range": [
+      1965,
+      2020
+    ],
+    "ticks": [
+      {
+        "v": 1980,
+        "l": "1980"
+      },
+      {
+        "v": 1990,
+        "l": "1990"
+      },
+      {
+        "v": 2005,
+        "l": "2005"
+      }
+    ],
+    "answer": 1997,
+    "precise": true,
+    "tol": 10,
+    "fact": "Amazon's shares were priced at $18 in its May 1997 IPO."
+  },
+  {
+    "id": "d018",
+    "type": "date",
+    "level": 3,
+    "q": "In what year did Microsoft go public?",
+    "range": [
+      1935,
+      2020
+    ],
+    "ticks": [
+      {
+        "v": 1955,
+        "l": "1955"
+      },
+      {
+        "v": 1980,
+        "l": "1980"
+      },
+      {
+        "v": 2000,
+        "l": "2000"
+      }
+    ],
+    "answer": 1986,
+    "precise": true,
+    "tol": 10,
+    "fact": "Microsoft's March 1986 IPO priced its shares at $21."
+  },
+  {
+    "id": "d019",
+    "type": "date",
+    "level": 3,
+    "q": "In what year did Tesla go public?",
+    "range": [
+      1935,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1960,
+        "l": "1960"
+      },
+      {
+        "v": 1980,
+        "l": "1980"
+      },
+      {
+        "v": 2005,
+        "l": "2005"
+      }
+    ],
+    "answer": 2010,
+    "precise": true,
+    "tol": 10,
+    "fact": "It was the first US carmaker to go public since Ford in 1956."
+  },
+  {
+    "id": "d020",
+    "type": "date",
+    "level": 3,
+    "q": "In what year did China join the World Trade Organization?",
+    "range": [
+      1940,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1960,
+        "l": "1960"
+      },
+      {
+        "v": 1985,
+        "l": "1985"
+      },
+      {
+        "v": 2005,
+        "l": "2005"
+      }
+    ],
+    "answer": 2001,
+    "precise": true,
+    "tol": 10,
+    "fact": "Membership accelerated China's rise as the world's largest exporter."
+  },
+  {
+    "id": "d021",
+    "type": "date",
+    "level": 3,
+    "q": "In what year was the Bitcoin genesis block mined?",
+    "range": [
+      1965,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1980,
+        "l": "1980"
+      },
+      {
+        "v": 1995,
+        "l": "1995"
+      },
+      {
+        "v": 2010,
+        "l": "2010"
+      }
+    ],
+    "answer": 2009,
+    "precise": true,
+    "tol": 10,
+    "fact": "It contains a newspaper headline about a second bailout for banks."
+  },
+  {
+    "id": "d022",
+    "type": "date",
+    "level": 3,
+    "q": "In what year did the US lose its AAA credit rating from S&P?",
+    "range": [
+      1950,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1970,
+        "l": "1970"
+      },
+      {
+        "v": 1990,
+        "l": "1990"
+      },
+      {
+        "v": 2005,
+        "l": "2005"
+      }
+    ],
+    "answer": 2011,
+    "precise": true,
+    "tol": 10,
+    "fact": "S&P downgraded the US to AA+ on 5 August 2011 after a debt-ceiling standoff."
+  },
+  {
+    "id": "d023",
+    "type": "date",
+    "level": 3,
+    "q": "In what year did the Dodd-Frank Act become law?",
+    "range": [
+      1960,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1975,
+        "l": "1975"
+      },
+      {
+        "v": 1995,
+        "l": "1995"
+      },
+      {
+        "v": 2015,
+        "l": "2015"
+      }
+    ],
+    "answer": 2010,
+    "precise": true,
+    "tol": 10,
+    "fact": "It was the biggest overhaul of US financial regulation since the 1930s."
+  },
+  {
+    "id": "d024",
+    "type": "date",
+    "level": 3,
+    "q": "In what year was the Ethereum network launched?",
+    "range": [
+      1955,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1975,
+        "l": "1975"
+      },
+      {
+        "v": 1990,
+        "l": "1990"
+      },
+      {
+        "v": 2010,
+        "l": "2010"
+      }
+    ],
+    "answer": 2015,
+    "precise": true,
+    "tol": 10,
+    "fact": "Ethereum introduced smart contracts to a public blockchain."
+  },
+  {
+    "id": "d025",
+    "type": "date",
+    "level": 3,
+    "q": "In what year did Mt. Gox, then the largest Bitcoin exchange, collapse?",
+    "range": [
+      1970,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1985,
+        "l": "1985"
+      },
+      {
+        "v": 2000,
+        "l": "2000"
+      },
+      {
+        "v": 2010,
+        "l": "2010"
+      }
+    ],
+    "answer": 2014,
+    "precise": true,
+    "tol": 10,
+    "fact": "Around 850,000 bitcoins were reported missing."
+  },
+  {
+    "id": "d026",
+    "type": "date",
+    "level": 4,
+    "q": "In what year was the US Federal Reserve created?",
+    "range": [
+      1850,
+      1955
+    ],
+    "ticks": [
+      {
+        "v": 1875,
+        "l": "1875"
+      },
+      {
+        "v": 1900,
+        "l": "1900"
+      },
+      {
+        "v": 1930,
+        "l": "1930"
+      }
+    ],
+    "answer": 1913,
+    "precise": true,
+    "tol": 10,
+    "fact": "President Woodrow Wilson signed the Federal Reserve Act on 23 December 1913."
+  },
+  {
+    "id": "d027",
+    "type": "date",
+    "level": 4,
+    "q": "In what year was the SEC created?",
+    "range": [
+      1870,
+      1965
+    ],
+    "ticks": [
+      {
+        "v": 1895,
+        "l": "1895"
+      },
+      {
+        "v": 1920,
+        "l": "1920"
+      },
+      {
+        "v": 1940,
+        "l": "1940"
+      }
+    ],
+    "answer": 1934,
+    "precise": true,
+    "tol": 10,
+    "fact": "Its first chairman was Joseph P. Kennedy, father of the future president."
+  },
+  {
+    "id": "d028",
+    "type": "date",
+    "level": 4,
+    "q": "In what year did Nixon end the dollar's convertibility into gold?",
+    "range": [
+      1910,
+      2015
+    ],
+    "ticks": [
+      {
+        "v": 1935,
+        "l": "1935"
+      },
+      {
+        "v": 1960,
+        "l": "1960"
+      },
+      {
+        "v": 1990,
+        "l": "1990"
+      }
+    ],
+    "answer": 1971,
+    "precise": true,
+    "tol": 10,
+    "fact": "The announcement on 15 August 1971 became known as the 'Nixon shock'."
+  },
+  {
+    "id": "d029",
+    "type": "date",
+    "level": 4,
+    "q": "In what year was the Nasdaq stock market launched?",
+    "range": [
+      1920,
+      2025
+    ],
+    "ticks": [
+      {
+        "v": 1945,
+        "l": "1945"
+      },
+      {
+        "v": 1970,
+        "l": "1970"
+      },
+      {
+        "v": 2000,
+        "l": "2000"
+      }
+    ],
+    "answer": 1971,
+    "precise": true,
+    "tol": 10,
+    "fact": "It was the world's first electronic stock market."
+  },
+  {
+    "id": "d030",
+    "type": "date",
+    "level": 4,
+    "q": "In what year did the Asian financial crisis begin?",
+    "range": [
+      1955,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1975,
+        "l": "1975"
+      },
+      {
+        "v": 1990,
+        "l": "1990"
+      },
+      {
+        "v": 2010,
+        "l": "2010"
+      }
+    ],
+    "answer": 1997,
+    "precise": true,
+    "tol": 10,
+    "fact": "It started when Thailand floated the baht in July."
+  },
+  {
+    "id": "d031",
+    "type": "date",
+    "level": 4,
+    "q": "In what year did LTCM collapse?",
+    "range": [
+      1965,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1980,
+        "l": "1980"
+      },
+      {
+        "v": 1995,
+        "l": "1995"
+      },
+      {
+        "v": 2010,
+        "l": "2010"
+      }
+    ],
+    "answer": 1998,
+    "precise": true,
+    "tol": 10,
+    "fact": "The New York Fed brokered a $3.6 billion rescue by 14 banks."
+  },
+  {
+    "id": "d032",
+    "type": "date",
+    "level": 4,
+    "q": "In what year did Germany's hyperinflation peak?",
+    "range": [
+      1880,
+      1965
+    ],
+    "ticks": [
+      {
+        "v": 1900,
+        "l": "1900"
+      },
+      {
+        "v": 1920,
+        "l": "1920"
+      },
+      {
+        "v": 1945,
+        "l": "1945"
+      }
+    ],
+    "answer": 1923,
+    "precise": true,
+    "tol": 10,
+    "fact": "By November 1923, one US dollar was worth about 4.2 trillion marks."
+  },
+  {
+    "id": "d033",
+    "type": "date",
+    "level": 4,
+    "q": "In what year was the World Trade Organization created?",
+    "range": [
+      1945,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1965,
+        "l": "1965"
+      },
+      {
+        "v": 1985,
+        "l": "1985"
+      },
+      {
+        "v": 2005,
+        "l": "2005"
+      }
+    ],
+    "answer": 1995,
+    "precise": true,
+    "tol": 10,
+    "fact": "It replaced the GATT framework that had governed trade since 1947."
+  },
+  {
+    "id": "d034",
+    "type": "date",
+    "level": 4,
+    "q": "In what year did NAFTA come into force?",
+    "range": [
+      1960,
+      2025
+    ],
+    "ticks": [
+      {
+        "v": 1975,
+        "l": "1975"
+      },
+      {
+        "v": 1990,
+        "l": "1990"
+      },
+      {
+        "v": 2010,
+        "l": "2010"
+      }
+    ],
+    "answer": 1994,
+    "precise": true,
+    "tol": 10,
+    "fact": "It was replaced by the USMCA in 2020."
+  },
+  {
+    "id": "d035",
+    "type": "date",
+    "level": 4,
+    "q": "In what year was the Maastricht Treaty, which paved the way for the euro, signed?",
+    "range": [
+      1915,
+      2025
+    ],
+    "ticks": [
+      {
+        "v": 1940,
+        "l": "1940"
+      },
+      {
+        "v": 1970,
+        "l": "1970"
+      },
+      {
+        "v": 2000,
+        "l": "2000"
+      }
+    ],
+    "answer": 1992,
+    "precise": true,
+    "tol": 10,
+    "fact": "It set the convergence criteria countries must meet to adopt the euro."
+  },
+  {
+    "id": "d036",
+    "type": "date",
+    "level": 4,
+    "q": "In what year did Apple first become worth $1 trillion?",
+    "range": [
+      1955,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1975,
+        "l": "1975"
+      },
+      {
+        "v": 1990,
+        "l": "1990"
+      },
+      {
+        "v": 2010,
+        "l": "2010"
+      }
+    ],
+    "answer": 2018,
+    "precise": true,
+    "tol": 10,
+    "fact": "Apple crossed the mark on 2 August 2018."
+  },
+  {
+    "id": "d037",
+    "type": "date",
+    "level": 5,
+    "q": "In what year did Adam Smith publish 'The Wealth of Nations'?",
+    "range": [
+      1735,
+      1810
+    ],
+    "ticks": [
+      {
+        "v": 1755,
+        "l": "1755"
+      },
+      {
+        "v": 1770,
+        "l": "1770"
+      },
+      {
+        "v": 1790,
+        "l": "1790"
+      }
+    ],
+    "answer": 1776,
+    "precise": true,
+    "tol": 10,
+    "fact": "The same year as the US Declaration of Independence."
+  },
+  {
+    "id": "d038",
+    "type": "date",
+    "level": 5,
+    "q": "In what year was Keynes's 'General Theory' published?",
+    "range": [
+      1885,
+      1990
+    ],
+    "ticks": [
+      {
+        "v": 1910,
+        "l": "1910"
+      },
+      {
+        "v": 1940,
+        "l": "1940"
+      },
+      {
+        "v": 1965,
+        "l": "1965"
+      }
+    ],
+    "answer": 1936,
+    "precise": true,
+    "tol": 10,
+    "fact": "It reshaped economic policy for decades after the Great Depression."
+  },
+  {
+    "id": "d039",
+    "type": "date",
+    "level": 5,
+    "q": "In what year was the Dow Jones Industrial Average first published?",
+    "range": [
+      1865,
+      1950
+    ],
+    "ticks": [
+      {
+        "v": 1885,
+        "l": "1885"
+      },
+      {
+        "v": 1910,
+        "l": "1910"
+      },
+      {
+        "v": 1930,
+        "l": "1930"
+      }
+    ],
+    "answer": 1896,
+    "precise": true,
+    "tol": 10,
+    "fact": "It started with 12 companies; General Electric was the last original member to leave, in 2018."
+  },
+  {
+    "id": "d040",
+    "type": "date",
+    "level": 5,
+    "q": "In what year was the Glass-Steagall Act passed?",
+    "range": [
+      1900,
+      1955
+    ],
+    "ticks": [
+      {
+        "v": 1915,
+        "l": "1915"
+      },
+      {
+        "v": 1930,
+        "l": "1930"
+      },
+      {
+        "v": 1940,
+        "l": "1940"
+      }
+    ],
+    "answer": 1933,
+    "precise": true,
+    "tol": 10,
+    "fact": "The same law created the FDIC, which insures bank deposits."
+  },
+  {
+    "id": "d041",
+    "type": "date",
+    "level": 5,
+    "q": "In what year did Paul Volcker become chair of the Federal Reserve?",
+    "range": [
+      1935,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1960,
+        "l": "1960"
+      },
+      {
+        "v": 1980,
+        "l": "1980"
+      },
+      {
+        "v": 2005,
+        "l": "2005"
+      }
+    ],
+    "answer": 1979,
+    "precise": true,
+    "tol": 10,
+    "fact": "His sharp rate hikes broke the high inflation of the 1970s."
+  },
+  {
+    "id": "d042",
+    "type": "date",
+    "level": 5,
+    "q": "In what year did the UK suffer 'Black Wednesday' and leave the ERM?",
+    "range": [
+      1930,
+      2015
+    ],
+    "ticks": [
+      {
+        "v": 1950,
+        "l": "1950"
+      },
+      {
+        "v": 1970,
+        "l": "1970"
+      },
+      {
+        "v": 1995,
+        "l": "1995"
+      }
+    ],
+    "answer": 1992,
+    "precise": true,
+    "tol": 10,
+    "fact": "George Soros reportedly made about $1 billion betting against the pound."
+  },
+  {
+    "id": "d043",
+    "type": "date",
+    "level": 5,
+    "q": "In what year did the Sarbanes-Oxley Act become law?",
+    "range": [
+      1970,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1985,
+        "l": "1985"
+      },
+      {
+        "v": 2000,
+        "l": "2000"
+      },
+      {
+        "v": 2010,
+        "l": "2010"
+      }
+    ],
+    "answer": 2002,
+    "precise": true,
+    "tol": 10,
+    "fact": "It followed the Enron and WorldCom accounting scandals."
+  },
+  {
+    "id": "d044",
+    "type": "date",
+    "level": 5,
+    "q": "In what year was the first ATM installed, in London?",
+    "range": [
+      1935,
+      2000
+    ],
+    "ticks": [
+      {
+        "v": 1950,
+        "l": "1950"
+      },
+      {
+        "v": 1970,
+        "l": "1970"
+      },
+      {
+        "v": 1985,
+        "l": "1985"
+      }
+    ],
+    "answer": 1967,
+    "precise": true,
+    "tol": 10,
+    "fact": "Barclays opened it in Enfield; it dispensed cash in exchange for special paper vouchers."
+  },
+  {
+    "id": "d045",
+    "type": "date",
+    "level": 5,
+    "q": "In what year was the Diners Club card, an early charge card, launched?",
+    "range": [
+      1910,
+      1980
+    ],
+    "ticks": [
+      {
+        "v": 1930,
+        "l": "1930"
+      },
+      {
+        "v": 1945,
+        "l": "1945"
+      },
+      {
+        "v": 1960,
+        "l": "1960"
+      }
+    ],
+    "answer": 1950,
+    "precise": true,
+    "tol": 10,
+    "fact": "Legend says the idea came after its founder forgot his wallet at a restaurant."
+  },
+  {
+    "id": "d046",
+    "type": "date",
+    "level": 5,
+    "q": "In what year did Northern Rock suffer the UK's first bank run in over a century?",
+    "range": [
+      1975,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1990,
+        "l": "1990"
+      },
+      {
+        "v": 2000,
+        "l": "2000"
+      },
+      {
+        "v": 2015,
+        "l": "2015"
+      }
+    ],
+    "answer": 2007,
+    "precise": true,
+    "tol": 10,
+    "fact": "Queues formed outside its branches in September 2007; it was nationalized in 2008."
+  },
+  {
+    "id": "d047",
+    "type": "date",
+    "level": 5,
+    "q": "In what year did the first US index fund for individual investors launch?",
+    "range": [
+      1915,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1945,
+        "l": "1945"
+      },
+      {
+        "v": 1970,
+        "l": "1970"
+      },
+      {
+        "v": 2000,
+        "l": "2000"
+      }
+    ],
+    "answer": 1976,
+    "precise": true,
+    "tol": 10,
+    "fact": "John Bogle's Vanguard fund was mocked at first as 'Bogle's folly'."
+  },
+  {
+    "id": "d048",
+    "type": "date",
+    "level": 6,
+    "q": "In what year was the Bank of England founded?",
+    "range": [
+      1660,
+      1715
+    ],
+    "ticks": [
+      {
+        "v": 1675,
+        "l": "1675"
+      },
+      {
+        "v": 1690,
+        "l": "1690"
+      },
+      {
+        "v": 1700,
+        "l": "1700"
+      }
+    ],
+    "answer": 1694,
+    "precise": true,
+    "tol": 10,
+    "fact": "It was set up to lend money to the government of William III to fund a war with France."
+  },
+  {
+    "id": "d049",
+    "type": "date",
+    "level": 6,
+    "q": "In what year was the Dutch East India Company founded?",
+    "range": [
+      1570,
+      1625
+    ],
+    "ticks": [
+      {
+        "v": 1585,
+        "l": "1585"
+      },
+      {
+        "v": 1600,
+        "l": "1600"
+      },
+      {
+        "v": 1610,
+        "l": "1610"
+      }
+    ],
+    "answer": 1602,
+    "precise": true,
+    "tol": 10,
+    "fact": "It is often called the world's first publicly traded company."
+  },
+  {
+    "id": "d050",
+    "type": "date",
+    "level": 6,
+    "q": "In what year did the South Sea Bubble burst?",
+    "range": [
+      1645,
+      1770
+    ],
+    "ticks": [
+      {
+        "v": 1675,
+        "l": "1675"
+      },
+      {
+        "v": 1710,
+        "l": "1710"
+      },
+      {
+        "v": 1740,
+        "l": "1740"
+      }
+    ],
+    "answer": 1720,
+    "precise": true,
+    "tol": 10,
+    "fact": "South Sea Company shares rose from about £128 to £1,000 in months, then crashed."
+  },
+  {
+    "id": "d051",
+    "type": "date",
+    "level": 6,
+    "q": "In what year was the Buttonwood Agreement, the origin of the NYSE, signed?",
+    "range": [
+      1730,
+      1815
+    ],
+    "ticks": [
+      {
+        "v": 1750,
+        "l": "1750"
+      },
+      {
+        "v": 1770,
+        "l": "1770"
+      },
+      {
+        "v": 1795,
+        "l": "1795"
+      }
+    ],
+    "answer": 1792,
+    "precise": true,
+    "tol": 10,
+    "fact": "24 brokers signed it under a buttonwood tree on Wall Street."
+  },
+  {
+    "id": "d052",
+    "type": "date",
+    "level": 6,
+    "q": "In what year was the Nobel memorial prize in economics first awarded?",
+    "range": [
+      1905,
+      2000
+    ],
+    "ticks": [
+      {
+        "v": 1930,
+        "l": "1930"
+      },
+      {
+        "v": 1950,
+        "l": "1950"
+      },
+      {
+        "v": 1975,
+        "l": "1975"
+      }
+    ],
+    "answer": 1969,
+    "precise": true,
+    "tol": 10,
+    "fact": "It went to Ragnar Frisch and Jan Tinbergen."
+  },
+  {
+    "id": "d053",
+    "type": "date",
+    "level": 6,
+    "q": "In what year was The Wall Street Journal first published?",
+    "range": [
+      1845,
+      1910
+    ],
+    "ticks": [
+      {
+        "v": 1860,
+        "l": "1860"
+      },
+      {
+        "v": 1880,
+        "l": "1880"
+      },
+      {
+        "v": 1895,
+        "l": "1895"
+      }
+    ],
+    "answer": 1889,
+    "precise": true,
+    "tol": 10,
+    "fact": "It was founded by Charles Dow, Edward Jones and Charles Bergstresser."
+  },
+  {
+    "id": "d054",
+    "type": "date",
+    "level": 6,
+    "q": "In what year was the GATT trade agreement signed?",
+    "range": [
+      1915,
+      1970
+    ],
+    "ticks": [
+      {
+        "v": 1930,
+        "l": "1930"
+      },
+      {
+        "v": 1940,
+        "l": "1940"
+      },
+      {
+        "v": 1955,
+        "l": "1955"
+      }
+    ],
+    "answer": 1947,
+    "precise": true,
+    "tol": 10,
+    "fact": "23 countries signed it in Geneva."
+  },
+  {
+    "id": "d055",
+    "type": "date",
+    "level": 6,
+    "q": "In what year was the Charging Bull statue placed near Wall Street?",
+    "range": [
+      1925,
+      2010
+    ],
+    "ticks": [
+      {
+        "v": 1945,
+        "l": "1945"
+      },
+      {
+        "v": 1970,
+        "l": "1970"
+      },
+      {
+        "v": 1990,
+        "l": "1990"
+      }
+    ],
+    "answer": 1989,
+    "precise": true,
+    "tol": 10,
+    "fact": "Arturo Di Modica installed it overnight, without permission."
+  },
+  {
+    "id": "d056",
+    "type": "date",
+    "level": 7,
+    "q": "In what year did Tulip mania peak in the Dutch Republic?",
+    "range": [
+      1605,
+      1690
+    ],
+    "ticks": [
+      {
+        "v": 1625,
+        "l": "1625"
+      },
+      {
+        "v": 1650,
+        "l": "1650"
+      },
+      {
+        "v": 1670,
+        "l": "1670"
+      }
+    ],
+    "answer": 1637,
+    "precise": true,
+    "tol": 10,
+    "fact": "Some single bulbs reportedly sold for more than a house in Amsterdam."
+  },
+  {
+    "id": "d057",
+    "type": "date",
+    "level": 7,
+    "q": "In what year did Britain return to the gold standard under Winston Churchill?",
+    "range": [
+      1850,
+      1975
+    ],
+    "ticks": [
+      {
+        "v": 1880,
+        "l": "1880"
+      },
+      {
+        "v": 1910,
+        "l": "1910"
+      },
+      {
+        "v": 1945,
+        "l": "1945"
+      }
+    ],
+    "answer": 1925,
+    "precise": true,
+    "tol": 10,
+    "fact": "Keynes criticized the move; Britain left gold again in 1931."
+  },
+  {
+    "id": "d058",
+    "type": "date",
+    "level": 7,
+    "q": "In what year did London's 'Big Bang' financial deregulation happen?",
+    "range": [
+      1925,
+      2010
+    ],
+    "ticks": [
+      {
+        "v": 1945,
+        "l": "1945"
+      },
+      {
+        "v": 1970,
+        "l": "1970"
+      },
+      {
+        "v": 1990,
+        "l": "1990"
+      }
+    ],
+    "answer": 1986,
+    "precise": true,
+    "tol": 10,
+    "fact": "It took place on 27 October 1986."
+  },
+  {
+    "id": "d059",
+    "type": "date",
+    "level": 7,
+    "q": "In what year did the US government first issue paper 'greenbacks'?",
+    "range": [
+      1830,
+      1895
+    ],
+    "ticks": [
+      {
+        "v": 1845,
+        "l": "1845"
+      },
+      {
+        "v": 1860,
+        "l": "1860"
+      },
+      {
+        "v": 1880,
+        "l": "1880"
+      }
+    ],
+    "answer": 1861,
+    "precise": true,
+    "tol": 10,
+    "fact": "Demand Notes were issued to finance the Civil War."
+  },
+  {
+    "id": "d060",
+    "type": "date",
+    "level": 7,
+    "q": "In what year did the Swiss National Bank scrap its cap on the franc?",
+    "range": [
+      1940,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1960,
+        "l": "1960"
+      },
+      {
+        "v": 1985,
+        "l": "1985"
+      },
+      {
+        "v": 2005,
+        "l": "2005"
+      }
+    ],
+    "answer": 2015,
+    "precise": true,
+    "tol": 10,
+    "fact": "Traders still call 15 January 2015 'Francogeddon'."
+  },
+  {
+    "id": "d061",
+    "type": "date",
+    "level": 7,
+    "q": "In what year was the Plaza Accord signed?",
+    "range": [
+      1910,
+      2026
+    ],
+    "ticks": [
+      {
+        "v": 1940,
+        "l": "1940"
+      },
+      {
+        "v": 1970,
+        "l": "1970"
+      },
+      {
+        "v": 1995,
+        "l": "1995"
+      }
+    ],
+    "answer": 1985,
+    "precise": true,
+    "tol": 10,
+    "fact": "It aimed to weaken a dollar that had risen sharply in the early 1980s."
+  },
+  {
+    "id": "n001",
+    "type": "number",
+    "level": 2,
+    "q": "How many companies are in the Dow Jones Industrial Average?",
+    "range": [
+      1,
+      1000
+    ],
+    "answer": 30,
+    "precise": true,
+    "fact": "The Dow is price-weighted: higher-priced stocks have more influence.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n002",
+    "type": "number",
+    "level": 2,
+    "q": "How many basis points are in 1 percentage point?",
+    "range": [
+      1,
+      10000
+    ],
+    "answer": 100,
+    "precise": true,
+    "fact": "A 25 basis-point hike is the classic size of a central bank move.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n003",
+    "type": "number",
+    "level": 3,
+    "q": "Bitcoin's supply is capped at how many million coins?",
+    "range": [
+      1,
+      1000
+    ],
+    "answer": 21,
+    "precise": true,
+    "fact": "The last bitcoins are expected to be mined around the year 2140.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n004",
+    "type": "number",
+    "level": 3,
+    "q": "How many regional Federal Reserve Banks are there?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 12,
+    "precise": true,
+    "fact": "They are in cities such as New York, Chicago, San Francisco and Atlanta.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n005",
+    "type": "number",
+    "level": 3,
+    "q": "How many scheduled FOMC meetings are held each year?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 8,
+    "precise": true,
+    "fact": "Extra unscheduled meetings can happen in a crisis, as in March 2020.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n006",
+    "type": "number",
+    "level": 3,
+    "q": "What is the maximum FICO credit score?",
+    "range": [
+      10,
+      10000
+    ],
+    "answer": 850,
+    "precise": true,
+    "fact": "FICO scores range from 300 to 850.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n007",
+    "type": "number",
+    "level": 3,
+    "q": "Under the Rule of 72, how many years does it take to double money at 6% a year?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 12,
+    "precise": true,
+    "fact": "72 divided by 6 gives 12; the exact answer is about 11.9 years.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n008",
+    "type": "number",
+    "level": 3,
+    "q": "How many years does the US Treasury's 'long bond' last?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 30,
+    "precise": true,
+    "fact": "The Treasury suspended the 30-year bond in late 2001 and brought it back in 2006.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n009",
+    "type": "number",
+    "level": 4,
+    "q": "Roughly how many minutes is a regular NYSE trading day?",
+    "range": [
+      10,
+      10000
+    ],
+    "answer": 390,
+    "precise": false,
+    "fact": "From 9:30 a.m. to 4:00 p.m. Eastern time: six and a half hours.",
+    "tolFactor": 1.4
+  },
+  {
+    "id": "n010",
+    "type": "number",
+    "level": 4,
+    "q": "Roughly how many trading days are in a US stock market year?",
+    "range": [
+      10,
+      10000
+    ],
+    "answer": 252,
+    "precise": false,
+    "fact": "Weekends and about ten market holidays are excluded.",
+    "tolFactor": 1.4
+  },
+  {
+    "id": "n011",
+    "type": "number",
+    "level": 4,
+    "q": "By what percent did the Dow fall on Black Monday, 1987?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 22.6,
+    "precise": false,
+    "fact": "It remains the Dow's worst one-day percentage drop ever.",
+    "tolFactor": 1.6
+  },
+  {
+    "id": "n012",
+    "type": "number",
+    "level": 4,
+    "q": "About how often, in years, does a Bitcoin 'halving' occur?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 4,
+    "precise": true,
+    "fact": "A halving happens every 210,000 blocks.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n013",
+    "type": "number",
+    "level": 4,
+    "q": "What is the long-run average yearly return of the S&P 500, in percent?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 10,
+    "precise": false,
+    "fact": "Since 1926 the index has returned roughly 10% a year including dividends, before inflation.",
+    "tolFactor": 1.6
+  },
+  {
+    "id": "n014",
+    "type": "number",
+    "level": 4,
+    "q": "How many different US dollar banknote denominations are printed today?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 7,
+    "precise": true,
+    "fact": "$1, $2, $5, $10, $20, $50 and $100. Larger notes were discontinued in 1969.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n015",
+    "type": "number",
+    "level": 5,
+    "q": "Zimbabwe's largest banknote in 2009 was worth how many trillion dollars?",
+    "range": [
+      1,
+      10000
+    ],
+    "answer": 100,
+    "precise": true,
+    "fact": "It was issued in January 2009, a few months before Zimbabwe abandoned its own currency.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n016",
+    "type": "number",
+    "level": 5,
+    "q": "About what percent of the US workforce was unemployed at the 1933 peak of the Great Depression?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 25,
+    "precise": false,
+    "fact": "Unemployment reached roughly one in four workers.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n017",
+    "type": "number",
+    "level": 5,
+    "q": "What was the peak year-on-year US inflation rate in June 2022, in percent?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 9.1,
+    "precise": false,
+    "fact": "It was the highest US inflation reading since 1981.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n018",
+    "type": "number",
+    "level": 5,
+    "q": "How many grams are in a troy ounce?",
+    "range": [
+      1,
+      1000
+    ],
+    "answer": 31.1,
+    "precise": false,
+    "fact": "Gold and silver are priced in troy ounces, a bit heavier than a regular ounce (28.35 g).",
+    "tolFactor": 1.3
+  },
+  {
+    "id": "n019",
+    "type": "number",
+    "level": 5,
+    "q": "How many bitcoins did Laszlo Hanyecz pay for two pizzas in 2010?",
+    "range": [
+      1,
+      1000000
+    ],
+    "answer": 10000,
+    "precise": false,
+    "fact": "22 May is now celebrated as Bitcoin Pizza Day.",
+    "tolFactor": 3
+  },
+  {
+    "id": "n020",
+    "type": "number",
+    "level": 5,
+    "q": "How many sectors does the GICS standard divide the stock market into?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 11,
+    "precise": true,
+    "fact": "The newest, Communication Services, was created in 2018.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n021",
+    "type": "number",
+    "level": 5,
+    "q": "How many digits does a US bank routing number have?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 9,
+    "precise": true,
+    "fact": "The last digit is a checksum.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n022",
+    "type": "number",
+    "level": 5,
+    "q": "Roughly what was the Fed funds rate at its 1981 peak, in percent?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 20,
+    "precise": false,
+    "fact": "Paul Volcker pushed rates to around 20% to break inflation.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n023",
+    "type": "number",
+    "level": 6,
+    "q": "Weimar Germany, November 1923: a loaf of bread cost about how many billion marks?",
+    "range": [
+      1,
+      100000
+    ],
+    "answer": 200,
+    "precise": false,
+    "fact": "Workers were paid twice a day and rushed to spend before prices rose again.",
+    "tolFactor": 3
+  },
+  {
+    "id": "n024",
+    "type": "number",
+    "level": 6,
+    "q": "How many countries first adopted the euro in 1999?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 11,
+    "precise": true,
+    "fact": "Greece became the 12th member in 2001.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n025",
+    "type": "number",
+    "level": 6,
+    "q": "How many voting members does the FOMC have?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 12,
+    "precise": true,
+    "fact": "The seven Fed governors, the New York Fed president and four rotating regional presidents.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n026",
+    "type": "number",
+    "level": 6,
+    "q": "Roughly how much did LTCM lose in 1998, in billions of dollars?",
+    "range": [
+      0.1,
+      1000
+    ],
+    "answer": 4.6,
+    "precise": false,
+    "fact": "It lost most of that in under four months.",
+    "tolFactor": 2
+  },
+  {
+    "id": "n027",
+    "type": "number",
+    "level": 6,
+    "q": "Bernie Madoff's fraud was reported at about how many billion dollars?",
+    "range": [
+      1,
+      10000
+    ],
+    "answer": 64.8,
+    "precise": false,
+    "fact": "That figure included fictitious gains shown on client statements.",
+    "tolFactor": 2
+  },
+  {
+    "id": "n028",
+    "type": "number",
+    "level": 6,
+    "q": "About how many billion dollars were withdrawn from SVB on 9 March 2023?",
+    "range": [
+      1,
+      10000
+    ],
+    "answer": 42,
+    "precise": false,
+    "fact": "Much of it was requested online within a matter of hours.",
+    "tolFactor": 2
+  },
+  {
+    "id": "n029",
+    "type": "number",
+    "level": 6,
+    "q": "At what price per share was Apple's 1980 IPO priced, in dollars?",
+    "range": [
+      1,
+      1000
+    ],
+    "answer": 22,
+    "precise": false,
+    "fact": "After multiple stock splits, one IPO share equals 224 shares today.",
+    "tolFactor": 1.8
+  },
+  {
+    "id": "n030",
+    "type": "number",
+    "level": 6,
+    "q": "At what price per share did Google go public in 2004, in dollars?",
+    "range": [
+      1,
+      1000
+    ],
+    "answer": 85,
+    "precise": false,
+    "fact": "The price was set through an online Dutch auction.",
+    "tolFactor": 1.8
+  },
+  {
+    "id": "n031",
+    "type": "number",
+    "level": 6,
+    "q": "At what price per share did Facebook go public in 2012, in dollars?",
+    "range": [
+      1,
+      1000
+    ],
+    "answer": 38,
+    "precise": false,
+    "fact": "Technical glitches on the Nasdaq marred its first day of trading.",
+    "tolFactor": 1.8
+  },
+  {
+    "id": "n032",
+    "type": "number",
+    "level": 6,
+    "q": "How many bitcoins does a miner earn per block after the April 2024 halving?",
+    "range": [
+      0.01,
+      100
+    ],
+    "answer": 3.125,
+    "precise": false,
+    "fact": "It started at 50 bitcoins per block in 2009.",
+    "tolFactor": 2
+  },
+  {
+    "id": "n033",
+    "type": "number",
+    "level": 6,
+    "q": "What was the US unemployment rate in April 2020, in percent?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 14.7,
+    "precise": false,
+    "fact": "It was the highest since the data series began in 1948.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n034",
+    "type": "number",
+    "level": 6,
+    "q": "By roughly what percent did the Nasdaq fall from its 2000 peak to its 2002 low?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 78,
+    "precise": false,
+    "fact": "It took until 2015 for the index to regain its 2000 peak.",
+    "tolFactor": 1.3
+  },
+  {
+    "id": "n035",
+    "type": "number",
+    "level": 6,
+    "q": "By roughly what percent did the Dow fall from 1929 to its 1932 low?",
+    "range": [
+      1,
+      100
+    ],
+    "answer": 89,
+    "precise": false,
+    "fact": "The Dow didn't regain its 1929 peak until 1954.",
+    "tolFactor": 1.2
+  },
+  {
+    "id": "n036",
+    "type": "number",
+    "level": 7,
+    "q": "About how many troy ounces of gold are in a standard 'Good Delivery' bar?",
+    "range": [
+      10,
+      10000
+    ],
+    "answer": 400,
+    "precise": false,
+    "fact": "That's about 12.4 kg; central banks store them in vaults like the New York Fed's.",
+    "tolFactor": 1.5
+  },
+  {
+    "id": "n037",
+    "type": "number",
+    "level": 7,
+    "q": "How many member countries does the IMF have (as of 2025)?",
+    "range": [
+      10,
+      1000
+    ],
+    "answer": 191,
+    "precise": false,
+    "fact": "Liechtenstein became the 191st member in October 2024.",
+    "tolFactor": 1.3
+  },
+  {
+    "id": "a001",
+    "type": "name",
+    "level": 2,
+    "q": "What was the first cryptocurrency?",
+    "accepted": [
+      "Bitcoin",
+      "BTC"
+    ],
+    "display": "Bitcoin",
+    "fact": "The first real-world purchase with Bitcoin was two pizzas, in 2010."
+  },
+  {
+    "id": "a002",
+    "type": "name",
+    "level": 2,
+    "q": "Which company has the stock ticker AAPL?",
+    "accepted": [
+      "Apple",
+      "Apple Inc"
+    ],
+    "display": "Apple",
+    "fact": "Apple listed on the Nasdaq in December 1980."
+  },
+  {
+    "id": "a003",
+    "type": "name",
+    "level": 2,
+    "q": "Which company has the stock ticker TSLA?",
+    "accepted": [
+      "Tesla",
+      "Tesla Motors"
+    ],
+    "display": "Tesla",
+    "fact": "Tesla joined the S&P 500 in December 2020."
+  },
+  {
+    "id": "a004",
+    "type": "name",
+    "level": 3,
+    "q": "Which investor is nicknamed the 'Oracle of Omaha'?",
+    "accepted": [
+      "Warren Buffett",
+      "Buffett",
+      "Buffet",
+      "Warren Buffet"
+    ],
+    "display": "Warren Buffett",
+    "fact": "Buffett has run Berkshire Hathaway since 1965."
+  },
+  {
+    "id": "a005",
+    "type": "name",
+    "level": 3,
+    "q": "Who wrote 'The Wealth of Nations'?",
+    "accepted": [
+      "Adam Smith",
+      "Smith"
+    ],
+    "display": "Adam Smith",
+    "fact": "It introduced the famous metaphor of the 'invisible hand'."
+  },
+  {
+    "id": "a006",
+    "type": "name",
+    "level": 3,
+    "q": "Which fictional trader said 'Greed is good'?",
+    "accepted": [
+      "Gordon Gekko",
+      "Gekko",
+      "Gecko",
+      "Gordon Gecko"
+    ],
+    "display": "Gordon Gekko",
+    "fact": "Michael Douglas won an Oscar for the role in 'Wall Street' (1987)."
+  },
+  {
+    "id": "a007",
+    "type": "name",
+    "level": 3,
+    "q": "What is the currency of India?",
+    "accepted": [
+      "Rupee",
+      "Indian rupee",
+      "INR",
+      "Roupie"
+    ],
+    "display": "Rupee",
+    "fact": "The rupee symbol ₹ was adopted in 2010."
+  },
+  {
+    "id": "a008",
+    "type": "name",
+    "level": 3,
+    "q": "What is the currency of Mexico?",
+    "accepted": [
+      "Peso",
+      "Mexican peso",
+      "MXN"
+    ],
+    "display": "Peso",
+    "fact": "The $ sign is thought to have originated with the Spanish peso."
+  },
+  {
+    "id": "a009",
+    "type": "name",
+    "level": 3,
+    "q": "What is the currency of Brazil?",
+    "accepted": [
+      "Real",
+      "Brazilian real",
+      "Reais",
+      "BRL"
+    ],
+    "display": "Real",
+    "fact": "The real was introduced in 1994 to end years of hyperinflation."
+  },
+  {
+    "id": "a010",
+    "type": "name",
+    "level": 3,
+    "q": "What is the currency of South Korea?",
+    "accepted": [
+      "Won",
+      "South Korean won",
+      "KRW"
+    ],
+    "display": "Won",
+    "fact": "North Korea also uses a currency called the won."
+  },
+  {
+    "id": "a011",
+    "type": "name",
+    "level": 3,
+    "q": "Which city is home to the European Central Bank?",
+    "accepted": [
+      "Frankfurt",
+      "Frankfurt am Main",
+      "Francfort"
+    ],
+    "display": "Frankfurt",
+    "fact": "The ECB has set monetary policy for the euro area since 1999."
+  },
+  {
+    "id": "a012",
+    "type": "name",
+    "level": 4,
+    "q": "What is the nickname of the New York Stock Exchange?",
+    "accepted": [
+      "Big Board"
+    ],
+    "display": "The Big Board",
+    "fact": "The NYSE's main building is at 11 Wall Street."
+  },
+  {
+    "id": "a013",
+    "type": "name",
+    "level": 4,
+    "q": "What do the letters 'S&P' in S&P 500 stand for?",
+    "accepted": [
+      "Standard and Poor's",
+      "Standard & Poor's",
+      "Standard and Poors",
+      "Standard Poors",
+      "Standard and Poor"
+    ],
+    "display": "Standard & Poor's",
+    "fact": "The S&P 500 in its current form was launched in 1957."
+  },
+  {
+    "id": "a014",
+    "type": "name",
+    "level": 4,
+    "q": "What is the name of Hong Kong's main stock index?",
+    "accepted": [
+      "Hang Seng",
+      "Hang Seng Index",
+      "HSI"
+    ],
+    "display": "Hang Seng",
+    "fact": "It is named after Hang Seng Bank, which created it in 1969."
+  },
+  {
+    "id": "a015",
+    "type": "name",
+    "level": 4,
+    "q": "Which country's currency is the baht?",
+    "accepted": [
+      "Thailand",
+      "Thailande"
+    ],
+    "display": "Thailand",
+    "fact": "The baht's devaluation in 1997 triggered the Asian financial crisis."
+  },
+  {
+    "id": "a016",
+    "type": "name",
+    "level": 4,
+    "q": "What is the name of the UK's central bank?",
+    "accepted": [
+      "Bank of England",
+      "BoE"
+    ],
+    "display": "Bank of England",
+    "fact": "It is nicknamed 'the Old Lady of Threadneedle Street'."
+  },
+  {
+    "id": "a017",
+    "type": "name",
+    "level": 4,
+    "q": "Which energy company's 2001 collapse led to the Sarbanes-Oxley Act?",
+    "accepted": [
+      "Enron"
+    ],
+    "display": "Enron",
+    "fact": "Enron's auditor, Arthur Andersen, collapsed as a result."
+  },
+  {
+    "id": "a018",
+    "type": "name",
+    "level": 4,
+    "q": "Which company did Elon Musk buy in 2022 for $44 billion?",
+    "accepted": [
+      "Twitter",
+      "X"
+    ],
+    "display": "Twitter",
+    "fact": "He renamed it X the following year."
+  },
+  {
+    "id": "a019",
+    "type": "name",
+    "level": 4,
+    "q": "What is the currency of Switzerland?",
+    "accepted": [
+      "Swiss franc",
+      "Franc",
+      "CHF"
+    ],
+    "display": "Swiss franc",
+    "fact": "The franc is famous for strengthening when markets panic."
+  },
+  {
+    "id": "a020",
+    "type": "name",
+    "level": 5,
+    "q": "Which financier ran the largest Ponzi scheme in history, exposed in 2008?",
+    "accepted": [
+      "Bernie Madoff",
+      "Bernard Madoff",
+      "Madoff"
+    ],
+    "display": "Bernie Madoff",
+    "fact": "He was sentenced to 150 years in prison in 2009."
+  },
+  {
+    "id": "a021",
+    "type": "name",
+    "level": 5,
+    "q": "Who is known as the man who 'broke the Bank of England' in 1992?",
+    "accepted": [
+      "George Soros",
+      "Soros"
+    ],
+    "display": "George Soros",
+    "fact": "His fund reportedly made about $1 billion shorting the pound."
+  },
+  {
+    "id": "a022",
+    "type": "name",
+    "level": 5,
+    "q": "Which ECB president promised to do 'whatever it takes' to save the euro?",
+    "accepted": [
+      "Mario Draghi",
+      "Draghi"
+    ],
+    "display": "Mario Draghi",
+    "fact": "He said it in London in July 2012; bond yields fell sharply afterwards."
+  },
+  {
+    "id": "a023",
+    "type": "name",
+    "level": 5,
+    "q": "Who chaired the Federal Reserve during the 2008 crisis?",
+    "accepted": [
+      "Ben Bernanke",
+      "Bernanke"
+    ],
+    "display": "Ben Bernanke",
+    "fact": "He shared the 2022 economics Nobel for research on banks and financial crises."
+  },
+  {
+    "id": "a024",
+    "type": "name",
+    "level": 5,
+    "q": "Who was the first woman to chair the Federal Reserve?",
+    "accepted": [
+      "Janet Yellen",
+      "Yellen"
+    ],
+    "display": "Janet Yellen",
+    "fact": "She later became the first woman US Treasury Secretary, in 2021."
+  },
+  {
+    "id": "a025",
+    "type": "name",
+    "level": 5,
+    "q": "Who founded Vanguard and popularized index funds?",
+    "accepted": [
+      "John Bogle",
+      "Jack Bogle",
+      "Bogle"
+    ],
+    "display": "John Bogle",
+    "fact": "His first index fund launched in 1976."
+  },
+  {
+    "id": "a026",
+    "type": "name",
+    "level": 5,
+    "q": "What is the pseudonym of Bitcoin's creator?",
+    "accepted": [
+      "Satoshi Nakamoto",
+      "Satoshi",
+      "Nakamoto"
+    ],
+    "display": "Satoshi Nakamoto",
+    "fact": "Their real identity has never been confirmed."
+  },
+  {
+    "id": "a027",
+    "type": "name",
+    "level": 5,
+    "q": "Who wrote 'The Intelligent Investor'?",
+    "accepted": [
+      "Benjamin Graham",
+      "Ben Graham",
+      "Graham"
+    ],
+    "display": "Benjamin Graham",
+    "fact": "Warren Buffett called it 'by far the best book about investing ever written'."
+  },
+  {
+    "id": "a028",
+    "type": "name",
+    "level": 5,
+    "q": "Which Fed chair raised rates to about 20% to crush inflation?",
+    "accepted": [
+      "Paul Volcker",
+      "Volcker",
+      "Volker"
+    ],
+    "display": "Paul Volcker",
+    "fact": "He chaired the Fed from 1979 to 1987."
+  },
+  {
+    "id": "a029",
+    "type": "name",
+    "level": 5,
+    "q": "Which Fed chair coined the phrase 'irrational exuberance'?",
+    "accepted": [
+      "Alan Greenspan",
+      "Greenspan"
+    ],
+    "display": "Alan Greenspan",
+    "fact": "He chaired the Fed for over 18 years, from 1987 to 2006."
+  },
+  {
+    "id": "a030",
+    "type": "name",
+    "level": 5,
+    "q": "Which economist said inflation is 'always and everywhere a monetary phenomenon'?",
+    "accepted": [
+      "Milton Friedman",
+      "Friedman"
+    ],
+    "display": "Milton Friedman",
+    "fact": "He received the economics Nobel in 1976."
+  },
+  {
+    "id": "a031",
+    "type": "name",
+    "level": 6,
+    "q": "Which investment bank was sold to JPMorgan in a Fed-backed rescue in March 2008?",
+    "accepted": [
+      "Bear Stearns",
+      "Bear Sterns",
+      "Bear"
+    ],
+    "display": "Bear Stearns",
+    "fact": "JPMorgan initially offered just $2 per share, later raised to $10."
+  },
+  {
+    "id": "a032",
+    "type": "name",
+    "level": 6,
+    "q": "Which investor, famous from 'The Big Short', bet against US housing before 2008?",
+    "accepted": [
+      "Michael Burry",
+      "Burry"
+    ],
+    "display": "Michael Burry",
+    "fact": "He was played by Christian Bale in the 2015 film."
+  },
+  {
+    "id": "a033",
+    "type": "name",
+    "level": 6,
+    "q": "Which economist is associated with 'creative destruction'?",
+    "accepted": [
+      "Joseph Schumpeter",
+      "Schumpeter"
+    ],
+    "display": "Joseph Schumpeter",
+    "fact": "He was Austrian and later taught at Harvard."
+  },
+  {
+    "id": "a034",
+    "type": "name",
+    "level": 6,
+    "q": "Which hedge fund founder wrote the bestseller 'Principles'?",
+    "accepted": [
+      "Ray Dalio",
+      "Dalio"
+    ],
+    "display": "Ray Dalio",
+    "fact": "He founded Bridgewater Associates in 1975 from his apartment."
+  },
+  {
+    "id": "a035",
+    "type": "name",
+    "level": 6,
+    "q": "Which mathematician founded Renaissance Technologies?",
+    "accepted": [
+      "Jim Simons",
+      "James Simons",
+      "Simons"
+    ],
+    "display": "Jim Simons",
+    "fact": "Its Medallion fund is often cited as the most successful in history."
+  },
+  {
+    "id": "a036",
+    "type": "name",
+    "level": 6,
+    "q": "Which economist gave his name to the curve linking tax rates and revenue?",
+    "accepted": [
+      "Arthur Laffer",
+      "Laffer"
+    ],
+    "display": "Arthur Laffer",
+    "fact": "He served on President Reagan's Economic Policy Advisory Board."
+  },
+  {
+    "id": "a037",
+    "type": "name",
+    "level": 6,
+    "q": "In which Swiss city is the Bank for International Settlements based?",
+    "accepted": [
+      "Basel",
+      "Bale",
+      "Basle"
+    ],
+    "display": "Basel",
+    "fact": "The Basel banking rules are named after it."
+  },
+  {
+    "id": "a038",
+    "type": "name",
+    "level": 7,
+    "q": "Who was the first president of the European Central Bank?",
+    "accepted": [
+      "Wim Duisenberg",
+      "Duisenberg"
+    ],
+    "display": "Wim Duisenberg",
+    "fact": "He led the ECB from 1998 to 2003."
+  },
+  {
+    "id": "a039",
+    "type": "name",
+    "level": 7,
+    "q": "Which artist created the Charging Bull statue?",
+    "accepted": [
+      "Arturo Di Modica",
+      "Di Modica",
+      "Arturo DiModica",
+      "DiModica"
+    ],
+    "display": "Arturo Di Modica",
+    "fact": "He spent about $360,000 of his own money on it."
+  },
+  {
+    "id": "a040",
+    "type": "name",
+    "level": 7,
+    "q": "Who received the first Nobel prize in economics along with Ragnar Frisch?",
+    "accepted": [
+      "Jan Tinbergen",
+      "Tinbergen"
+    ],
+    "display": "Jan Tinbergen",
+    "fact": "The prize was first awarded in 1969."
   }
 ]

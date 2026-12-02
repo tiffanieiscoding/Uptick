@@ -2,6 +2,7 @@ import { scoreDate, scoreNumber, scoreName } from './scoring.js';
 import * as audio from './audio.js';
 import { Scene, SKINS } from './scene.js';
 import { logoSVG, tickerHTML } from './title.js';
+import { Practice } from './practice.js';
 
 const ROUNDS = 7;
 const ROOFTOP_AVG = 0.88;
@@ -14,7 +15,7 @@ const BONUS_WINDOW = 2;
 const BONUS = 0.1;
 const BONUS_MIN = 0.5;
 const PLAN = ['mcq', 'date', 'mcq', 'number', 'name', 'mcq', 'date'];
-const HINT = 'M = mute · F = fullscreen · Enter = confirm / next';
+const HINT = 'M = mute · F = fullscreen · Enter = confirm / next · Esc = menu';
 const LABEL = {
   mcq: 'MULTIPLE CHOICE',
   date: 'PLACE THE YEAR',
@@ -60,18 +61,19 @@ function fmtBig(n) {
 }
 
 export class Game {
-  constructor(questions) {
+  constructor(questions, practiceData) {
     this.all = questions;
+    this.practice = new Practice(this, questions, practiceData || { themes: [] });
     this.canvas = $('scene');
     this.scene = new Scene(this.canvas);
     this.state = 'title';
     this.look = this.loadLook();
     this.account = this.loadAccount();
-    this.drawerOpen = false;
+    this.runId = 0;
     this.lastPopSpot = -1;
     this.scene.setLook(this.look);
     this.fit();
-    this.bindDrawer();
+    $('quitBtn').addEventListener('click', () => this.requestQuit());
 
     window.addEventListener('resize', () => this.fit());
     window.addEventListener('keydown', (e) => this.onKey(e));
@@ -127,109 +129,12 @@ export class Game {
     }
   }
 
-  bindDrawer() {
-    const btn = $('drawerToggle');
-    const panel = $('drawerPanel');
-    const drawer = $('drawer');
-    if (!btn || !panel || !drawer) return;
-
-    btn.addEventListener('click', () => {
-      this.drawerOpen = !this.drawerOpen;
-      drawer.classList.toggle('open', this.drawerOpen);
-      btn.setAttribute('aria-expanded', String(this.drawerOpen));
-      panel.hidden = !this.drawerOpen;
-      if (this.drawerOpen) {
-        this.renderDrawerContent();
-      }
-      audio.init();
-      audio.sfx.click();
-    });
-  }
-
-  renderDrawerContent() {
-    const panel = $('drawerPanel');
-    if (!panel) return;
-    panel.innerHTML = `
-      <div class="drawer-section">
-        <div class="drawer-title">Account</div>
-        <div class="acc-row">
-          <input id="accNameInput" class="acc-input" type="text" maxlength="20" value="${this.escapeHtml(this.account.name)}" placeholder="Your handle">
-          <button id="accSaveBtn" class="acc-save" type="button">Save</button>
-        </div>
-        <div class="acc-stats">
-          <div>Best floor<strong>${this.account.bestFloor}/${FLOORS}</strong></div>
-          <div>Runs<strong>${this.account.gamesPlayed}</strong></div>
-        </div>
-      </div>
-      <div class="drawer-section">
-        <div class="drawer-title">Character</div>
-        <div class="row"><span class="lbl">Skin</span><span id="drawerSkins"></span></div>
-        <div class="row"><span class="lbl">Hair</span>
-          <button type="button" data-hair="0">Short</button>
-          <button type="button" data-hair="1">Long</button>
-        </div>
-      </div>`;
-
-    const skinsBox = panel.querySelector('#drawerSkins');
-    SKINS.forEach((c, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'sw' + (i === this.look.skin ? ' on' : '');
-      b.style.background = c;
-      b.setAttribute('aria-label', 'Skin tone ' + (i + 1));
-      b.addEventListener('click', () => {
-        this.look.skin = i;
-        this.refreshLook();
-        audio.init();
-        audio.sfx.click();
-      });
-      skinsBox.appendChild(b);
-    });
-
-    panel.querySelectorAll('[data-hair]').forEach((b) => {
-      b.addEventListener('click', () => {
-        this.look.hair = Number(b.dataset.hair);
-        this.refreshLook();
-        audio.init();
-        audio.sfx.click();
-      });
-    });
-
-    const input = panel.querySelector('#accNameInput');
-    const saveBtn = panel.querySelector('#accSaveBtn');
-    const applyName = () => {
-      const next = (input.value || '').trim();
-      this.account.name = next || 'Trader';
-      input.value = this.account.name;
-      this.saveAccount();
-      this.refreshHomeAccountLine();
-      audio.init();
-      audio.sfx.click();
-    };
-    saveBtn.addEventListener('click', applyName);
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        applyName();
-      }
-    });
-
-    this.refreshLook();
-  }
-
   escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
-  }
-
-  refreshHomeAccountLine() {
-    const el = $('homeAccountName');
-    if (el) el.textContent = this.account.name;
-    const bestEl = $('homeBestFloor');
-    if (bestEl) bestEl.textContent = `${this.account.bestFloor}/${FLOORS}`;
   }
 
   fit() {
@@ -250,21 +155,6 @@ export class Game {
       (d.exitFullscreen || d.webkitExitFullscreen).call(d);
     } else {
       (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-    }
-  }
-
-  setDrawerVisible(visible) {
-    const drawer = $('drawer');
-    const panel = $('drawerPanel');
-    const btn = $('drawerToggle');
-    if (!drawer) return;
-
-    drawer.hidden = !visible;
-    if (!visible) {
-      this.drawerOpen = false;
-      drawer.classList.remove('open');
-      if (panel) panel.hidden = true;
-      if (btn) btn.setAttribute('aria-expanded', 'false');
     }
   }
 
@@ -296,7 +186,7 @@ export class Game {
     const pips = [];
     for (let i = 0; i < ROUNDS; i++) {
       let cls = 'pip';
-      if (i < scores.length) cls += ' ' + verdict(scores[i]).cls;
+      if (i < scores.length) cls += ' ' + (scores[i] >= PERFECT ? 'perfect' : verdict(scores[i]).cls);
       else if (i === this.round && this.state === 'asking') cls += ' now';
       if (i === ROUNDS - 1) cls += ' last';
       pips.push(`<i class="${cls}"></i>`);
@@ -321,68 +211,197 @@ export class Game {
   }
 
   showTitle() {
+    this.runId++;
+    audio.setRunActive(false);
     this.state = 'title';
-    this.setDrawerVisible(true);
+    document.body.classList.add('on-title');
+    document.body.classList.remove('in-practice');
+    this.resetQuit();
+    $('quitBtn').hidden = true;
     this.scene.reset();
     this.scene.setRoofArrived(false);
     $('qwrap').hidden = true;
     $('timer').hidden = true;
     $('hudRound').textContent = 'UPTICK';
 
-    document.body.classList.add('on-title');
     const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
-    const best = this.account.bestFloor;
-    const bestPct = Math.round((best / FLOORS) * 100);
+    const { bestFloor, gamesPlayed } = this.account;
 
-    const ov = $('overlay');
-    ov.innerHTML = `
+    $('overlay').innerHTML = `
       ${tickerHTML()}
       <div class="title-screen">
         <div class="title-badge"><span class="live-dot"></span>DAILY CLIMB &middot; ${today}</div>
         ${logoSVG()}
         <p class="title-tag">7 questions. 60 floors. <span>One rooftop.</span></p>
 
-        <div class="title-panel">
-          <div class="title-player">
-            <span class="tp-name" id="homeAccountName">${this.escapeHtml(this.account.name)}</span>
-            <span class="tp-runs">${this.account.gamesPlayed} run${this.account.gamesPlayed === 1 ? '' : 's'}</span>
-          </div>
-          <div class="best-meter" title="Best floor reached">
-            <div class="bm-head"><span>BEST FLOOR</span><strong id="homeBestFloor">${best}/${FLOORS}</strong></div>
-            <div class="bm-track">
-              <div class="bm-fill" style="--w:${bestPct}%"></div>
-              <span class="bm-roof" aria-hidden="true">&#9873;</span>
-            </div>
-          </div>
+        <button class="title-cta" id="startBtn" type="button">
+          <span class="cta-play" aria-hidden="true"></span>
+          <span class="cta-label">PLAY TODAY</span>
+        </button>
+        <div class="press-enter">PRESS ENTER</div>
+        <button class="practice-cta" id="practiceBtn" type="button">
+          <span class="pc-icon" aria-hidden="true">?</span>
+          <span class="pc-text"><b>PRACTICE</b><small>Multiple choice by theme &middot; no timer</small></span>
+          <span class="chev" aria-hidden="true">&#8250;</span>
+        </button>
 
-          <button class="title-cta" id="startBtn" type="button">
-            <span class="cta-play" aria-hidden="true"></span>
-            <span class="cta-label">PLAY TODAY</span>
+        <div class="profile">
+          <canvas id="avatar" class="avatar" width="48" height="54" aria-hidden="true"></canvas>
+          <div class="profile-text">
+            <span id="profileName" class="profile-name">${this.escapeHtml(this.account.name)}</span>
+            <span class="profile-stats">Best ${bestFloor}/${FLOORS} &middot; ${gamesPlayed} run${gamesPlayed === 1 ? '' : 's'}</span>
+          </div>
+          <button id="customizeToggle" class="link-btn" type="button" aria-expanded="false" aria-controls="customize">
+            Customize <span class="chev" aria-hidden="true">&#8250;</span>
           </button>
-          <div class="press-enter">PRESS ENTER</div>
         </div>
 
-        <p class="title-foot">Answer fast for a speed bonus &middot; a perfect run calls the helicopter</p>
+        <div id="customize" class="customize" inert>
+          <div class="customize-inner">
+            <label class="c-row">
+              <span class="c-lbl">Name</span>
+              <input id="nameInput" class="c-input" type="text" maxlength="20" spellcheck="false"
+                value="${this.escapeHtml(this.account.name)}" placeholder="Your handle">
+            </label>
+            <div class="c-row">
+              <span class="c-lbl">Skin</span>
+              <div id="skinRow" class="skin-row"></div>
+            </div>
+            <div class="c-row">
+              <span class="c-lbl">Hair</span>
+              <div class="seg">
+                <button type="button" data-hair="0">Short</button>
+                <button type="button" data-hair="1">Long</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>`;
 
-    ov.querySelector('#startBtn').addEventListener('click', () => this.start());
+    this.bindTitle();
+  }
+
+  requestQuit() {
+    if (this.state === 'title') return;
+    if (this.state === 'practice') return this.practice.back();
+    if (this.state === 'end' || this.quitArmed) {
+      audio.sfx.click();
+      this.showTitle();
+      return;
+    }
+    this.quitArmed = true;
+    const btn = $('quitBtn');
+    btn.classList.add('armed');
+    btn.querySelector('.q-label').textContent = 'Leave run?';
+    clearTimeout(this.quitTimer);
+    this.quitTimer = setTimeout(() => this.resetQuit(), 2800);
+  }
+
+  resetQuit() {
+    this.quitArmed = false;
+    clearTimeout(this.quitTimer);
+    const btn = $('quitBtn');
+    btn.classList.remove('armed');
+    btn.querySelector('.q-label').textContent = 'Menu';
   }
 
   refreshLook() {
     this.scene.setLook(this.look);
     this.saveLook();
-    document.querySelectorAll('#drawerPanel .sw').forEach((b, i) => {
+    document.querySelectorAll('#customize .sw').forEach((b, i) => {
       b.classList.toggle('on', i === this.look.skin);
+      b.setAttribute('aria-pressed', String(i === this.look.skin));
     });
-    document.querySelectorAll('#drawerPanel [data-hair]').forEach((b) => {
-      b.classList.toggle('on', Number(b.dataset.hair) === this.look.hair);
+    document.querySelectorAll('#customize [data-hair]').forEach((b) => {
+      const on = Number(b.dataset.hair) === this.look.hair;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
     });
+    this.drawAvatar();
+  }
+
+  drawAvatar() {
+    const cv = $('avatar');
+    if (!cv) return;
+    const c = cv.getContext('2d');
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, cv.width, cv.height);
+    c.setTransform(cv.width / 16, 0, 0, cv.width / 16, 0, 0);
+    this.scene.drawCharacter(c, 3, 0.5);
+  }
+
+  bindTitle() {
+    const ov = $('overlay');
+    ov.querySelector('#startBtn').addEventListener('click', () => this.start());
+    ov.querySelector('#practiceBtn').addEventListener('click', () => {
+      audio.init();
+      audio.sfx.click();
+      this.practice.open();
+    });
+
+    const toggle = ov.querySelector('#customizeToggle');
+    const panel = ov.querySelector('#customize');
+    toggle.addEventListener('click', () => {
+      const open = !panel.classList.contains('open');
+      panel.classList.toggle('open', open);
+      panel.inert = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      audio.init();
+      audio.sfx.click();
+    });
+
+    const skins = ov.querySelector('#skinRow');
+    SKINS.forEach((col, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sw';
+      b.style.background = col;
+      b.setAttribute('aria-label', 'Skin tone ' + (i + 1));
+      b.addEventListener('click', () => {
+        this.look.skin = i;
+        this.refreshLook();
+        audio.init();
+        audio.sfx.click();
+      });
+      skins.appendChild(b);
+    });
+
+    ov.querySelectorAll('[data-hair]').forEach((b) => {
+      b.addEventListener('click', () => {
+        this.look.hair = Number(b.dataset.hair);
+        this.refreshLook();
+        audio.init();
+        audio.sfx.click();
+      });
+    });
+
+    const input = ov.querySelector('#nameInput');
+    const applyName = () => {
+      this.account.name = (input.value || '').trim() || 'Trader';
+      input.value = this.account.name;
+      this.saveAccount();
+      ov.querySelector('#profileName').textContent = this.account.name;
+    };
+    input.addEventListener('change', applyName);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        applyName();
+        input.blur();
+      }
+    });
+
+    this.refreshLook();
   }
 
   start() {
     audio.init();
     document.body.classList.remove('on-title');
-    this.setDrawerVisible(false);
+    this.runId++;
+    this.resetQuit();
+    $('quitBtn').hidden = false;
+    audio.setRunActive(true);
     this.scores = [];
     this.bonuses = [];
     this.used = new Set();
@@ -397,12 +416,39 @@ export class Game {
     this.nextRound();
   }
 
+  // Pick a question of the round's type near the round's difficulty, avoiding
+  // questions seen in recent runs (remembered in localStorage).
   pick(type, r) {
     const pool = this.all.filter((q) => q.type === type && !this.used.has(q.id));
     const list = pool.length ? pool : this.all.filter((q) => !this.used.has(q.id));
-    return list
-      .map((q) => ({ q, k: Math.abs(q.level - (r + 1)) + Math.random() * 1.4 }))
+    const seen = this.loadSeen();
+    const q = list
+      .map((q) => ({
+        q,
+        k: Math.abs((q.level || 1) - (r + 1)) + Math.random() * 2.2 + (seen.has(q.id) ? 4 : 0),
+      }))
       .sort((a, b) => a.k - b.k)[0].q;
+    this.rememberSeen(q.id);
+    return q;
+  }
+
+  loadSeen() {
+    try {
+      return new Set(JSON.parse(localStorage.getItem('uptick.seenQuestions') || '[]'));
+    } catch {
+      return new Set();
+    }
+  }
+
+  rememberSeen(id) {
+    try {
+      const list = JSON.parse(localStorage.getItem('uptick.seenQuestions') || '[]').filter((x) => x !== id);
+      list.push(id);
+      // Keep roughly the last 20 runs' worth of questions.
+      localStorage.setItem('uptick.seenQuestions', JSON.stringify(list.slice(-140)));
+    } catch {
+      /* storage unavailable: no memory between runs */
+    }
   }
 
   nextRound() {
@@ -614,39 +660,39 @@ export class Game {
   spawnScorePop(points) {
     if (!points || points <= 0) return;
 
-    const pop = document.createElement('div');
-    const styleMode = Math.random() < 0.65 ? 'funk' : 'clean';
-    pop.className = `score-pop ${styleMode}`;
-    pop.textContent = `+${points}`;
-
-    // Plus proches du gratte-ciel central (flancs gauche / droit resserrés)
+    // Spots on the left / right flanks of the central tower.
     const spots = [
-      { x: 28, y: 28, rot: -7 },
-      { x: 72, y: 28, rot: 7 },
-      { x: 26, y: 42, rot: -5 },
-      { x: 74, y: 42, rot: 5 },
-      { x: 30, y: 54, rot: -6 },
-      { x: 70, y: 54, rot: 6 },
+      { x: 28, y: 28, rot: -6 },
+      { x: 72, y: 28, rot: 6 },
+      { x: 26, y: 42, rot: -4 },
+      { x: 74, y: 42, rot: 4 },
+      { x: 30, y: 54, rot: -5 },
+      { x: 70, y: 54, rot: 5 },
     ];
-
     let idx = Math.floor(Math.random() * spots.length);
     if (idx === this.lastPopSpot) idx = (idx + 1) % spots.length;
     this.lastPopSpot = idx;
-
     const spot = spots[idx];
-    const jx = (Math.random() - 0.5) * 3;
-    const jy = (Math.random() - 0.5) * 4;
-    pop.style.left = `${Math.max(22, Math.min(78, spot.x + jx))}%`;
-    pop.style.top = `${Math.max(18, Math.min(62, spot.y + jy))}%`;
+
+    // Cycle through the palette so consecutive pops never share a color.
+    const POP_COLORS = ['gold', 'green', 'pink', 'cyan', 'violet', 'orange'];
+    this.popColor = ((this.popColor ?? Math.floor(Math.random() * POP_COLORS.length)) + 1) % POP_COLORS.length;
+    const tier = POP_COLORS[this.popColor];
+    const pop = document.createElement('div');
+    pop.className = `score-pop ${tier}`;
+    pop.style.left = `${spot.x + (Math.random() - 0.5) * 3}%`;
+    pop.style.top = `${spot.y + (Math.random() - 0.5) * 4}%`;
     pop.style.setProperty('--rot', `${spot.rot}deg`);
 
-    if (styleMode === 'funk') {
-      const funkColors = ['#f472b6', '#ec4899', '#4ade80', '#22c55e'];
-      pop.style.color = funkColors[Math.floor(Math.random() * funkColors.length)];
-    }
+    const sparks = Array.from({ length: 10 }, (_, i) => {
+      const ang = (i / 10) * Math.PI * 2 + Math.random() * 0.5;
+      const dist = 60 + Math.random() * 45;
+      return `<i style="--dx:${Math.round(Math.cos(ang) * dist)}px;--dy:${Math.round(Math.sin(ang) * dist)}px;--d:${Math.round(Math.random() * 60)}ms"></i>`;
+    }).join('');
 
+    pop.innerHTML = `<span class="sp-sparks">${sparks}</span><span class="sp-num">+${points}</span>`;
     document.body.appendChild(pop);
-    pop.addEventListener('animationend', () => pop.remove(), { once: true });
+    pop.querySelector('.sp-num').addEventListener('animationend', () => pop.remove(), { once: true });
   }
 
   isPerfectRun() {
@@ -776,9 +822,11 @@ export class Game {
     if (perfect) {
       wait = 9000;
       audio.sfx.heli();
-      setTimeout(() => this.scene.startHeli(), 2600);
+      const run = this.runId;
+      setTimeout(() => { if (this.runId === run) this.scene.startHeli(); }, 2600);
     }
-    setTimeout(() => this.showEnd(alt, sum, perfect), wait);
+    const run = this.runId;
+    setTimeout(() => { if (this.runId === run) this.showEnd(alt, sum, perfect); }, wait);
   }
 
   showEnd(alt, sum, perfect) {
@@ -841,7 +889,15 @@ export class Game {
     if ((e.key === 'f' || e.key === 'F') && !(document.activeElement && document.activeElement.tagName === 'INPUT')) {
       return this.toggleFullscreen();
     }
+    if (e.key === 'Escape') {
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+        document.activeElement.blur();
+        return;
+      }
+      return this.requestQuit();
+    }
     audio.init();
+    if (this.state === 'practice') return this.practice.onKey(e);
     if (this.state === 'title' && e.key === 'Enter' && !(document.activeElement && document.activeElement.tagName === 'INPUT')) {
       return this.start();
     }

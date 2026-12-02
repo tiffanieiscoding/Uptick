@@ -28,13 +28,9 @@
     </div>
   </header>
 
-  <aside id="drawer" class="drawer" aria-label="Customize and account">
-    <button id="drawerToggle" class="drawer-tab" type="button" aria-expanded="false" title="Look & Account">
-      <span class="drawer-label">LOOK &amp; ACCOUNT</span>
-      <span class="drawer-arrow" aria-hidden="true">&rsaquo;</span>
-    </button>
-    <div id="drawerPanel" class="drawer-panel" hidden></div>
-  </aside>
+  <button id="quitBtn" class="quit-btn" type="button" hidden aria-label="Back to menu">
+    <span class="q-icon" aria-hidden="true">&lsaquo;</span><span class="q-label">Menu</span>
+  </button>
 
   <div id="timer" hidden>
     <span id="timerBonus">FAST +10</span>
@@ -60,7 +56,7 @@
     </div>
   </main>
 
-  <div id="hint">M = mute &middot; F = fullscreen &middot; Enter = confirm / next</div>
+  <div id="hint">M = mute &middot; F = fullscreen &middot; Enter = confirm / next &middot; Esc = menu</div>
 
   <script type="module" src="js/main.js"></script>
 </body>
