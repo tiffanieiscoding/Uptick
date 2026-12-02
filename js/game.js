@@ -1,6 +1,7 @@
 import { scoreDate, scoreNumber, scoreName } from './scoring.js';
 import * as audio from './audio.js';
 import { Scene, SKINS } from './scene.js';
+import { logoSVG, tickerHTML } from './title.js';
 
 const ROUNDS = 7;
 const ROOFTOP_AVG = 0.88;
@@ -272,20 +273,40 @@ export class Game {
     $('timer').hidden = true;
     $('hudRound').textContent = 'UPTICK';
 
+    document.body.classList.add('on-title');
+    const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
+    const best = this.account.bestFloor;
+    const bestPct = Math.round((best / FLOORS) * 100);
+
     const ov = $('overlay');
     ov.innerHTML = `
-      <div class="card plain-home">
-        <div class="plain-kicker">UPTICK · FINANCE &amp; ECON</div>
-        <h1 class="logo">Play today.</h1>
-        <p class="plain-sub">Answer sharp, climb higher through the tower, and reach the rooftop at night.</p>
-        <div class="plain-meta">
-          <span>Account: <strong id="homeAccountName">${this.escapeHtml(this.account.name)}</strong></span>
-          <span>Best: <strong id="homeBestFloor">${this.account.bestFloor}/${FLOORS}</strong></span>
+      ${tickerHTML()}
+      <div class="title-screen">
+        <div class="title-badge"><span class="live-dot"></span>DAILY CLIMB &middot; ${today}</div>
+        ${logoSVG()}
+        <p class="title-tag">7 questions. 60 floors. <span>One rooftop.</span></p>
+
+        <div class="title-panel">
+          <div class="title-player">
+            <span class="tp-name" id="homeAccountName">${this.escapeHtml(this.account.name)}</span>
+            <span class="tp-runs">${this.account.gamesPlayed} run${this.account.gamesPlayed === 1 ? '' : 's'}</span>
+          </div>
+          <div class="best-meter" title="Best floor reached">
+            <div class="bm-head"><span>BEST FLOOR</span><strong id="homeBestFloor">${best}/${FLOORS}</strong></div>
+            <div class="bm-track">
+              <div class="bm-fill" style="--w:${bestPct}%"></div>
+              <span class="bm-roof" aria-hidden="true">&#9873;</span>
+            </div>
+          </div>
+
+          <button class="title-cta" id="startBtn" type="button">
+            <span class="cta-play" aria-hidden="true"></span>
+            <span class="cta-label">PLAY TODAY</span>
+          </button>
+          <div class="press-enter">PRESS ENTER</div>
         </div>
-        <button class="plain-cta" id="startBtn" type="button">
-          <span>Play today</span>
-          <span class="cta-sub">7 rounds &middot; Enter</span>
-        </button>
+
+        <p class="title-foot">Answer fast for a speed bonus &middot; a perfect run calls the helicopter</p>
       </div>`;
 
     ov.querySelector('#startBtn').addEventListener('click', () => this.start());
@@ -304,6 +325,7 @@ export class Game {
 
   start() {
     audio.init();
+    document.body.classList.remove('on-title');
     this.setDrawerVisible(false);
     this.scores = [];
     this.bonuses = [];
