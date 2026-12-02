@@ -520,66 +520,86 @@ html, body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Score popups: varied side placement, bounce/fade, soft shadow */
-@keyframes scorePopFunk {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -35%) scale(0.4) rotate(var(--rot, -5deg));
-  }
-  50% {
-    opacity: 1;
-    transform: translate(-50%, -55%) scale(1.18) rotate(var(--rot, -5deg));
-  }
-  75% {
-    opacity: 1;
-    transform: translate(-50%, -62%) scale(0.96) rotate(var(--rot, -5deg));
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -82%) scale(1) rotate(var(--rot, -5deg));
-  }
-}
-
-@keyframes scorePopClean {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -40%) scale(0.9);
-  }
-  20% {
-    opacity: 1;
-    transform: translate(-50%, -55%) scale(1.05);
-  }
-  75% {
-    opacity: 1;
-    transform: translate(-50%, -68%) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -82%) scale(0.98);
-  }
-}
-
+/* Score popups: burst in, bounce, then float away */
 .score-pop {
   position: fixed;
   z-index: 9999;
+  width: 0;
+  height: 0;
   pointer-events: none;
-  font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
   user-select: none;
-  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transform: rotate(var(--rot, 0deg));
+  --c: #ffffff;
+  --edge: #1f2937;
+  --glow: rgba(255, 255, 255, 0.35);
 }
 
-.score-pop.funk {
-  font-size: clamp(30px, 4.5vw, 52px);
-  animation: scorePopFunk 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.score-pop.gold { --c: #fde047; --edge: #92400e; --glow: rgba(250, 204, 21, 0.55); }
+.score-pop.green { --c: #4ade80; --edge: #14532d; --glow: rgba(74, 222, 128, 0.5); }
+
+.sp-num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5.4vw, 66px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--c);
+  -webkit-text-stroke: 2px var(--edge);
+  paint-order: stroke fill;
+  text-shadow:
+    0 4px 0 var(--edge),
+    0 0 26px var(--glow),
+    0 10px 24px rgba(0, 0, 0, 0.45);
+  transform-origin: 50% 80%;
+  animation: popBounce 1.75s cubic-bezier(0.3, 0, 0.3, 1) forwards;
 }
 
-.score-pop.clean {
-  font-size: clamp(24px, 3.5vw, 40px);
-  color: #ffffff;
-  animation: scorePopClean 1.05s ease-out forwards;
+@keyframes popBounce {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.2); }
+  10%  { opacity: 1; transform: translateY(-4px) scale(1.5); }
+  17%  { transform: translateY(0) scale(0.86, 0.92); }
+  23%  { transform: translateY(0) scale(1.1); }
+  29%  { transform: translateY(0) scale(1); }
+  /* the hop */
+  34%  { transform: translateY(0) scale(1.1, 0.88); }
+  44%  { transform: translateY(-34px) scale(0.94, 1.08); }
+  53%  { transform: translateY(0) scale(1.16, 0.84); }
+  59%  { transform: translateY(-8px) scale(0.98, 1.03); }
+  65%  { transform: translateY(0) scale(1); }
+  /* float away */
+  78%  { opacity: 1; transform: translateY(-6px) scale(1); }
+  100% { opacity: 0; transform: translateY(-58px) scale(0.85); }
+}
+
+.sp-sparks i {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  background: var(--c);
+  box-shadow: 0 0 6px var(--glow);
+  opacity: 0;
+  animation: popSpark 0.62s cubic-bezier(0.15, 0.7, 0.3, 1) calc(0.1s + var(--d)) forwards;
+}
+
+.sp-sparks i:nth-child(3n) { width: 5px; height: 5px; }
+
+@keyframes popSpark {
+  0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-num { animation: popFadeOnly 1.4s ease forwards; }
+  .sp-sparks { display: none; }
+  @keyframes popFadeOnly { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 }
 
 @media (max-width: 700px) {

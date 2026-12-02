@@ -619,47 +619,38 @@ export class Game {
   spawnScorePop(points) {
     if (!points || points <= 0) return;
 
-    const pop = document.createElement('div');
-    const styleMode = Math.random() < 0.65 ? 'funk' : 'clean';
-    pop.className = `score-pop ${styleMode}`;
-    pop.textContent = `+${points}`;
-
-    // Plus proches du gratte-ciel central (flancs gauche / droit resserrés)
+    // Spots on the left / right flanks of the central tower.
     const spots = [
-      { x: 28, y: 28, rot: -7 },
-      { x: 72, y: 28, rot: 7 },
-      { x: 26, y: 42, rot: -5 },
-      { x: 74, y: 42, rot: 5 },
-      { x: 30, y: 54, rot: -6 },
-      { x: 70, y: 54, rot: 6 },
+      { x: 28, y: 28, rot: -6 },
+      { x: 72, y: 28, rot: 6 },
+      { x: 26, y: 42, rot: -4 },
+      { x: 74, y: 42, rot: 4 },
+      { x: 30, y: 54, rot: -5 },
+      { x: 70, y: 54, rot: 5 },
     ];
-
     let idx = Math.floor(Math.random() * spots.length);
     if (idx === this.lastPopSpot) idx = (idx + 1) % spots.length;
     this.lastPopSpot = idx;
-
     const spot = spots[idx];
-    const jx = (Math.random() - 0.5) * 3;
-    const jy = (Math.random() - 0.5) * 4;
-    pop.style.left = `${Math.max(22, Math.min(78, spot.x + jx))}%`;
-    pop.style.top = `${Math.max(18, Math.min(62, spot.y + jy))}%`;
+
+    const tier = points >= 100 ? 'gold' : points >= 50 ? 'green' : 'white';
+    const pop = document.createElement('div');
+    pop.className = `score-pop ${tier}`;
+    pop.style.left = `${spot.x + (Math.random() - 0.5) * 3}%`;
+    pop.style.top = `${spot.y + (Math.random() - 0.5) * 4}%`;
     pop.style.setProperty('--rot', `${spot.rot}deg`);
 
-    if (styleMode === 'funk') {
-      const funkColors = ['#f472b6', '#ec4899', '#4ade80', '#22c55e'];
-      pop.style.color = funkColors[Math.floor(Math.random() * funkColors.length)];
-    }
+    const sparks = Array.from({ length: 10 }, (_, i) => {
+      const ang = (i / 10) * Math.PI * 2 + Math.random() * 0.5;
+      const dist = 60 + Math.random() * 45;
+      return `<i style="--dx:${Math.round(Math.cos(ang) * dist)}px;--dy:${Math.round(Math.sin(ang) * dist)}px;--d:${Math.round(Math.random() * 60)}ms"></i>`;
+    }).join('');
 
+    pop.innerHTML = `<span class="sp-sparks">${sparks}</span><span class="sp-num">+${points}</span>`;
     document.body.appendChild(pop);
-    pop.addEventListener('animationend', () => pop.remove(), { once: true });
+    pop.querySelector('.sp-num').addEventListener('animationend', () => pop.remove(), { once: true });
   }
 
-  isPerfectRun() {
-    return this.scores.length >= ROUNDS && this.scores.every((s) => s >= PERFECT);
-  }
-
-  // Altitude after the current round. The rooftop (1) is only reachable on the
-  // last round with a perfect run; otherwise the climb is capped per round.
   computeAltitude() {
     const isLastRound = this.round + 1 >= ROUNDS;
     if (isLastRound && this.isPerfectRun()) return 1;
