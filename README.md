@@ -47,7 +47,7 @@ Practice has no timer and no tower. You pick one of 10 themes, from investing ba
 | `M` | Mute |
 | `F` | Fullscreen |
 
-You can change your name, skin tone and hair from the title screen. Your profile, best floor and practice progress are saved in your browser's `localStorage`. There's no account or server, so clearing your browser data erases them.
+You can change your name, skin tone and hair from the title screen. Your profile, best floor and practice progress are saved in your browser's `localStorage`. There's no account or server, so clearing your browser data erases them, still working on this ^^
 
 ## Project structure
 
